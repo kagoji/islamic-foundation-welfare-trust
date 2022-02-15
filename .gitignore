@@ -37,7 +37,6 @@ public/bl-streaming/
 /storage/listenerlog
 /storage/systemlog
 /storage/SDPSyncLog/*
-config/database.php
 config/mail.php
 /storage/SDPSyncLog/*
 /storage

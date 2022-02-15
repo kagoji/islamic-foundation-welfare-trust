@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{isset($page_title) ? $page_title : 'Islaimc wellfare trust foundation'}}</title>
+    <title>{{isset($page_title) ? $page_title : 'Islaimc Foundation Wellfare Trust '}}</title>
 
     <!-- Bootstrap -->
     <link href="{{ asset('vendors/bootstrap/dist/css/bootstrap.min.css') }}" rel="stylesheet">

@@ -14,7 +14,8 @@ class AdminController extends Controller
     }
     public function index()
     {
-        return view('pages.dashboard');
+        //return view('pages.dashboard');
+        return view('pages.blank');
     }
 
     public function showLoginForm()
