@@ -1,0 +1,14 @@
+
+.mt-5{
+    margin-top: 5px;
+}
+
+.d-flex {
+    display: flex;
+}
+
+span.dividor {
+    padding: 0 6px;
+    font-size: 30px;
+    margin-top: -7px;
+}

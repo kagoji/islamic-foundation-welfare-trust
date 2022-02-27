@@ -8,19 +8,28 @@
         <ul class="nav navbar-nav navbar-right">
           <li class="">
             <a href="javascript:;" class="user-profile dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-              <img src="{{ asset('images/img.jpg') }}" alt="">John Doe
+              <img src="{{ asset('images/img.jpg') }}" alt="">{{ Auth::user()->user_name }}
               <span class=" fa fa-angle-down"></span>
             </a>
             <ul class="dropdown-menu dropdown-usermenu pull-right">
-              <li><a href="javascript:;"> Profile</a></li>
               <li>
-                <a href="javascript:;">
-                  <span class="badge bg-red pull-right">50%</span>
-                  <span>Settings</span>
-                </a>
+                @if(\Auth::check() && \Auth::user()->user_type == "administrator")
+                    <a class="dropdown-item" href="{{url('/administrator/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}">
+                        <i class="clip-exit"></i>
+                        &nbsp;Log Out
+                    </a>
+                @elseif(\Auth::check() && \Auth::user()->user_type == "divisional-administrator")
+                    <a class="dropdown-item" href="{{url('/divisional-administrator/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}">
+                        <i class="clip-exit"></i>
+                        &nbsp;Log Out
+                    </a>
+                @elseif(\Auth::check() && \Auth::user()->user_type == "district-administrator")
+                    <a class="dropdown-item" href="{{url('/district-administrator/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}">
+                        <i class="clip-exit"></i>
+                        &nbsp;Log Out
+                    </a>
+                @endif
               </li>
-              <li><a href="javascript:;">Help</a></li>
-              <li><a href="login.html"><i class="fa fa-sign-out pull-right"></i> Log Out</a></li>
             </ul>
           </li>
 
