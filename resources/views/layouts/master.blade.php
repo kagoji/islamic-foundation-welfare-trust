@@ -29,6 +29,7 @@
     <link href="{{ asset('build/css/custom.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/plugins/bootstrap-fileupload/bootstrap-fileupload.min.css') }}">
+    @yield('Css')
   </head>
 
   <body class="nav-md">
@@ -58,6 +59,8 @@
     <script src="{{ asset('vendors/fastclick/lib/fastclick.js') }}"></script>
     <!-- NProgress -->
     <script src="{{ asset('vendors/nprogress/nprogress.js') }}"></script>
+    <!-- validator -->
+    <script src="{{ asset('vendors/validator/validator.js')}}"></script>
     <!-- Chart.js -->
     <script src="{{ asset('vendors/Chart.js/dist/Chart.min.js') }}"></script>
     <!-- gauge.js -->
@@ -91,8 +94,10 @@
 
     <!-- Custom Theme Scripts -->
     <script src="{{ asset('build/js/custom.min.js') }}"></script>
+    <input type="hidden" class="site_url" value="{{url('/')}}">
+    <input type="hidden" class="site_prefix" value="{{Request()->route()->getPrefix()}}">
 
-    @yield('js')
+    @yield('JScript')
 	
   </body>
 </html>

@@ -33,10 +33,19 @@ foreach ($groups as $group) {
         Route::group([ 'middleware' => 'auth'],function(){
             Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
             //Route::get('/dashboard', array('as' => 'login', 'task' => 'view', 'uses' => 'Admin\AdminController@adminDashboard'));
-            Route::get('/member/register', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Admin\AdminController@memberRegister'));
+            #Member Basic Registration
+            Route::get('/member/registration', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationPage'));
+            Route::post('/member/registration', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationSubmit'));
+           
             Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
             Route::get('/member/profile-search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@searchProfile'));
             Route::get('/member/profile/search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@getProfile'));
+
+            #AjaxUpazilaList
+            Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getDistrictListByDivison'));
+            Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUpazilaListByDistrict'));
+            Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUnionListByUpazila'));
+
         });
         
 
