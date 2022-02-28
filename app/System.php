@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App;
 
 use DateTime;
 use Illuminate\Database\Eloquent\Model;

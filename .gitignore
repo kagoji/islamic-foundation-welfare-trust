@@ -46,7 +46,7 @@ npm-debug.log
 composer.phar
 composer.lock
 *.log
-
+*.txt
 public/bl-push-notification/
 public/push-notification/event/
 public/push-notification/match/
