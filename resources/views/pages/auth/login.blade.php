@@ -1,71 +1,59 @@
 @extends('layouts.auth')
 
 @section('content')
-    <a class="hiddenanchor" id="signup"></a>
-    <a class="hiddenanchor" id="signin"></a>
+    <div class="main-login ">
+        <div class="loginMain">
+            <div class="loginMainInner">
+                <!-- <h1 class="text-center loginTitle">Log in to your account</h1> -->
+                <div class="loginBody">
+                    <div class="loginContent">
+                        <div class="box-login btn-squared" style="display: block;">
+                            <img src="{{ asset('assets/images/Main.png') }}"
+                                class="img-responsive">
+                        </div>
+                        <div class="box-login btn-squared loginData" style="display: block;">
+                            <p>
+                                Please enter your email.
+                            </p>
+                            <form class="form-login" action="{{ url('login') }}" method="post" novalidate="novalidate">
+                                @csrf
+                                <fieldset>
+                                    <div class="form-group input-parent">
+                                        <span class="input-icon">
+                                            <input type="email" class="form-control" name="email" placeholder="Email"
+                                                autocomplete="off">
+                                            <span for="email" class="help-block valid"></span>
+                                            <i class="fa fa-user"></i> </span>
+                                    </div>
+                                    <div class="form-group input-parent">
+                                        <p>Please enter password.</p>
+                                        <span class="input-icon">
+                                            <input type="password" class="form-control password" name="password"
+                                                placeholder="Password">
+                                            <span for="password" class="help-block valid"></span>
+                                            <i class="fa fa-lock"></i>
+                                            <a class="forgot" href="#">I forgot my password</a>
+                                        </span>
 
-    <div class="login_wrapper">
-    <div class="animate form login_form">
-        <section class="login_content">
-        <form action="{{ url('/login') }}" method="POST">
-            @csrf
-            <h1>Login Form</h1>
-            <div>
-                <input type="email" name="email" class="form-control" placeholder="Email" required="" />
-            </div>
-            <div>
-                <input type="password" name="password" class="form-control" placeholder="Password" required=""/>
-            </div>
-            <div>
-                <button type="submit" class="btn btn-success">Login</button>
-                <a class="reset_pass" href="#">Lost your password?</a>
-            </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-success pull-right btn-squared">
+                                            Login <i class="fa fa-arrow-circle-right"></i>
+                                        </button>
+                                    </div>
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="loginShape"></div>
+                </div>
 
-            <div class="clearfix"></div>
-
-            <div class="separator">
-                <p class="change_link">New to site?
-                    <a href="#signup" class="to_register"> Create Account </a>
-                </p>
+                <div class="copyright">
+                    <span style="color: #fff">© Copyright 2022 by Islamic Foundation.Powered by</span> <a href="#"
+                        target="_blank">Live Technologies Ltd.</a>
+                </div>
+                <!-- end: COPYRIGHT -->
             </div>
-        </form>
-        </section>
-    </div>
-
-    <div id="register" class="animate form registration_form">
-        <section class="login_content">
-        <form>
-            <h1>Create Account</h1>
-            <div>
-            <input type="text" class="form-control" placeholder="Username" required="" />
-            </div>
-            <div>
-            <input type="email" class="form-control" placeholder="Email" required="" />
-            </div>
-            <div>
-            <input type="password" class="form-control" placeholder="Password" required="" />
-            </div>
-            <div>
-            <a class="btn btn-default submit" href="index.html">Submit</a>
-            </div>
-
-            <div class="clearfix"></div>
-
-            <div class="separator">
-            <p class="change_link">Already a member ?
-                <a href="#signin" class="to_register"> Log in </a>
-            </p>
-
-            <div class="clearfix"></div>
-            <br />
-
-            <div>
-                <h1><i class="fa fa-paw"></i> Gentelella Alela!</h1>
-                <p>©2016 All Rights Reserved. Gentelella Alela! is a Bootstrap 3 template. Privacy and Terms</p>
-            </div>
-            </div>
-        </form>
-        </section>
-    </div>
+        </div>
     </div>
 @endsection

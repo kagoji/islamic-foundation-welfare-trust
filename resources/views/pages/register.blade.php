@@ -30,247 +30,253 @@
                             <form action="{{ url('/administrator/register/member') }}" class="form-horizontal form-label-left"
                                 method="post">
                                 @csrf
-                                <h4>Basic Information</h4>
-                                <div class="ln_solid"></div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member-name">Member Name
-                                        <span class="required">*</span>
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <input type="text" id="member_name" name="member_name" required="required"
-                                            class="form-control col-md-7 col-xs-12 parsley-success">
-                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                <div class="x_panel">
+                                    <div class="x_title">
+                                        <h2><i class="fa fa-book"></i>Basic Information</h2>
+                                        <div class="clearfix"></div>
                                     </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member_type">Member Type
-                                        <span class="required">*</span>
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12 d-flex">
-                                        <div class="radio">
-                                            <label class="hover">
-                                                <div class="iradio_flat-green hover" style="position: relative;"><input
-                                                        type="radio" class="flat" name="member_type"
-                                                        style="position: absolute; opacity: 0;"><ins class="iCheck-helper"
-                                                        style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                </div> Khatib
+                                    <div class="x_content">
+                                        <div class="form-group">
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <label for="member-name">Member Name
+                                                    <span class="required">*</span>
+                                                </label>
+                                                <input type="text" id="member_name" name="member_name" required="required"
+                                                    class="form-control col-md-7 col-xs-12 parsley-success">
+                                                <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member_type">Member Type
+                                                <span class="required">*</span>
                                             </label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12 d-flex">
+                                                <div class="radio">
+                                                    <label class="hover">
+                                                        <div class="iradio_flat-green hover" style="position: relative;"><input
+                                                                type="radio" class="flat" name="member_type"
+                                                                style="position: absolute; opacity: 0;"><ins class="iCheck-helper"
+                                                                style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
+                                                        </div> Khatib
+                                                    </label>
+                                                </div>
+                                                <div class="radio">
+                                                    <label class="hover">
+                                                        <div class="iradio_flat-green hover" style="position: relative;"><input
+                                                                type="radio" class="flat" name="member_type"
+                                                                style="position: absolute; opacity: 0;"><ins class="iCheck-helper"
+                                                                style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
+                                                        </div> Imam
+                                                    </label>
+                                                </div>
+                                                <div class="radio">
+                                                    <label class="hover">
+                                                        <div class="iradio_flat-green hover" style="position: relative;"><input
+                                                                type="radio" class="flat" name="member_type"
+                                                                style="position: absolute; opacity: 0;"><ins class="iCheck-helper"
+                                                                style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
+                                                        </div> Muazzin
+                                                    </label>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="radio">
-                                            <label class="hover">
-                                                <div class="iradio_flat-green hover" style="position: relative;"><input
-                                                        type="radio" class="flat" name="member_type"
-                                                        style="position: absolute; opacity: 0;"><ins class="iCheck-helper"
-                                                        style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                </div> Imam
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member_id">Member ID
+                                                <span class="required">*</span>
                                             </label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-md-3 col-sm-3 col-xs-12">
+                                                        <select class="form-control">
+                                                            <option>Division</option>
+                                                            <option value="dhaka">Dhaka</option>
+                                                            <option value="chattogram">Chattogram</option>
+                                                            <option value="barishal">Barishal</option>
+                                                            <option value="khulna">Khulna</option>
+                                                            <option value="rajshahi">Rajshahi</option>
+                                                            <option value="rangpur">Rangpur</option>
+                                                            <option value="sylhet">Sylhet</option>
+                                                            <option value="mymensingh">Mymensingh</option>
+                                                        </select>
+                                                        <div class="row mt-5">
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                        </div>
+        
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xs-12">
+                                                        <select class="form-control">
+                                                            <option>District</option>
+                                                            <option value="dhaka">Dhaka</option>
+                                                            <option value="shariatpur">Shariatpur</option>
+                                                            <option value="gopalganj">Gopalganj</option>
+                                                            <option value="rajbari">Rajbari</option>
+                                                        </select>
+                                                        <div class="row mt-5">
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                        </div>
+        
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xs-12">
+                                                        <select class="form-control">
+                                                            <option>Upazilla</option>
+                                                            <option value="dhanmondi">Dhanmondi</option>
+                                                            <option value="naria">Naria</option>
+                                                            <option value="tungipara">Tungipara</option>
+                                                            <option value="gopalganj-sadar">Gopalganj Sadar</option>
+                                                        </select>
+                                                        <div class="row mt-5">
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xs-12">
+                                                        <select class="form-control">
+                                                            <option>Union</option>
+                                                            <option value="nashasan">Nashasan</option>
+                                                            <option value="rajabazar">Rajabazar</option>
+                                                            <option value="tungipara-uniion">Tungipara Union</option>
+                                                            <option value="gopalganj-union">Gopalganj Union</option>
+                                                        </select>
+                                                        <div class="row mt-5">
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <input type="text" id="social-media-account"
+                                                                    name="member_social_account" required="required"
+                                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                    data-parsley-id="5">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="radio">
-                                            <label class="hover">
-                                                <div class="iradio_flat-green hover" style="position: relative;"><input
-                                                        type="radio" class="flat" name="member_type"
-                                                        style="position: absolute; opacity: 0;"><ins class="iCheck-helper"
-                                                        style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                </div> Muazzin
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12"
+                                                for="member_profile_image">Member Image
                                             </label>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member_id">Member ID
-                                        <span class="required">*</span>
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <div class="row">
-                                            <div class="col-md-3 col-sm-3 col-xs-12">
-                                                <select class="form-control">
-                                                    <option>Division</option>
-                                                    <option value="dhaka">Dhaka</option>
-                                                    <option value="chattogram">Chattogram</option>
-                                                    <option value="barishal">Barishal</option>
-                                                    <option value="khulna">Khulna</option>
-                                                    <option value="rajshahi">Rajshahi</option>
-                                                    <option value="rangpur">Rangpur</option>
-                                                    <option value="sylhet">Sylhet</option>
-                                                    <option value="mymensingh">Mymensingh</option>
-                                                </select>
-                                                <div class="row mt-5">
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <div class="fileupload fileupload-new" data-provides="fileupload">
+                                                    <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
+                                                        <img src="{{ asset('assets/images/default.jpg') }}" alt="">
                                                     </div>
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
+                                                    <div class="fileupload-preview fileupload-exists"
+                                                        style="max-width: 150px; max-height: 150px; line-height: 20px;">
                                                     </div>
-                                                </div>
-
-                                            </div>
-                                            <div class="col-md-3 col-sm-3 col-xs-12">
-                                                <select class="form-control">
-                                                    <option>District</option>
-                                                    <option value="dhaka">Dhaka</option>
-                                                    <option value="shariatpur">Shariatpur</option>
-                                                    <option value="gopalganj">Gopalganj</option>
-                                                    <option value="rajbari">Rajbari</option>
-                                                </select>
-                                                <div class="row mt-5">
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
-                                                    </div>
-                                                </div>
-
-                                            </div>
-                                            <div class="col-md-3 col-sm-3 col-xs-12">
-                                                <select class="form-control">
-                                                    <option>Upazilla</option>
-                                                    <option value="dhanmondi">Dhanmondi</option>
-                                                    <option value="naria">Naria</option>
-                                                    <option value="tungipara">Tungipara</option>
-                                                    <option value="gopalganj-sadar">Gopalganj Sadar</option>
-                                                </select>
-                                                <div class="row mt-5">
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="col-md-3 col-sm-3 col-xs-12">
-                                                <select class="form-control">
-                                                    <option>Union</option>
-                                                    <option value="nashasan">Nashasan</option>
-                                                    <option value="rajabazar">Rajabazar</option>
-                                                    <option value="tungipara-uniion">Tungipara Union</option>
-                                                    <option value="gopalganj-union">Gopalganj Union</option>
-                                                </select>
-                                                <div class="row mt-5">
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
-                                                    </div>
-                                                    <div class="col-md-6">
-                                                        <input type="text" id="social-media-account"
-                                                            name="member_social_account" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5">
+                                                    <div class="user-edit-image-buttons">
+                                                        <span class="btn btn-dark btn-file">
+                                                            <span class="fileupload-new"><i class="fa fa-picture"></i>
+                                                                Select image
+                                                            </span>
+                                                            <span class="fileupload-exists"><i class="fa fa-picture"></i>
+                                                                Change
+                                                            </span>
+                                                            <input type="file" name="member_profile_image">
+                                                        </span>
+                                                        <a href="#" class="btn fileupload-exists btn-black"
+                                                            data-dismiss="fileupload">
+                                                            <i class="fa fa-times"></i> Remove
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12"
-                                        for="member_profile_image">Member Image
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <div class="fileupload fileupload-new" data-provides="fileupload">
-                                            <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
-                                                <img src="{{ asset('assets/images/default.jpg') }}" alt="">
-                                            </div>
-                                            <div class="fileupload-preview fileupload-exists"
-                                                style="max-width: 150px; max-height: 150px; line-height: 20px;">
-                                            </div>
-                                            <div class="user-edit-image-buttons">
-                                                <span class="btn btn-dark btn-file">
-                                                    <span class="fileupload-new"><i class="fa fa-picture"></i>
-                                                        Select image
-                                                    </span>
-                                                    <span class="fileupload-exists"><i class="fa fa-picture"></i>
-                                                        Change
-                                                    </span>
-                                                    <input type="file" name="member_profile_image">
-                                                </span>
-                                                <a href="#" class="btn fileupload-exists btn-black"
-                                                    data-dismiss="fileupload">
-                                                    <i class="fa fa-times"></i> Remove
-                                                </a>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12"
+                                                for="member_mobile_number">Member Mobile
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <input type="text" id="member_mobile_number" name="member_mobile_number"
+                                                    required="required" class="form-control col-md-7 col-xs-12 parsley-success"
+                                                    data-parsley-id="5">
+                                                <ul class="parsley-errors-list" id="parsley-id-5"></ul>
                                             </div>
                                         </div>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12"
-                                        for="member_mobile_number">Member Mobile
-                                        <span class="required">*</span>
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <input type="text" id="member_mobile_number" name="member_mobile_number"
-                                            required="required" class="form-control col-md-7 col-xs-12 parsley-success"
-                                            data-parsley-id="5">
-                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member_nid">Member NID
-                                        <span class="required">*</span>
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <input type="text" id="member_nid" name="member_nid" required="required"
-                                            class="form-control col-md-7 col-xs-12 parsley-success" data-parsley-id="5">
-                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12"
-                                        for="member_social_account">Social Media Account
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <input type="text" id="member_social_account" name="member_social_account"
-                                            required="required" class="form-control col-md-7 col-xs-12 parsley-success"
-                                            data-parsley-id="5">
-                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label class="control-label col-md-4 col-sm-4 col-xs-12"
-                                        for="member_social_account_link">Social Media Account Link
-                                    </label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <input type="text" id="member_social_account_link" name="member_social_account_link"
-                                            required="required" class="form-control col-md-7 col-xs-12 parsley-success"
-                                            data-parsley-id="5">
-                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <label for="member_registration_date" class="control-label col-md-4 col-sm-4 col-xs-12">Member
-                                        Registration Date</label>
-                                    <div class="col-md-8 col-sm-8 col-xs-12">
-                                        <fieldset>
-                                            <div class="control-group">
-                                                <div class="controls">
-                                                    <div class="input-prepend input-group">
-                                                        <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                        <input type="text" class="form-control" id="single_cal1" name="member_registration_date">
-                                                    </div>
-                                                </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12" for="member_nid">Member NID
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <input type="text" id="member_nid" name="member_nid" required="required"
+                                                    class="form-control col-md-7 col-xs-12 parsley-success" data-parsley-id="5">
+                                                <ul class="parsley-errors-list" id="parsley-id-5"></ul>
                                             </div>
-                                        </fieldset>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12"
+                                                for="member_social_account">Social Media Account
+                                            </label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <input type="text" id="member_social_account" name="member_social_account"
+                                                    required="required" class="form-control col-md-7 col-xs-12 parsley-success"
+                                                    data-parsley-id="5">
+                                                <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4 col-sm-4 col-xs-12"
+                                                for="member_social_account_link">Social Media Account Link
+                                            </label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <input type="text" id="member_social_account_link" name="member_social_account_link"
+                                                    required="required" class="form-control col-md-7 col-xs-12 parsley-success"
+                                                    data-parsley-id="5">
+                                                <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="member_registration_date" class="control-label col-md-4 col-sm-4 col-xs-12">Member
+                                                Registration Date</label>
+                                            <div class="col-md-8 col-sm-8 col-xs-12">
+                                                <fieldset>
+                                                    <div class="control-group">
+                                                        <div class="controls">
+                                                            <div class="input-prepend input-group">
+                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                <input type="text" class="form-control" id="single_cal1" name="member_registration_date">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </fieldset>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 

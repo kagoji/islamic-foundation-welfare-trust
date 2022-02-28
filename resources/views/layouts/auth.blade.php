@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{isset($page_title) ? $page_title : 'Islaimc wellfare trust foundation'}}</title>
+    <title>{{isset($page_title) ? $page_title : 'Islamic wellfare trust foundation'}}</title>
 
     <!-- Bootstrap -->
     <link href="{{ asset('vendors/bootstrap/dist/css/bootstrap.min.css') }}" rel="stylesheet">
@@ -19,12 +19,11 @@
     <link href="{{ asset('vendors/animate.css/animate.min.css') }}" rel="stylesheet">
 
     <!-- Custom Theme Style -->
-    <link href="{{ asset('build/css/custom.min.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('build/css/custom.min.css') }}" rel="stylesheet"> --}}
+    <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet">
   </head>
 
-  <body class="login">
-    <div>
-      @yield('content')
-    </div>
+  <body class="login example1 loginPageBody">
+    @yield('content')
   </body>
 </html>
