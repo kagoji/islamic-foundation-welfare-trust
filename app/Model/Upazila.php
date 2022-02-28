@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class MemberLoanInfo extends Model
+class Upazila extends Model
 {
     use SoftDeletes;
-    protected $table = 'member_loan_infos';
+    protected $table = 'upazilas';
     protected $guarded = [];
 }

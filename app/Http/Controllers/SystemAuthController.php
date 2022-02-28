@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Services\AuthService;
+use App\User;
+use App\System;
 use Illuminate\Http\Request;
+use App\Services\AuthService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\FacadesAuth;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
-use App\Services\System;
-use App\User;
-use Illuminate\Support\Facades\Auth;
 
 class SystemAuthController extends Controller
 {

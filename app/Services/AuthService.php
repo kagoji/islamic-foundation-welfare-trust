@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Models\MemberProfile;
+use App\Model\MemberProfile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use App\User;
