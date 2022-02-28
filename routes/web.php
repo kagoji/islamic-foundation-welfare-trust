@@ -21,6 +21,30 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
+
+$groups = [
+    'administrator', 'divisional-administrator','district-administrator'
+];
+
+foreach ($groups as $group) {
+
+    Route::prefix($group)->group(function () use ($group){
+
+        Route::group([ 'middleware' => 'auth'],function(){
+            Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
+            //Route::get('/dashboard', array('as' => 'login', 'task' => 'view', 'uses' => 'Admin\AdminController@adminDashboard'));
+            Route::get('/member/register', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Admin\AdminController@memberRegister'));
+            Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
+            Route::get('/member/profile-search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@searchProfile'));
+            Route::get('/member/profile/search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@getProfile'));
+        });
+        
+
+    });
+
+    
+}
+
 /*
 #######################
 ## Admin Routes
@@ -40,9 +64,8 @@ Route::group(['prefix' => 'administrator', 'middleware' => 'administrator'],func
 ## Divisional Admin Routes
 ######################
 */
-Route::group(['prefix' => 'divisional-administrator', 'middleware' => 'division_administrator'],function(){
+Route::group(['prefix' => 'divisional-administrator','middleware' => 'division_administrator'],function(){
     Route::get('/dashboard', array('as' => 'Divisional Amdin Dashboard', 'task' => 'view', 'uses' => 'DivisionalAdmin\DivisionalAdminController@adminDashboard'));
-    Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
 });
 
 /*
@@ -50,7 +73,6 @@ Route::group(['prefix' => 'divisional-administrator', 'middleware' => 'division_
 ## District Admin Routes
 ######################
 */
-Route::group(['prefix' => 'district-administrator', 'middleware' => 'district_administrator'],function(){
+Route::group(['prefix' => 'district-administrator','middleware' => 'district_administrator'],function(){
     Route::get('/dashboard', array('as' => 'District Amdin Dashboard', 'task' => 'view', 'uses' => 'DistrictAdmin\DistrcitAdminController@adminDashboard'));
-    Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
 });

@@ -16,9 +16,10 @@ class DivisionAdminAuth
      */
     public function handle($request, Closure $next)
     {
-        if((Auth::check()))
+        
+        if(Auth::check())
         {
-            if(((Auth::user()->user_type=="division-administrator")))
+            if(Auth::user()->user_type=="divisional-administrator")
                 return $next($request);
             else{
                 return redirect(Auth::user()->user_type.'/dashboard')->with('errormessage','You have not authorized !!');

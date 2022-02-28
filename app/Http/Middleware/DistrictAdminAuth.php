@@ -16,9 +16,9 @@ class DistrictAdminAuth
      */
     public function handle($request, Closure $next)
     {
-        if((Auth::check()))
+        if(Auth::check())
         {
-            if(((Auth::user()->user_type=="district-administrator")))
+            if(Auth::user()->user_type=="district-administrator")
                 return $next($request);
             else{
                 return redirect(Auth::user()->user_type.'/dashboard')->with('errormessage','You have not authorized !!');
