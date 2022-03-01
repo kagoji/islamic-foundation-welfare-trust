@@ -8,8 +8,7 @@
                 <div class="loginBody">
                     <div class="loginContent">
                         <div class="box-login btn-squared" style="display: block;">
-                            <img src="{{ asset('assets/images/Main.png') }}"
-                                class="img-responsive">
+                            <img src="{{ asset('assets/images/Main.png') }}" class="img-responsive">
                         </div>
                         <div class="box-login btn-squared loginData" style="display: block;">
                             <p>

@@ -117,3 +117,20 @@ body.loginPageBody  .copyright a {
     font-size: 14px;
     margin-left: 10px;
 }
+
+.dataTables_filter input[type=search] {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    margin-left: 5px;
+}
+
+.dataTables_length select {
+    padding: 2px 15px;
+    border: 1px solid #ccc;
+}
+
+.action-btn {
+    background: rgba(52,73,94,.94);
+    color: #fff;
+}

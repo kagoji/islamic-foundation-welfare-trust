@@ -2,7 +2,10 @@
     <div class="left_col scroll-view">
         <div class="navbar nav_title" style="border: 0;">
             <a href="index.html" class="site_title"><i class="fa fa-paw"></i>
-                <span>{{ Auth::user()->user_name }}</span></a>
+                <span>
+                    Islamic Foundation Welfare Trust
+                </span>
+            </a>
         </div>
 
         <div class="clearfix"></div>
@@ -14,7 +17,7 @@
             </div>
             <div class="profile_info">
                 <span>Welcome,</span>
-                <h2>{{ Auth::user()->user_name }}</h2>
+                <h2>{{ isset(Auth::user()->user_name) ? Auth::user()->user_name : '' }}</h2>
             </div>
         </div>
         <!-- /menu profile quick info -->
@@ -27,10 +30,13 @@
                 <h3>General</h3>
                 <ul class="nav side-menu">
                     <li>
-                      <a href="{{ url('/administrator/member/register') }}">Member Register</a></li>
+                        <a href="{{ url('/administrator/member/register') }}">Member Register</a></li>
                     </li>
                     <li>
-                      <a href="{{ url('/administrator/member/profile-search') }}">Profile Search</a></li>
+                        <a href="{{ url('/administrator/member/profile-search') }}">Profile Search</a></li>
+                    </li>
+                    <li>
+                        <a href="{{ url('/member/profiles') }}">Profiles</a></li>
                     </li>
                 </ul>
             </div>

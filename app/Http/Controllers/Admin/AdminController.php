@@ -44,7 +44,8 @@ class AdminController extends Controller
     public function memberRegister()
     {
         $data['page_title'] = $this->page_title;
-        return view('pages.register',$data);
+        //return view('pages.member-reg-details',$data);
+        return view('pages.registration',$data);
     }
     
     /**
@@ -82,5 +83,16 @@ class AdminController extends Controller
             return response()->json($member);
         }
 
+    }
+
+    
+    /**
+     * memberProfiles
+     *
+     * @return void
+     */
+    public function memberProfiles()
+    {
+        return view('pages.profiles');
     }
 }

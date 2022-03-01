@@ -21,6 +21,9 @@
     <!-- Custom Theme Style -->
     {{-- <link href="{{ asset('build/css/custom.min.css') }}" rel="stylesheet"> --}}
     <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet">
+
+    <link href="{{ asset('build/css/custom.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/login.css') }}" rel="stylesheet">
   </head>
 
   <body class="login example1 loginPageBody">

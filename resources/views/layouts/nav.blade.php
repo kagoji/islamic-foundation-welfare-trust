@@ -8,7 +8,7 @@
         <ul class="nav navbar-nav navbar-right">
           <li class="">
             <a href="javascript:;" class="user-profile dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-              <img src="{{ asset('images/img.jpg') }}" alt="">{{ Auth::user()->user_name }}
+              <img src="{{ asset('images/img.jpg') }}" alt="">{{ isset(Auth::user()->user_name) ? Auth::user()->user_name : '' }}
               <span class=" fa fa-angle-down"></span>
             </a>
             <ul class="dropdown-menu dropdown-usermenu pull-right">
