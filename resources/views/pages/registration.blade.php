@@ -206,8 +206,7 @@
                                                 <span class="required">*</span>
                                             </label>
                                             
-                                                <input type="text" id="member_name" name="member_name" 
-                                                    class="form-control ">
+                                                <input type="text" id="member_name" name="member_name" value="{{old('member_name')}}"  class="form-control ">
                                                
                                         </div>
                                         <div class="form-group">
@@ -216,9 +215,9 @@
                                                 <span class="required">*</span>
                                             </label>
                                             <p>
-                                                <input type="radio" class="flat" name="member_type"  value="khatib" required/>  Khatib
-                                                <input type="radio" class="flat" name="member_type"  value="imam"  required/>  Imam
-                                                <input type="radio" class="flat" name="member_type" value="muazzin"  required/>  Muazzin
+                                                <input type="radio" class="flat" name="member_type"  value="khatib"  required/>  Khatib
+                                                <input type="radio" class="flat" name="member_type"  value="imam"   required/>  Imam
+                                                <input type="radio" class="flat" name="member_type" value="muazzin"    required/>  Muazzin
                                                 
                                             </p>
                                         </div>
@@ -228,8 +227,7 @@
                                                 <span class="required">*</span>
                                             </label>
                                             <div class="">
-                                                <input type="text" id="member_mobile_number" name="member_mobile_number"
-                                                     class="form-control" required>
+                                                <input type="text" id="member_mobile_number" name="member_mobile_number" value="{{old('member_mobile_number')}}"  class="form-control" required>
                                                 
                                             </div>
                                         </div>
@@ -238,8 +236,7 @@
                                                 <span class="required">*</span>
                                             </label>
                                             <div class="">
-                                                <input type="text" id="member_nid" name="member_nid"
-                                                    class="form-control " required>
+                                                <input type="text" id="member_nid" name="member_nid" value="{{old('member_nid')}}" class="form-control " required>
                                            
                                             </div>
                                         </div>
@@ -252,7 +249,7 @@
                                                     <div class="controls">
                                                         <div class="input-prepend input-group">
                                                             <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                            <input type="text" class="form-control" id="single_cal1" name="member_registration_date" required>
+                                                            <input type="text" class="form-control" id="single_cal1" name="member_registration_date" value="{{old('member_registration_date')}}" required>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -260,9 +257,21 @@
                                             
                                         </div>
                                         <div class="form-group">
+                                            <label class="control-label" for="current_work_mosque_name"> Masjid Name ( current working)
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div class="">
+                                                <input type="text" id="current_work_mosque_name" name="current_work_mosque_name" value="{{old('current_work_mosque_name')}}" class="form-control" required>
+                                           
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
                                             <label class="" for="member_social_account">Social Media Account </label>
-                                       
-                                                <input type="text" id="member_social_account" name="member_social_account" class="form-control" >
+                                            <select class="form-control" name="member_social_account">
+                                                <option value="0">Social media </option>
+                                                <option value="facebook">Facebook</option>
+                                                <option value="twitter">Twitter</option>
+                                            </select>
  
                                         </div>
                                         <div class="form-group">
@@ -270,7 +279,7 @@
                                                 for="member_social_account_link">Social Media Account Link
                                             </label>
                                             <div class="">
-                                                <input type="text" id="member_social_account_link" name="member_social_account_link" class="form-control " >                                 
+                                                <input type="text" id="member_social_account_link" name="member_social_account_link" value="{{old('member_social_account_link')}}" class="form-control " >                                 
                                             </div>
                                         </div>
                                         
@@ -290,15 +299,16 @@
                                     <div class="x_content">
                                         
                                         <div class="form-group">
-                                            <label class="control-label" for="reg_work_mosque_name"> Masjid Name
+                                            <label class="control-label" for="membership_registration_mosque_name"> Masjid Name ( as Registration Period)
                                                 <span class="required">*</span>
                                             </label>
                                             <div class="">
-                                                <input type="text" id="reg_work_mosque_name" name="reg_work_mosque_name"
-                                                 class="form-control" required>
+                                                <input type="text" id="membership_registration_mosque_name" name="membership_registration_mosque_name" value="{{old('membership_registration_mosque_name')}}" class="form-control" required>
                                            
                                             </div>
                                         </div>
+
+                                        
                                         
 
                                         <div class="form-group">
@@ -309,38 +319,44 @@
                                                         <tr>
                                                             <th>Division</th>
                                                             <td>
-                                                                <input type="text" id="current-division" name="current_division_name" required="required" class="form-control  parsley-success" required readonly>
+                                                                <input type="text" id="current-division" name="member_registration_division" required="required" class="form-control  parsley-success" required readonly>
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <th>District</th>
                                                             <td>
-                                                                <input type="text" id="current-district" name="current_district_name" required="required" class="form-control  parsley-success" required readonly>
+                                                                <input type="text" id="current-district" name="member_registration_district" required="required" class="form-control  parsley-success" required readonly>
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <th>Upazilla</th>
                                                             <td>
-                                                                <input type="text" id="current-upazila" name="current_upazila_name" required="required" class="form-control  parsley-success" required readonly>
+                                                                <input type="text" id="current-upazila" name="member_registration_upazilla" required="required" class="form-control  parsley-success" required readonly>
                                                             </td>
                                                         </tr>
                                                        
                                                         <tr>
                                                             <th>Union/Ward</th>
                                                             <td>
-                                                                <input type="text" id="current-union" name="current_union_name" required="required" class="form-control  parsley-success" required readonly>
+                                                                <input type="text" id="current-union" name="member_registration_union" required="required" class="form-control  parsley-success" required readonly>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th>Thana</th>
+                                                            <td>
+                                                                <input type="text" id="current-mosque-name" name="meta_member_thana" value="{{old('meta_member_thana')}}" required="required" class="form-control  parsley-success" placeholder="Post Office" required >
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <th>Post Office</th>
                                                             <td>
-                                                                <input type="text" id="current-mosque-name" name="current_postOffice_name" required="required" class="form-control  parsley-success" placeholder="Post Office" required >
+                                                                <input type="text" id="current-mosque-name" name="meta_member_post_office" value="{{old('meta_member_post_office')}}" required="required" class="form-control  parsley-success" placeholder="Post Office" required >
                                                             </td>
                                                         </tr>
                                                         <tr>
                                                             <th>Village</th>
                                                             <td>
-                                                                <input type="text" id="current-mosque-name" name="current_village_name" required="required" class="form-control  parsley-success" placeholder="Village" required >
+                                                                <input type="text" id="current-mosque-name" name="meta_member_village" value="{{old('meta_member_village')}}" required="required" class="form-control  parsley-success" placeholder="Village" required >
                                                             </td>
                                                         </tr>
                                                     </tbody>
