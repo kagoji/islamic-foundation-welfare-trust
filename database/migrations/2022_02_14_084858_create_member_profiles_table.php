@@ -21,6 +21,8 @@ class CreateMemberProfilesTable extends Migration
             $table->string('member_profile_image')->nullable();
             $table->string('member_number');
             $table->date('member_registration_date');
+            $table->string('member_registration_division');
+            $table->bigInteger('member_registration_division_id');
             $table->string('member_registration_district');
             $table->bigInteger('member_registration_district_id');
             $table->string('member_registration_upazilla');

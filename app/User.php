@@ -3,10 +3,11 @@
 namespace App;
 
 
+use Illuminate\Support\Facades\Auth;
+use Intervention\Image\Facades\Image;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Support\Facades\Auth;
 
 class User extends Authenticatable
 {
@@ -48,6 +49,32 @@ class User extends Authenticatable
             }
             $loginstatuschange = User::where('email',Auth::user()->email)->update(array('login_status'=>$change_status));
             return $loginstatuschange;
+        }
+    }
+
+    /**
+     * Upload user image.
+     *
+     * @param string $img_location, $slug, $img_ext
+     * @return user profile image.
+     */
+    public static function memberProfileImageUpload($img_location,$district,$img_ext)
+    {
+
+        try {
+			$filename  = $district.'-'.time().'-'.rand(1111111,9999999).'.'.$img_ext;
+            $dir = "images/$district/profile/";
+			if (!file_exists($dir)) {
+				mkdir($dir, 0777, true);
+			}
+			$path = $dir. $filename;
+			Image::make($img_location)->resize(300, 300, function ($constraint) {$constraint->aspectRatio();$constraint->upsize();})->save($path);				
+            return url($path);
+			
+        } catch(\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage',"Something Wrong in Image.Please try upload correct Image!");
         }
     }
 }

@@ -19,10 +19,14 @@ class CreateMemberAddressMetasTable extends Migration
             $table->bigInteger('meta_member_id');
             $table->string('meta_member_name');
             $table->enum('meta_member_address_key',['current_working_address', 'permanent_address', 'present_address', 'registration_working_address']);
+            $table->string('meta_member_division');
+            $table->bigInteger('meta_member_division_id');
             $table->string('meta_member_district');
-            $table->bigInteger('meta_member_district_d');
+            $table->bigInteger('meta_member_district_id');
             $table->string('meta_member_upazilla');
             $table->bigInteger('meta_member_upazilla_id');
+            $table->string('meta_member_union');
+            $table->bigInteger('meta_member_union_id');
             $table->string('meta_member_thana');
             $table->string('meta_member_post_office');
             $table->string('meta_member_village');

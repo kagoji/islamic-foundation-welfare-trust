@@ -21,6 +21,11 @@ class UsersTableSeeder extends Seeder
                 'user_type' => 'administrator',
                 'user_nid' => '110000000000',
                 'user_status' => 'active',
+                'created_id' => -1,
+                'assign_division' => '',
+                'assign_division_id' =>-1,
+                'assign_district' => '',
+                'assign_district_id' => -1,
                 'password' => bcrypt('1234'),
             ]);
         }
