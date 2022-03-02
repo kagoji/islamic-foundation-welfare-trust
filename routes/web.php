@@ -39,13 +39,14 @@ foreach ($groups as $group) {
             Route::get('/member/profile/details/{encrypt_member_id}', array('as' => 'Member Profile Details', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberProfileDetails'));
            
             Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
-            Route::get('/member/profile-search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@searchProfile'));
-            Route::get('/member/profile/search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@getProfile'));
-
+            Route::get('/member/profile-search', array('as' => 'Member Profile Search', 'task' => 'view', 'uses' => 'Common\ProfileManageController@memberProfileSerachPage'));
+          
             #AjaxUpazilaList
             Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getDistrictListByDivison'));
             Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUpazilaListByDistrict'));
             Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUnionListByUpazila'));
+
+            #ProfileSearch
 
         });
         
@@ -61,12 +62,7 @@ foreach ($groups as $group) {
 ######################
 */
 Route::group(['prefix' => 'administrator', 'middleware' => 'administrator'],function(){
-    Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
     Route::get('/dashboard', array('as' => 'login', 'task' => 'view', 'uses' => 'Admin\AdminController@adminDashboard'));
-    Route::get('/member/register', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Admin\AdminController@memberRegister'));
-    Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
-    Route::get('/member/profile-search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@searchProfile'));
-    Route::get('/member/profile/search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@getProfile'));
 });
 
 /*
@@ -86,6 +82,3 @@ Route::group(['prefix' => 'divisional-administrator','middleware' => 'division_a
 Route::group(['prefix' => 'district-administrator','middleware' => 'district_administrator'],function(){
     Route::get('/dashboard', array('as' => 'District Amdin Dashboard', 'task' => 'view', 'uses' => 'DistrictAdmin\DistrcitAdminController@adminDashboard'));
 });
-
-
-Route::get('/member/profiles', array('as' => 'Divisional Amdin Dashboard', 'task' => 'view', 'uses' => 'Admin\AdminController@memberProfiles'));

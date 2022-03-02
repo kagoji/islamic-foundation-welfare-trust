@@ -26,15 +26,13 @@
             <div class="menu_section">
                 <h3>General</h3>
                 <ul class="nav side-menu">
+                   
                     <li>
-                        <a href="{{ url('/administrator/member/register') }}">Member Register</a></li>
-                    </li>
-                    <li>
-                        <a href="{{ url('/administrator/member/profile-search') }}">Profile Search</a></li>
+                        <a href="{{ url(Request()->route()->getPrefix().'/member/profile-search') }}">Profile Search</a></li>
                     </li>
                     <li class="{{isset($page_title) && ($page_title=='Member Registration') ? 'active' : ''}}"><a href="{{url(Request()->route()->getPrefix().'/member/registration')}}"><i class="fa fa-laptop"></i>Member<span class="label label-success pull-right">Registration</span></a></li>
                     <li>
-                        <a href="{{ url('/member/profiles') }}">Profiles</a></li>
+                        <a href="{{ url(Request()->route()->getPrefix().'/member/profiles') }}">Profiles</a></li>
                     </li>
                 </ul>
             </div>

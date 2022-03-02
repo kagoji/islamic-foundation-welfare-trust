@@ -39,7 +39,7 @@ class MemberRegistrationService{
                 $image = $request->file('member_profile_image');
                 $img_location = $image->getRealPath();
                 $img_ext = $image->getClientOriginalExtension();
-                $user_profile_image = User::memberProfileImageUpload($img_location,$request->current_district_name,$img_ext);
+                $user_profile_image = User::memberProfileImageUpload($img_location,$request->member_registration_district,$img_ext);
                 System::EventLogWrite('Member Registration: Profile Image URL ',$user_profile_image);
             } else {
                 $user_profile_image='';
@@ -80,6 +80,7 @@ class MemberRegistrationService{
             $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
             $memberProfile->member_social_account = $request->member_social_account;
             $memberProfile->member_social_account_link = $request->member_social_account_link;
+            $memberProfile->member_monthly_fees_start_date = $memberProfile->member_registration_date;
             $memberProfile->created_by = Auth::user()->user_name;
             $memberProfile->created_id = Auth::user()->id;
             $memberProfile->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';

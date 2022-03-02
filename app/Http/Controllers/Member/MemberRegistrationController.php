@@ -35,7 +35,7 @@ class MemberRegistrationController extends Controller
      public function memberRegistrationPage(){        
 
         $getPrefix= Request()->route()->getPrefix();
-        $prefix = !empty($getPrefix)? $getPrefix : '/'.Auth::user()->user_type;
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
         $data['all_divisions'] = Division::all();
 
         $data['prefix'] = $prefix;
@@ -58,7 +58,7 @@ class MemberRegistrationController extends Controller
             if($memberRegistration['status']){
                 
                 $encrypt_member_id = Crypt::encryptString($memberRegistration['member']->id);
-                return redirect(Request()->route()->getPrefix() . '/member/profile/details/' . $encrypt_member_id)->with('message', $memberRegistration['message']);
+                return redirect(Request()->route()->getPrefix(). '/member/profile/details/' . $encrypt_member_id)->with('message', $memberRegistration['message']);
             
             }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
 
@@ -83,7 +83,7 @@ class MemberRegistrationController extends Controller
 
             $member_id = Crypt::decryptString($encrypt_member_id);
             $getPrefix= Request()->route()->getPrefix();
-            $prefix = !empty($getPrefix)? $getPrefix : '/'.Auth::user()->user_type;
+            $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
            
 
             $data['prefix'] = $prefix;

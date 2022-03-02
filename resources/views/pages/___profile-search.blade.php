@@ -42,7 +42,7 @@
                     <div class="profile_img">
                         <div id="crop-avatar">
                             <!-- Current avatar -->
-                            <img class="img-responsive avatar-view" src="{{ asset('images/picture.jpg') }}" alt="Avatar"
+                            <img class="img-responsive avatar-view" src="{{ asset('images/user.png') }}" alt="Avatar"
                                 title="Change the avatar">
                         </div>
                     </div>

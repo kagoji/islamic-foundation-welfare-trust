@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Http\Controllers\Common;
+
+use App\System;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Services\MemberProfileService;
+use Illuminate\Support\Facades\Auth;
+
+class ProfileManageController extends Controller
+{
+    protected $memberProfileService;
+
+    public function __construct(MemberProfileService $memberProfileService)
+    {
+        $this->page_title = request()->route()->getName() ?? request()->route()->getName();
+        System::AccessLogWrite();
+        $getPrefix = Request()->route()->getPrefix();
+        $this->prefix = !empty($getPrefix) ? $getPrefix : (Auth::check() ? Auth::user()->user_type : '');
+        $this->memberProfileService = $memberProfileService;
+    }
+
+    /**
+     * Member Profile Search
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request mobile/nid/number
+     * @return 'current_working_address','permanent_address','present_address','registration_working_address'
+     */
+
+     public function memberProfileSerachPage(){
+
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+
+        if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
+
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
+
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+
+                #AddressMeta
+                $member_meta = isset($profile_data['data']['member_meta'])?$profile_data['data']['member_meta']:'';
+                $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
+
+                
+
+                if(isset($member_meta_address_collection['current_working_address']))
+                    $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
+                if(isset($member_meta_address_collection['permanent_address']))
+                    $data['permanent_address'] = collect($member_meta_address_collection['permanent_address']);
+
+                if(isset($member_meta_address_collection['present_address']))
+                    $data['present_address'] = collect($member_meta_address_collection['present_address']);
+
+                if(isset($member_meta_address_collection['registration_working_address']))
+                    $data['registration_working_address'] = collect($member_meta_address_collection['registration_working_address']);
+
+                #FeesCalCulate
+                $data['member_fees'] = isset($profile_data['data']['member_fees'])?$profile_data['data']['member_fees']:'';
+                $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
+                $data['fees_month_pay_count'] = count($data['member_fees']);
+                $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
+                $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
+
+                $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
+                $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
+
+               //dd(collect($data['member_fees'])->last()->created_at);
+                //dd($profile_data);
+                //dd($data['registration_working_address']);
+            }else{
+                return redirect($prefix.'/member/profile-search')->with('errormessage', $profile_data['message']);
+            }
+
+        }
+       
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        return view('pages.profile-search',$data);
+ 
+     }
+}
