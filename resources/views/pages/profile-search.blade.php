@@ -252,9 +252,14 @@
                                         <div class="x_content">
                                             
                                             <div class="loan_content">
-                                                <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p>
+                                                @if(isset($member_loans)&& !empty($member_loans))
+                                                    <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                                    <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                                    <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p>
+                                                @else
+                                                    <p>No loans available</p>
+                                                @endif
+                                                
                                             </div>
                                         </div>
                                     </div>

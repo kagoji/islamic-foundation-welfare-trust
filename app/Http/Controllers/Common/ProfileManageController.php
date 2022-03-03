@@ -45,8 +45,6 @@ class ProfileManageController extends Controller
                 $member_meta = isset($profile_data['data']['member_meta'])?$profile_data['data']['member_meta']:'';
                 $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
 
-                
-
                 if(isset($member_meta_address_collection['current_working_address']))
                     $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
                 if(isset($member_meta_address_collection['permanent_address']))
