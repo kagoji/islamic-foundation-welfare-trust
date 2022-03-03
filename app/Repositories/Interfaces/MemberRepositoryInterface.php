@@ -5,6 +5,5 @@ namespace App\Repositories\Interfaces;
 
 interface MemberRepositoryInterface
 {
-   
-
+    
 }

@@ -20,7 +20,7 @@ class CreateMemberDonationDistributionsTable extends Migration
             $table->string('donation_member_name');
             $table->string('donation_member_leadger_number');
             $table->float('donation_amount');
-            $table->date('donation_fiscale_year');
+            $table->string('donation_fiscale_year');
             $table->string('donation_description');
             $table->date('donation_date');
             $table->string('created_by');

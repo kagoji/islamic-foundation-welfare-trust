@@ -81,11 +81,10 @@
                     <form action="{{ url($prefix.'/member/registration') }}" class="form-horizontal"
                                 method="post" enctype="multipart/form-data">
                         @csrf
-                        
                         <div class="col-md-8 col-sm-8 col-xs-12">
                             <div class="x_panel">
                                 <div class="x_title">
-                                  <h2><i class="fa fa-bookmark"></i> Menber Number <span class="required">*</span></h2>
+                                  <h2><i class="fa fa-bookmark"></i> Member Number <span class="required">*</span></h2>
                                   <div class="clearfix"></div>
                                 </div>
                                 <div class="x_content">
@@ -307,9 +306,6 @@
                                            
                                             </div>
                                         </div>
-
-                                        
-                                        
 
                                         <div class="form-group">
                                             <label class="control-label">Member Registration Address</label>

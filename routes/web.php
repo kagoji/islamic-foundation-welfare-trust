@@ -37,7 +37,13 @@ foreach ($groups as $group) {
             Route::get('/member/registration', array('as' => 'Member Registration', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationPage'));
             Route::post('/member/registration', array('as' => 'Member Registration', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationSubmit'));
             Route::get('/member/profile/details/{encrypt_member_id}', array('as' => 'Member Profile Details', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberProfileDetails'));
-           
+            Route::post('/member/profile/details/{encrypt_member_id}', array('as' => 'Member Profile Details', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileDetails'));
+            Route::post('/member/profile/education/{encrypt_member_id}', array('as' => 'Member Profile Education', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileEducation'));
+            Route::post('/member/profile/fees/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileFees'));
+            Route::post('/member/profile/loan/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileLoan'));
+            Route::post('/member/profile/donation/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileDonation'));
+
+
             Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
             Route::get('/member/profile-search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@searchProfile'));
             Route::get('/member/profile/search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@getProfile'));
@@ -63,7 +69,7 @@ foreach ($groups as $group) {
 Route::group(['prefix' => 'administrator', 'middleware' => 'administrator'],function(){
     Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
     Route::get('/dashboard', array('as' => 'login', 'task' => 'view', 'uses' => 'Admin\AdminController@adminDashboard'));
-    Route::get('/member/register', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Admin\AdminController@memberRegister'));
+    // Route::get('/member/register', array('as' => 'Member Register', 'task' => 'view', 'uses' => 'Admin\AdminController@memberRegister'));
     Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
     Route::get('/member/profile-search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@searchProfile'));
     Route::get('/member/profile/search', array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@getProfile'));

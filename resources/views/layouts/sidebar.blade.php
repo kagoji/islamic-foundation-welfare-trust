@@ -27,7 +27,7 @@
                 <h3>General</h3>
                 <ul class="nav side-menu">
                     <li>
-                        <a href="{{ url('/administrator/member/register') }}">Member Register</a></li>
+                        <a href="{{ url('/administrator/member/registration') }}">Member Register</a></li>
                     </li>
                     <li>
                         <a href="{{ url('/administrator/member/profile-search') }}">Profile Search</a></li>
