@@ -163,7 +163,7 @@
                                         <div class="">
                                             <div class="fileupload fileupload-new" data-provides="fileupload">
                                                 <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
-                                                    <img src="{{ asset('assets/images/default.jpg') }}" alt="">
+                                                    <img src="{{ asset('assets/images/user.png') }}" alt="">
                                                 </div>
                                                 <div class="fileupload-preview fileupload-exists"
                                                     style="max-width: 150px; max-height: 150px; line-height: 20px;">

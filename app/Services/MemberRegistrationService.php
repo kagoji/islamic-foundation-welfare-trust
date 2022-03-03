@@ -8,6 +8,8 @@ use App\Model\Division;
 use App\Model\MemberAddressMeta;
 use App\Model\MemberDonationDistribution;
 use App\Model\MemberEducationalQualification;
+use App\Model\MemberLoanInfo;
+use App\Model\MemberLoanPaymentHistory;
 use App\Model\MemberMonthlyFeesHistory;
 use App\User;
 use Exception;
@@ -22,6 +24,7 @@ use Illuminate\Support\Facades\DB;
 
 use Illuminate\Support\Facades\Auth;
 use App\Repositories\Interfaces\MemberRepositoryInterface;
+use Carbon\Carbon;
 use DateInterval;
 use DatePeriod;
 use DateTime;
@@ -50,7 +53,7 @@ class MemberRegistrationService{
                 $image = $request->file('member_profile_image');
                 $img_location = $image->getRealPath();
                 $img_ext = $image->getClientOriginalExtension();
-                $user_profile_image = User::memberProfileImageUpload($img_location,$request->current_district_name,$img_ext);
+                $user_profile_image = User::memberProfileImageUpload($img_location,$request->member_registration_district,$img_ext);
                 System::EventLogWrite('Member Registration: Profile Image URL ',$user_profile_image);
             } else {
                 $user_profile_image='';
@@ -91,6 +94,7 @@ class MemberRegistrationService{
             $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
             $memberProfile->member_social_account = $request->member_social_account;
             $memberProfile->member_social_account_link = $request->member_social_account_link;
+            $memberProfile->member_monthly_fees_start_date = $memberProfile->member_registration_date;
             $memberProfile->created_by = Auth::user()->user_name;
             $memberProfile->created_id = Auth::user()->id;
             $memberProfile->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
@@ -154,27 +158,37 @@ class MemberRegistrationService{
             if(isset($memberProfile) && !empty($memberProfile)){
                 foreach($request->meta_member_address_key as $key => $value){
                
+                    #division
                     if(array_key_exists($value,$request->division)){
                         $division = Division::where('id', $request->division[$value])->first();
                     }
+
+                    #district
                     if(array_key_exists($value,$request->district)){
                         $district = District::where('id', $request->district[$value])->first();
                     }
+
+                    #upazilla
                     if(array_key_exists($value,$request->upazila)){
                         $upazila = Upazila::where('id', $request->upazila[$value])->first();
                     }
+
+                    #union
                     if(array_key_exists($value,$request->union)){
                         $union = Union::where('id', $request->union[$value])->first();
                     }
         
+                    #thana
                     if(array_key_exists($value,$request->thana)){
                         $thana = $request->thana[$value];
                     }
-        
+
+                    #post office
                     if(array_key_exists($value,$request->post_office)){
                         $post_office = $request->post_office[$value];
                     }
         
+                    #village
                     if(array_key_exists($value,$request->village)){
                         $village = $request->village[$value];
                     }
@@ -206,7 +220,7 @@ class MemberRegistrationService{
                     $memberAddreessMeta->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $memberAddreessMeta->save(); 
     
-                    System::EventLogWrite('Member Registration: Registration Address Meta',json_encode($memberAddreessMeta));
+                    System::EventLogWrite('Member Registration Detail: Registration Address Meta',json_encode($memberAddreessMeta));
                 }
                 return ['status' => true, 'message' => 'Member Address Saved Successfully.', 'member'=>$memberProfile];
                 
@@ -237,17 +251,22 @@ class MemberRegistrationService{
 
                 foreach($request->eduation_qualication as $key => $value){
                
+                    #exam name
                     if(array_key_exists($key,$request->education_exam_name)){
                         $exam = $request->education_exam_name[$key];
                     }
          
+                    #university name
                     if(array_key_exists($key,$request->education_exam_board_or_university)){
                         $university = $request->education_exam_board_or_university[$key];
                     }
+
+                    #passedyear
                     if(array_key_exists($key,$request->exam_passed_year)){
                         $passedYear = $request->exam_passed_year[$key];
                     }
         
+                    #result
                     if(array_key_exists($key,$request->exam_result)){
                         $result = $request->exam_result[$key];
                     }
@@ -267,7 +286,7 @@ class MemberRegistrationService{
                     $memberEducation->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $memberEducation->save();
                 
-                    System::EventLogWrite('Member Registration: Registration Educationqualification',json_encode($memberEducation));
+                    System::EventLogWrite('Member Registration Detail: Registration Educationqualification',json_encode($memberEducation));
                 }
                 return ['status' => true, 'message' => 'Member Educationqualification Saved Successfully.', 'member'=>$memberProfile];
                 
@@ -278,9 +297,10 @@ class MemberRegistrationService{
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Member education qualification not saved, please check your input'];
         }
-
         
     }
+
+    
 
     public function memberProfileFeesSubmitProcess($request, $id)
     {
@@ -316,9 +336,9 @@ class MemberRegistrationService{
                     $memberFees->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
                     $memberFees->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $memberFees->save();
+                    System::EventLogWrite('Member Registration Detail: Registration Fees',json_encode($memberFees));
                 }
 
-                System::EventLogWrite('Member Registration: Registration Fees',json_encode($memberFees));
                 return ['status' => true, 'message' => 'Member Fees Saved Successfully.', 'fees'=>$memberFees];
                 
             }else return redirect()->back()->with('errormessage', 'Data not found!') ;
@@ -330,6 +350,93 @@ class MemberRegistrationService{
         }
     }
 
+    public function memberProfileLoanSubmitProcess($request, $id)
+    {
+        $memberProfile = MemberProfile::where('id',$id)->first();
+
+        try {
+            if(isset($memberProfile) && !empty($memberProfile)){
+            
+                DB::beginTransaction();
+
+                #fiscale year
+                $fiscaleYear = implode('/', $request->loan_fiscale_year);
+
+                #total emi
+                $totalEmi = $request->total_emi_count;
+
+                #loan emi amount 
+                $loanEmiAmount = $request->loan_emi_amount;
+
+                #loan start date
+                $loanStartDate = date('Y-m-d', strtotime($request->loan_start_date));
+
+                #loan end date
+                $loanEndDate = date('Y-m-d', strtotime($request->loan_end_date));
+
+                $loanInfo = new MemberLoanInfo();
+                $loanInfo->loan_member_id = $memberProfile->id;
+                $loanInfo->loan_member_name = $memberProfile->member_name;
+                $loanInfo->loan_start_date = $loanStartDate;
+                $loanInfo->loan_end_date = $loanEndDate;
+                $loanInfo->total_loan_amount = $totalEmi * $loanEmiAmount;
+                $loanInfo->total_emi_count = $totalEmi;
+                $loanInfo->loan_emi_amount = $loanEmiAmount;
+                $loanInfo->loan_fiscale_year = $fiscaleYear;
+                $loanInfo->loan_description = $request->loan_description;
+                $loanInfo->loan_status = 'paid';
+
+                $loanInfo->created_by = Auth::user()->user_name;
+                $loanInfo->created_id = Auth::user()->id;
+                $loanInfo->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                $loanInfo->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
+                $loanInfo->save();
+
+                System::EventLogWrite('Member Registration Detail: Registration Loan',json_encode($loanInfo));
+
+                #if end date is not found current months will be the end date
+                $now = Carbon::now();
+                $date = $now->startOfMonth();
+
+                $start    = new DateTime($loanStartDate);
+                $end      = new DateTime($loanEndDate ? $loanEndDate : $date);
+                $interval = DateInterval::createFromDateString('1 month');
+                $period   = new DatePeriod($start, $interval, $end);
+
+                foreach($period as $dt){
+
+                    $loanHistroy = new MemberLoanPaymentHistory();
+                    $loanHistroy->loan_info_id = $loanInfo->id;
+                    $loanHistroy->loan_payment_member_id = $memberProfile->id;
+                    $loanHistroy->loan_payment_member_name = $memberProfile->member_name;
+                    $loanHistroy->loan_payment_leadger_number = $request->loan_payment_leadger_number;
+                    $loanHistroy->loan_payment_year = $dt->format("Y");
+                    $loanHistroy->loan_payment_months = $dt->format("m");
+                    $loanHistroy->loan_payment_emi_amount = $request->loan_payment_emi_amount;
+                    $loanHistroy->loan_payment_way = $request->loan_payment_way;
+    
+                    $loanHistroy->created_by = Auth::user()->user_name;
+                    $loanHistroy->created_id = Auth::user()->id;
+                    $loanHistroy->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                    $loanHistroy->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
+                    $loanHistroy->save();
+                    System::EventLogWrite('Member Registration Detail: Registration Loan History',json_encode($loanHistroy));
+
+                }
+
+                DB::commit();
+                return ['status' => true, 'message' => 'Member Loan Related Data Successfully.', 'loanInfo'=>$loanInfo, 'loanHistroy'=>$loanHistroy];
+                
+            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Member loan not saved, please check your input'];
+        }
+    }
+
     public function memberProfileDonationSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
@@ -337,6 +444,7 @@ class MemberRegistrationService{
         try {
             if(isset($memberProfile) && !empty($memberProfile)){
 
+                #forward slash fiscal year
                 $fiscaleYear = implode('/', $request->donation_fiscale_year);
 
                 $memberDonation = new MemberDonationDistribution();
@@ -346,9 +454,10 @@ class MemberRegistrationService{
                 $memberDonation->donation_fiscale_year = $fiscaleYear;
                 $memberDonation->donation_date = date('Y-m-d', strtotime($request->donation_date));
                 $memberDonation->donation_amount = $request->donation_amount;
+                $memberDonation->donation_description = $request->donation_description;
                 $memberDonation->save();
 
-                System::EventLogWrite('Member Registration: Donation',json_encode($memberDonation));
+                System::EventLogWrite('Member Registration Detail: Donation',json_encode($memberDonation));
                 return ['status' => true, 'message' => 'Member Donation Saved Successfully.', 'fees'=>$memberDonation];
                 
             }else return redirect()->back()->with('errormessage', 'Data not found!') ;

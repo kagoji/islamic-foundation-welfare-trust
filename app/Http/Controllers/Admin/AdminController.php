@@ -66,23 +66,7 @@ class AdminController extends Controller
      */
     public function searchProfile()
     {
-        return view('pages.profile_search');
-    }
-    
-    /**
-     * getProfile
-     *
-     * @return void
-     */
-    public function getProfile(Request $request){
-        $nid = $request->input('nid');
-        $mobile = $request->input('mobile');
-
-        $member = User::where('user_mobile_number', $mobile)->where('user_nid', $nid)->first();
-        if(isset($member)){
-            return response()->json($member);
-        }
-
+        //return view('pages.profile_search');
     }
 
     

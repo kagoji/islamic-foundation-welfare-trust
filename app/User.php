@@ -67,7 +67,7 @@ class User extends Authenticatable
 			if (!file_exists($dir)) {
 				mkdir($dir, 0777, true);
 			}
-			$path = $dir. $filename;
+			$path = $dir.$filename;
 			Image::make($img_location)->resize(300, 300, function ($constraint) {$constraint->aspectRatio();$constraint->upsize();})->save($path);				
             return url($path);
 			

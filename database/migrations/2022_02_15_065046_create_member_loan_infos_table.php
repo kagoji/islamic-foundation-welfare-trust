@@ -24,7 +24,7 @@ class CreateMemberLoanInfosTable extends Migration
             $table->float('total_emi_count');
             $table->float('loan_emi_amount');
             $table->date('loan_fiscale_year');
-            $table->string('load_description');
+            $table->string('loan_description');
             $table->enum('loan_status',['paid', 'due']);
             $table->string('created_by');
             $table->bigInteger('created_id');

@@ -840,74 +840,20 @@ class System extends Model
     }
 
     /********************************************
-    ## Case tracking status array
+    ## getMonthsBetweenDates
     *********************************************/
-    public static function caseStatus()
+    public static function getMonthsBetweenDates(string $start_date, string $end_date): ?int
     {
-        $status = [
-            'generated' => 'Case ID Genereated',
-            'assigned' => 'Assigned',
-            'quotation' => 'Quatation',
-            'quotation_accept' => 'Quotation Accepted',
-            'agreement' => 'Agreement',
-            'delivery' => 'Delivery',
-            'complete' => 'Complete',
-        ];
-
-        return $status;
+        $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
+        $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
+        $interval = $startDate->diff($endDate);
+        $months = ($interval->y * 12) + $interval->m;
+        
+       return $startDate > $endDate ? -$months : $months;
+        
     }
 
-    /********************************************
-    ## Case tracking status Level
-    *********************************************/
-    public static function caseStatusLevel($state)
-    {
-        $status = [
-            'generated' => 1,
-            'assigned' => 2,
-            'quotation' => 3,
-            'quotation_accept' => 4,
-            'agreement' => 5,
-            'delivery' => 6,
-            'complete' => 7,
-        ];
-
-        return $status[$state];
-    }
-
-    /********************************************
-    ## RFQ tracking status array
-    *********************************************/
-    public static function rfqStatus()
-    {
-        $status = [
-            'accepted' => 'Accepted',
-            'quotation' => 'Quatation',
-            'quotation_accept' => 'Quotation Accepted',
-            'agreement' => 'Agreement',
-            'delivery' => 'Delivery',
-            'complete' => 'Complete',
-        ];
-
-        return $status;
-    }
-
-    /********************************************
-    ## RFQ tracking status array
-    *********************************************/
-    public static function rfqStatusLevel($state)
-    {
-        $status = [
-            'accepted' => 1,
-            'quotation' => 2,
-            'quotation_accept' => 3,
-            'agreement' => 4,
-            'delivery' => 5,
-            'complete' => 6,
-        ];
-
-        return $status[$state];
-    }
+    
 
 
 ####################### End #####################################
