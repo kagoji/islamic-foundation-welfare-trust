@@ -86,7 +86,6 @@ class MemberRegistrationController extends Controller
 
     public function memberProfileDetails($encrypt_member_id){
         try {
-
             $member_id = Crypt::decryptString($encrypt_member_id);
             $data['member_id'] = $encrypt_member_id;
             $data['member'] = MemberProfile::where('id', $member_id)->first();
@@ -143,56 +142,6 @@ class MemberRegistrationController extends Controller
         }
     }
 
-    public function saveMemberProfileFees(MemberFeesRequest $request, $encrypt_member_id)
-    {
-
-        try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
-            $memberRegistration = $this->memberRegistrationService->memberProfileFeesSubmitProcess($request, $member_id);
-
-            if($memberRegistration['status']){
-                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$encrypt_member_id)->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
-
-        } catch (\Exception $e) {
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage', $e->getMessage());
-        }
-    }
-
-    public function saveMemberProfileLoan(MemberLoanRequest $request, $encrypt_member_id)
-    {
-      
-        try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
-            $memberRegistration = $this->memberRegistrationService->memberProfileLoanSubmitProcess($request, $member_id);
-
-            if($memberRegistration['status']){
-                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$encrypt_member_id)->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
-
-        } catch (\Exception $e) {
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage', $e->getMessage());
-        }
-    }
-
-    public function saveMemberProfileDonation(MemberDonationRequest $request, $encrypt_member_id)
-    {
-        try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
-            $memberRegistration = $this->memberRegistrationService->memberProfileDonationSubmitProcess($request, $member_id);
-
-            if($memberRegistration['status']){
-                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$encrypt_member_id)->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
-
-        } catch (\Exception $e) {
-            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage', $e->getMessage());
-        }
-    }
+    
+    
 }

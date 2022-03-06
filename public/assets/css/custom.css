@@ -138,3 +138,8 @@ body.loginPageBody  .copyright a {
 .col-md-11.custom-pad{
     padding-left: 0;
 }
+
+#x_title {
+    display: flex;
+    justify-content: space-between;
+}

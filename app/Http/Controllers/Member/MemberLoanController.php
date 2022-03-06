@@ -1,0 +1,87 @@
+<?php
+
+namespace App\Http\Controllers\Member;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\MemberLoanRequest;
+use App\Model\MemberLoanInfo;
+use App\Model\MemberLoanPaymentHistory;
+use App\Services\MemberProfileService;
+use App\Services\MemberRegistrationService;
+use App\System;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Crypt;
+
+class MemberLoanController extends Controller
+{
+    protected $memberProfileService;
+    protected $memberRegistrationService;
+
+    public function __construct(MemberRegistrationService $memberRegistrationService, MemberProfileService $memberProfileService)
+    {
+        $this->page_title = request()->route()->getName() ?? request()->route()->getName();
+        System::AccessLogWrite();
+        $getPrefix = Request()->route()->getPrefix();
+        $this->prefix = !empty($getPrefix) ? $getPrefix : (Auth::check() ? Auth::user()->user_type : '');
+        $this->memberProfileService = $memberProfileService;
+        $this->memberRegistrationService = $memberRegistrationService;
+    }
+
+    public function memberLoanPage()
+    {
+        if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+            }
+        }
+
+        $data['member_id'] = Crypt::encryptString(isset($data['profile']) ? $data['profile']->id : '');
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $data['prefix'] = $prefix;
+        $data['loan_infos'] = MemberLoanInfo::all();
+        $data['loanInfoId'] = isset($_GET['loan_info_id']) ? $_GET['loan_info_id'] : '';
+        $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $data['loanInfoId'])->get();
+        $data['due_loans'] = MemberLoanInfo::where('loan_status', 'due')->get();
+        return view('pages.loan', $data);
+    }
+
+    public function saveMemberProfileLoan(MemberLoanRequest $request, $encrypt_member_id)
+    {
+      
+        try {
+            $member_id =  Crypt::decryptString($encrypt_member_id);
+            $memberLoanInfo = $this->memberRegistrationService->memberProfileLoanSubmitProcess($request, $member_id);
+            
+            if($memberLoanInfo['status']){
+                return redirect()->back()->with('message', $memberLoanInfo['message']);
+            }else return redirect()->back()->with('errormessage', $memberLoanInfo['message']) ;
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage', $e->getMessage());
+        }
+    }
+
+
+    public function saveMemberLoanHistory(Request $request, $encrypt_member_id)
+    {
+      
+        try {
+            $member_id =  Crypt::decryptString($encrypt_member_id);
+            $memberLoanHistory = $this->memberRegistrationService->memberLoanHistorySubmitProcess($request, $member_id);
+
+            if($memberLoanHistory['status']){
+                return redirect()->back()->with('message', $memberLoanHistory['message']);
+            }else return redirect()->back()->with('errormessage', $memberLoanHistory['message']) ;
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage', $e->getMessage());
+        }
+    }
+}

@@ -60,7 +60,7 @@ class ProfileManageController extends Controller
 
                 #FeesCalCulate
                 $data['member_fees'] = isset($profile_data['data']['member_fees'])?$profile_data['data']['member_fees']:'';
-                $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
+                // $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
                 $data['fees_month_pay_count'] = count($data['member_fees']);
                 $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
                 $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
@@ -69,7 +69,7 @@ class ProfileManageController extends Controller
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
 
                //dd(collect($data['member_fees'])->last()->created_at);
-                //dd($profile_data);
+                // dd($profile_data);
                 //dd($data['registration_working_address']);
             }else{
                 return redirect($prefix.'/member/profile-search')->with('errormessage', $profile_data['message']);

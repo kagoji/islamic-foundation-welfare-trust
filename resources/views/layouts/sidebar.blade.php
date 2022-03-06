@@ -26,18 +26,30 @@
             <div class="menu_section">
                 <h3>General</h3>
                 <ul class="nav side-menu">
-                   
                     <li>
-                        <a href="{{ url(Request()->route()->getPrefix().'/member/profile-search') }}">Profile Search</a></li>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}">Profile
+                            Search</a>
                     </li>
-                    <li class="{{isset($page_title) && ($page_title=='Member Registration') ? 'active' : ''}}"><a href="{{url(Request()->route()->getPrefix().'/member/registration')}}"><i class="fa fa-laptop"></i>Member<span class="label label-success pull-right">Registration</span></a></li>
-                    <li>
-                        <a href="{{ url(Request()->route()->getPrefix().'/member/profiles') }}">Profiles</a></li>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'Member Registration' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/registration') }}">
+                            <i class="fa fa-laptop"></i>Member<span class="label label-success pull-right">Registration</span>
+                        </a>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'Member Fees' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/fees') }}">Member Fees</a>
+                    </li>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'Member Loan' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/loan') }}">Member Loan</a>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'Member Donation' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/donation') }}">Member Donation</a>
                     </li>
                 </ul>
             </div>
         </div>
-        
+
         <!-- /sidebar menu -->
     </div>
 </div>

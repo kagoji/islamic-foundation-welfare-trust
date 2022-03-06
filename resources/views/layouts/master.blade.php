@@ -35,6 +35,9 @@
     <link href="{{ asset('build/css/custom.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/custom.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('assets/plugins/bootstrap-fileupload/bootstrap-fileupload.min.css') }}">
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/css/bootstrap-datepicker.css"
+        rel="stylesheet" />
     @yield('Css')
   </head>
 
@@ -105,6 +108,7 @@
     <script src="{{ asset('build/js/custom.min.js') }}"></script>
     <input type="hidden" class="site_url" value="{{url('/')}}">
     <input type="hidden" class="site_prefix" value="{{Request()->route()->getPrefix()}}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.6.4/js/bootstrap-datepicker.js"></script>
 
     @yield('JScript')
 	

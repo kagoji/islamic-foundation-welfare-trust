@@ -336,7 +336,7 @@ class MemberRegistrationService{
                     $memberFees->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
                     $memberFees->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $memberFees->save();
-                    System::EventLogWrite('Member Registration Detail: Registration Fees',json_encode($memberFees));
+                    System::EventLogWrite('Member Registration Detail: Member Fees',json_encode($memberFees));
                 }
 
                 return ['status' => true, 'message' => 'Member Fees Saved Successfully.', 'fees'=>$memberFees];
@@ -357,8 +357,6 @@ class MemberRegistrationService{
         try {
             if(isset($memberProfile) && !empty($memberProfile)){
             
-                DB::beginTransaction();
-
                 #fiscale year
                 $fiscaleYear = implode('/', $request->loan_fiscale_year);
 
@@ -383,7 +381,7 @@ class MemberRegistrationService{
                 $loanInfo->total_emi_count = $totalEmi;
                 $loanInfo->loan_emi_amount = $loanEmiAmount;
                 $loanInfo->loan_fiscale_year = $fiscaleYear;
-                $loanInfo->loan_description = $request->loan_description;
+                $loanInfo->loan_title = $request->loan_title;
                 $loanInfo->loan_status = 'paid';
 
                 $loanInfo->created_by = Auth::user()->user_name;
@@ -393,6 +391,31 @@ class MemberRegistrationService{
                 $loanInfo->save();
 
                 System::EventLogWrite('Member Registration Detail: Registration Loan',json_encode($loanInfo));
+
+                return ['status' => true, 'message' => 'Member Registration SuccessFully completed.', 'loanInfo'=>$loanInfo];
+                
+            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Member loan not saved, please check your input'];
+        }
+    }
+
+    public function memberLoanHistorySubmitProcess($request, $id)
+    {
+        $memberProfile = MemberProfile::where('id',$id)->first();
+
+        try {
+            if(isset($memberProfile) && !empty($memberProfile)){
+
+                $loanInfo = MemberLoanInfo::where('id', $request->loan_info_id)->where('loan_status', 'due')->first();
+            
+                #loan start date
+                $loanStartDate = date('Y-m-d', strtotime($loanInfo->loan_start_date));
+                #loan end date
+                $loanEndDate = date('Y-m-d', strtotime($loanInfo->loan_end_date));
 
                 #if end date is not found current months will be the end date
                 $now = Carbon::now();
@@ -420,20 +443,19 @@ class MemberRegistrationService{
                     $loanHistroy->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
                     $loanHistroy->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $loanHistroy->save();
-                    System::EventLogWrite('Member Registration Detail: Registration Loan History',json_encode($loanHistroy));
 
+                    System::EventLogWrite('Member Registration Detail: Registration Loan History',json_encode($loanHistroy));
                 }
 
-                DB::commit();
-                return ['status' => true, 'message' => 'Member Loan Related Data Successfully.', 'loanInfo'=>$loanInfo, 'loanHistroy'=>$loanHistroy];
-                
+                return ['status' => true, 'message' => 'Member Loan History Saved Successfully.'];
+
             }else return redirect()->back()->with('errormessage', 'Data not found!') ;
 
         } catch (\Exception $e) {
-            DB::rollBack();
+            dd($e);
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Member loan not saved, please check your input'];
+            return ['status' => false, 'message' => 'Member loan history not saved, please check your input'];
         }
     }
 
@@ -454,7 +476,7 @@ class MemberRegistrationService{
                 $memberDonation->donation_fiscale_year = $fiscaleYear;
                 $memberDonation->donation_date = date('Y-m-d', strtotime($request->donation_date));
                 $memberDonation->donation_amount = $request->donation_amount;
-                $memberDonation->donation_description = $request->donation_description;
+                $memberDonation->donation_title = $request->donation_title;
                 $memberDonation->save();
 
                 System::EventLogWrite('Member Registration Detail: Donation',json_encode($memberDonation));

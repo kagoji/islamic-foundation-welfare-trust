@@ -39,14 +39,28 @@ foreach ($groups as $group) {
             Route::get('/member/profile/details/{encrypt_member_id}', array('as' => 'Member Profile Details', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberProfileDetails'));
             Route::post('/member/profile/details/{encrypt_member_id}', array('as' => 'Member Profile Details', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileDetails'));
             Route::post('/member/profile/education/{encrypt_member_id}', array('as' => 'Member Profile Education', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileEducation'));
-            Route::post('/member/profile/fees/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileFees'));
-            Route::post('/member/profile/loan/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileLoan'));
-            Route::post('/member/profile/donation/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileDonation'));
+            
+           
+            
 
 
             Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
             Route::get('/member/profile-search', array('as' => 'Member Profile Search', 'task' => 'view', 'uses' => 'Common\ProfileManageController@memberProfileSerachPage'));
           
+            #Member fees
+            Route::get('/member/fees', array('as' => 'Member Fees', 'task' => 'view', 'uses' => 'Member\MemberFeesController@memberFeesPage'));
+            Route::post('/member/fees/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberFeesController@saveMemberProfileFees'));
+
+            #Member loan
+            Route::get('/member/loan', array('as' => 'Member Loan', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanPage'));
+            Route::post('/member/loan/{encrypt_member_id}', array('as' => 'Member Profile Loan', 'task' => 'save', 'uses' => 'Member\MemberLoanController@saveMemberProfileLoan'));
+            Route::post('/member/loan/history/{encrypt_member_id}', array('as' => 'Member Profile Loan History', 'task' => 'save', 'uses' => 'Member\MemberLoanController@saveMemberLoanHistory'));
+
+
+            #Member donation
+            Route::get('/member/donation', array('as' => 'Member Donation', 'task' => 'view', 'uses' => 'Member\MemberDonationController@memberDonationPage'));
+            Route::post('/member/donation/{encrypt_member_id}', array('as' => 'Member Donation Save', 'task' => 'save', 'uses' => 'Member\MemberDonationController@saveMemberProfileDonation'));
+
             #AjaxUpazilaList
             Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getDistrictListByDivison'));
             Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUpazilaListByDistrict'));
@@ -55,11 +69,7 @@ foreach ($groups as $group) {
             #ProfileSearch
 
         });
-        
-
     });
-
-    
 }
 
 /*
