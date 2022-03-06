@@ -98,6 +98,54 @@
                         <div class="x_content">
                             <div class="col-md-12">
                                 <div class="col-md-8">
+                                    {{-- Start of CurrentWorking Address --}}
+                                        <div class="x_panel">
+                                            <div class="x_title">
+                                                <h2><i class="fa fa-book"></i> Current Working Address</h2>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                            <div class="x_content">
+                                                
+                                                <div class="">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th colspan="2">Masjid Name:</th>
+                                                                <th colspan="4">{{isset($profile->current_work_mosque_name)?$profile->current_work_mosque_name:''}}</th>
+                                                                
+                                                            </tr>
+                                                            <tr>
+                                                                <th>District</th>
+                                                                <th>Upazilla</th>
+                                                                <th>Thana</th>
+                                                                <th>Union/Ward</th>
+                                                                <th>Post Ofiice</th>
+                                                                <th>Village</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if(isset($current_working_address) && count($current_working_address)>0)
+                                                                @foreach ($current_working_address as $address)
+                                                                    <tr>
+                                                                        <th>{{$address->meta_member_district}}</th>
+                                                                        <th>{{$address->meta_member_upazilla}}</th>
+                                                                        <th>{{$address->meta_member_thana}}</th>
+                                                                        <th>{{$address->meta_member_union}}</th>
+                                                                        <th>{{$address->meta_member_post_office}}</th>
+                                                                        <th>{{$address->meta_member_village}}</th>
+                                                                    </tr>
+                                                                @endforeach
+                                                            @else
+                                                                <tr>
+                                                                    <th colspan="6">No Data Available</th>
+                                                                </tr>
+                                                            @endif  
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {{-- End of CurrentWorking Address --}}
                                     {{-- Start of Permanet Address --}}
                                         <div class="x_panel">
                                             <div class="x_title">

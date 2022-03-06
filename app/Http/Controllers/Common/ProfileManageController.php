@@ -58,10 +58,13 @@ class ProfileManageController extends Controller
 
                 #FeesCalCulate
                 $data['member_fees'] = isset($profile_data['data']['member_fees'])?$profile_data['data']['member_fees']:'';
-                $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
-                $data['fees_month_pay_count'] = count($data['member_fees']);
-                $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
-                $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
+                if(!empty($data['member_fees'])&& count($data['member_fees'])>0){
+                    $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
+                    $data['fees_month_pay_count'] = count($data['member_fees']);
+                    $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
+                    $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
+                }
+                
 
                 $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';

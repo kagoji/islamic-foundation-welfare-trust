@@ -11,6 +11,7 @@
 |
 */
 
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -87,4 +88,10 @@ Route::group(['prefix' => 'divisional-administrator','middleware' => 'division_a
 */
 Route::group(['prefix' => 'district-administrator','middleware' => 'district_administrator'],function(){
     Route::get('/dashboard', array('as' => 'District Amdin Dashboard', 'task' => 'view', 'uses' => 'DistrictAdmin\DistrcitAdminController@adminDashboard'));
+});
+
+
+Route::get('check-memeber',function(){
+    $encrypt_member_id =12;
+   echo Crypt::encrypt($encrypt_member_id);
 });
