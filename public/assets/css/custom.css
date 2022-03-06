@@ -134,3 +134,7 @@ body.loginPageBody  .copyright a {
     background: rgba(52,73,94,.94);
     color: #fff;
 }
+
+.col-md-11.custom-pad{
+    padding-left: 0;
+}
