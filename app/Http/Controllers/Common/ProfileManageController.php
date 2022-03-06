@@ -45,8 +45,6 @@ class ProfileManageController extends Controller
                 $member_meta = isset($profile_data['data']['member_meta'])?$profile_data['data']['member_meta']:'';
                 $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
 
-                
-
                 if(isset($member_meta_address_collection['current_working_address']))
                     $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
                 if(isset($member_meta_address_collection['permanent_address']))
@@ -60,14 +58,20 @@ class ProfileManageController extends Controller
 
                 #FeesCalCulate
                 $data['member_fees'] = isset($profile_data['data']['member_fees'])?$profile_data['data']['member_fees']:'';
-                // $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
-                $data['fees_month_pay_count'] = count($data['member_fees']);
-                $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
-                $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
-
+                if(!empty($data['member_fees'])&& count($data['member_fees'])>0){
+                    $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
+                    $data['fees_month_pay_count'] = count($data['member_fees']);
+                    $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
+                    $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
+                }
+                
+                #EducationInfo
                 $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
+                
+                #LaonInforamtion
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
-
+                $data['loan_hostory'] = isset($profile_data['data']['loan_hostory'])?$profile_data['data']['loan_hostory']:'';
+                
                //dd(collect($data['member_fees'])->last()->created_at);
                 // dd($profile_data);
                 //dd($data['registration_working_address']);

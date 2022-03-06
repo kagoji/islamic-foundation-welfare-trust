@@ -11,6 +11,28 @@
 @endsection
 @section('content')
     <div class="right_col" role="main">
+        <div>
+            @if (Session::has('message'))
+                <div class="alert alert-info">{{ Session::get('message') }}</div>
+            @endif
+            @if (Session::has('errormessage'))
+                <div class="alert alert-danger" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('errormessage') }}
+                </div>
+            @endif
+            @if ($errors->count() > 0 )
+                <div class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h6>The following errors have occurred:</h6>
+                    <ul>
+                        @foreach( $errors->all() as $message )
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
         {{-- Start of Search Panel --}}
         <div class="x_panel">
             <div class="x_title">
@@ -26,7 +48,7 @@
                         <div class="col-md-2">
                             <div class="form-group">
                                 <select class="form-control" name="search_by" required>
-                                    <option value="0">Search By</option>
+                                    <option value="">Search By</option>
                                     <option {{isset($_REQUEST['search_by']) && ($_REQUEST['search_by']=='mobile')? 'selected':''}} value="mobile">Mobile</option>
                                     <option {{isset($_REQUEST['search_by']) && ($_REQUEST['search_by']=='reg_number')? 'selected':''}} value="reg_number">Reg. Number</option>
                                     <option {{isset($_REQUEST['search_by']) && ($_REQUEST['search_by']=='mobile')? 'selected':''}} value="nid">NID</option>
@@ -98,6 +120,54 @@
                         <div class="x_content">
                             <div class="col-md-12">
                                 <div class="col-md-8">
+                                    {{-- Start of CurrentWorking Address --}}
+                                        <div class="x_panel">
+                                            <div class="x_title">
+                                                <h2><i class="fa fa-book"></i> Current Working Address</h2>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                            <div class="x_content">
+                                                
+                                                <div class="">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th colspan="2">Masjid Name:</th>
+                                                                <th colspan="4">{{isset($profile->current_work_mosque_name)?$profile->current_work_mosque_name:''}}</th>
+                                                                
+                                                            </tr>
+                                                            <tr>
+                                                                <th>District</th>
+                                                                <th>Upazilla</th>
+                                                                <th>Thana</th>
+                                                                <th>Union/Ward</th>
+                                                                <th>Post Ofiice</th>
+                                                                <th>Village</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if(isset($current_working_address) && count($current_working_address)>0)
+                                                                @foreach ($current_working_address as $address)
+                                                                    <tr>
+                                                                        <th>{{$address->meta_member_district}}</th>
+                                                                        <th>{{$address->meta_member_upazilla}}</th>
+                                                                        <th>{{$address->meta_member_thana}}</th>
+                                                                        <th>{{$address->meta_member_union}}</th>
+                                                                        <th>{{$address->meta_member_post_office}}</th>
+                                                                        <th>{{$address->meta_member_village}}</th>
+                                                                    </tr>
+                                                                @endforeach
+                                                            @else
+                                                                <tr>
+                                                                    <th colspan="6">No Data Available</th>
+                                                                </tr>
+                                                            @endif  
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {{-- End of CurrentWorking Address --}}
                                     {{-- Start of Permanet Address --}}
                                         <div class="x_panel">
                                             <div class="x_title">
@@ -247,17 +317,50 @@
                                     <div class="x_panel">
                                         <div class="x_title">
                                             <h2><i class="fa fa-book"></i> Laon Information</h2>
-                                        <div class="clearfix"></div>
+                                            <div class="clearfix"></div>
                                         </div>
                                         <div class="x_content">
                                             
                                             <div class="loan_content">
-                                                <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p>
+                                                {{-- Multiple Loan History --}}
+                                                @if(isset($member_loans)&& count($member_loans)>0)
+                                                    @foreach ($member_loans as $key => $loan)
+                                                        
+                                                    
+                                                    {{-- <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                                    <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                                    <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p> --}}
+                                                
+                                                            
+                                                        <div class="x_panel">
+                                                            <div class="x_title">
+                                                                <h2><i class="fa fa-book"></i> Laon Information</h2>
+                                                                <div class="clearfix"></div>
+                                                            </div>
+                                                            <div class="x_content">
+                                                                <div class="loan_content">
+                                                                    @if(isset($member_loans)&& !empty($member_loans))
+                                                                        <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                                                        <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                                                        <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p>
+                                                                    @else
+                                                                        <p>No loans available</p>
+                                                                    @endif
+                                                                    
+                                                                </div>
+                                                                
+                                                            </div>
+                                                        </div>
+                                                    @endforeach
+                                                @else
+                                                    <p>No loans available</p>
+                                                @endif
+                                                
                                             </div>
+                                            
                                         </div>
                                     </div>
+                                    
                                 {{-- End of Loan Information --}}
                                 {{-- Start of Loan Information --}}
                                 <div class="x_panel">
