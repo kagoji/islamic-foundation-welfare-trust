@@ -6,6 +6,7 @@ use App\Model\MemberAddressMeta;
 use App\Model\MemberDonationDistribution;
 use App\Model\MemberEducationalQualification;
 use App\Model\MemberLoanInfo;
+use App\Model\MemberLoanPaymentHistory;
 use App\Model\MemberMonthlyFeesHistory;
 use App\Model\MemberProfile;
 use App\User;
@@ -31,8 +32,16 @@ class MemberRepository implements MemberRepositoryInterface
        if(isset($profile->id)){
            $data['member_meta'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
            $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
-           $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->first();
+           $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
            $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();
+           if(!empty($data['member_loans'])&& count($data['member_loans'])>0){
+                $loan_hostory = array();
+               foreach($data['member_loans'] as $key => $loan){
+                    $history = MemberLoanPaymentHistory::where('loan_info_id',$loan->id)->where('loan_payment_member_id',$profile->id)->get();
+                    $loan_hostory[$loan->id][]=$history;
+               }
+               $data['loan_hostory'] = $loan_hostory;
+           }
        }
 
        $data['profile'] =$profile;

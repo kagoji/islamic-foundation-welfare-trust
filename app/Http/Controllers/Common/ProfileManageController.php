@@ -65,10 +65,13 @@ class ProfileManageController extends Controller
                     $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
                 }
                 
-
+                #EducationInfo
                 $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
+                
+                #LaonInforamtion
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
-
+                $data['loan_hostory'] = isset($profile_data['data']['loan_hostory'])?$profile_data['data']['loan_hostory']:'';
+                
                //dd(collect($data['member_fees'])->last()->created_at);
                 //dd($profile_data);
                 //dd($data['registration_working_address']);
