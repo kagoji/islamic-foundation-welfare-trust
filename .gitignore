@@ -54,3 +54,4 @@ public/streaming.tar.gz
 .styleci.yml
 .env.example
 .editorconfig
+public/images/
