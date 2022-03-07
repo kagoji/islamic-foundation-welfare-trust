@@ -50,7 +50,7 @@ foreach ($groups as $group) {
           
             #Member fees
             Route::get('/member/fees', array('as' => 'Member Fees', 'task' => 'view', 'uses' => 'Member\MemberFeesController@memberFeesPage'));
-            Route::post('/member/fees/{encrypt_member_id}', array('as' => 'Member Profile Fees', 'task' => 'save', 'uses' => 'Member\MemberFeesController@saveMemberProfileFees'));
+            Route::post('/member/fees/{encrypt_member_id}', array('as' => 'Member Fees save', 'task' => 'save', 'uses' => 'Member\MemberFeesController@saveMemberProfileFees'));
 
             #Member loan
             Route::get('/member/loan', array('as' => 'Member Loan', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanPage'));
@@ -60,7 +60,7 @@ foreach ($groups as $group) {
 
             #Member donation
             Route::get('/member/donation', array('as' => 'Member Donation', 'task' => 'view', 'uses' => 'Member\MemberDonationController@memberDonationPage'));
-            Route::post('/member/donation/{encrypt_member_id}', array('as' => 'Member Donation Save', 'task' => 'save', 'uses' => 'Member\MemberDonationController@saveMemberProfileDonation'));
+            Route::post('/member/donation', array('as' => 'Member Donation Save', 'task' => 'save', 'uses' => 'Member\MemberDonationController@saveMemberProfileDonation'));
 
             #AjaxUpazilaList
             Route::get('/get-district/by-division-{division_id}', array('as' => 'Get District List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getDistrictListByDivison'));

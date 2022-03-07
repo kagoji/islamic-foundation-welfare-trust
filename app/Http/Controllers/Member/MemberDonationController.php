@@ -34,7 +34,7 @@ class MemberDonationController extends Controller
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
             if(isset($profile_data['status']) && $profile_data['status'] == true){
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
-                $data['donations'] = MemberDonationDistribution::where('donation_member_id',  $data['profile']->id)->get();
+                $data['donations'] = MemberDonationDistribution::where('donation_member_id',  $data['profile']->id)->orderBy('created_at','desc')->get();
             }
         }
         $data['member_id'] = Crypt::encryptString(isset($data['profile']) ? $data['profile']->id : '');
@@ -45,15 +45,16 @@ class MemberDonationController extends Controller
         return view('pages.donation', $data);
     }
 
-    public function saveMemberProfileDonation(MemberDonationRequest $request, $encrypt_member_id)
+    public function saveMemberProfileDonation(MemberDonationRequest $request)
     {
         try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
-            $memberRegistration = $this->memberRegistrationService->memberProfileDonationSubmitProcess($request, $member_id);
+          
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
+            $memberDonation = $this->memberRegistrationService->memberProfileDonationSubmitProcess($request, $member_id);
 
-            if($memberRegistration['status']){
-                return redirect()->back()->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
+            if($memberDonation['status']){
+                return redirect()->back()->with('message', $memberDonation['message']);
+            }else return redirect()->back()->with('errormessage', $memberDonation['message']) ;
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

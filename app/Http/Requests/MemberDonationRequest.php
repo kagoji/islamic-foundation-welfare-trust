@@ -25,8 +25,9 @@ class MemberDonationRequest extends FormRequest
     {
         return [
             'donation_member_leadger_number'=> 'required',
+            'encrypt_member_id'=> 'required',
             'donation_amount'=> 'required|numeric',
-            'donation_fiscale_year'=> 'required|numeric',
+            'donation_fiscale_year.*'=> 'required',
             'donation_title'=> 'required',
             'donation_date'=> 'required'
         ];

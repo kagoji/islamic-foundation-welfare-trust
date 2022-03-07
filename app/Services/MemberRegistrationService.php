@@ -477,12 +477,16 @@ class MemberRegistrationService{
                 $memberDonation->donation_date = date('Y-m-d', strtotime($request->donation_date));
                 $memberDonation->donation_amount = $request->donation_amount;
                 $memberDonation->donation_title = $request->donation_title;
+                $memberDonation->created_by = Auth::user()->user_name;
+                $memberDonation->created_id = Auth::user()->id;
+                $memberDonation->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                $memberDonation->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                 $memberDonation->save();
 
                 System::EventLogWrite('Member Registration Detail: Donation',json_encode($memberDonation));
                 return ['status' => true, 'message' => 'Member Donation Saved Successfully.', 'fees'=>$memberDonation];
                 
-            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+            }else return ['status' => true, 'message' => 'Member profile not found, please check your inputData not found!']; ;
 
         } catch (\Exception $e) {
              $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
