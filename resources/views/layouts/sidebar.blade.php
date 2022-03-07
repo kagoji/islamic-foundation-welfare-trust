@@ -25,26 +25,33 @@
         <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
             <div class="menu_section">
                 <h3>General</h3>
-                <ul class="nav side-menu">
+                <ul class="nav side-menu" style="margin-bottom: 10px;">
                     <li>
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}">Profile
-                            Search</a>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/dashboard') }}"><i class="fa fa-home"></i>Dashboard</a>
                     </li>
+                    <li>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile<span class="label label-default pull-right">View</span></a>
                     </li>
+                    <li>
+                        
+                    </li>
+                </ul>
+                <h3>Member</h3>
+                <ul class="nav side-menu">
                     <li class="{{ isset($page_title) && $page_title == 'Member Registration' ? 'active' : '' }}">
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/registration') }}">
                             <i class="fa fa-laptop"></i>Member<span class="label label-success pull-right">Registration</span>
                         </a>
                     </li>
                     <li class="{{ isset($page_title) && $page_title == 'Member Fees' ? 'active' : '' }}">
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/fees') }}">Member Fees</a>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/fees') }}"><i class="fa fa-tags"></i> Fees <span class="label label-warning pull-right">Collect</span></a>
                     </li>
                     </li>
                     <li class="{{ isset($page_title) && $page_title == 'Member Loan' ? 'active' : '' }}">
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/loan') }}">Member Loan</a>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/loan') }}"><i class="fa fa-credit-card-alt"></i> Loan <span class="label label-info pull-right">EMI</span></a>
                     </li>
                     <li class="{{ isset($page_title) && $page_title == 'Member Donation' ? 'active' : '' }}">
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/donation') }}">Member Donation</a>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/donation') }}"><i class="fa fa-money"></i> Donation <span class="label label-danger pull-right">Given</span></a>
                     </li>
                 </ul>
             </div>
