@@ -24,11 +24,11 @@ class MemberDonationRequest extends FormRequest
     public function rules()
     {
         return [
-            'donation_member_leadger_number',
-            'donation_amount',
-            'donation_fiscale_year',
-            'donation_description',
-            'donation_date'
+            'donation_member_leadger_number'=> 'required',
+            'donation_amount'=> 'required|numeric',
+            'donation_fiscale_year'=> 'required|numeric',
+            'donation_title'=> 'required',
+            'donation_date'=> 'required'
         ];
     }
 }
