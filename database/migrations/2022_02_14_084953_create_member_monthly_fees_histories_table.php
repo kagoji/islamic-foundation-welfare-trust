@@ -23,7 +23,7 @@ class CreateMemberMonthlyFeesHistoriesTable extends Migration
             $table->float('fees_payment_amount');
             $table->enum('fees_payment_way',['direct', 'online']);
             $table->date('fees_paid_date');
-            $table->enum('fees_status',['paid', 'due']);
+            $table->enum('fees_status',['paid', 'due'])->default('paid');
             $table->string('created_by');
             $table->bigInteger('created_id');
             $table->string('created_district');

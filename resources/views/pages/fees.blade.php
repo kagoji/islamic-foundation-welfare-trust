@@ -129,7 +129,8 @@
                                 @php
                                     if(isset($all_fees[0]['fees_payment_year'])){
                                         $date_formate = $all_fees[0]['fees_payment_year'].'-'.$all_fees[0]['fees_payment_month'].'-01';
-                                        $last_paid_date = isset($all_fees[0]['fees_payment_year'])? date('m/d/Y',strtotime($date_formate)):""; 
+                                        $date_formate = strtotime($date_formate);
+                                        $last_paid_date = isset($all_fees[0]['fees_payment_year'])? date('m/d/Y',strtotime("+1 month",$date_formate)):""; 
                                     }
                                     
                                 @endphp
