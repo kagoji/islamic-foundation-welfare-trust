@@ -10,15 +10,14 @@
             </div>
             <div class="x_content">
                 <div class="row">
-                    <form action="{{ url(Request()->route()->getPrefix() . '/member/fees') }}" method="get"
-                        id="memberSearch">
+                    <form action="{{ url(Request()->route()->getPrefix() . '/member/fees') }}" method="GET">
                         @csrf
                         <div class="col-md-3">
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
                                 <select class="form-control" name="search_by" required>
-                                    <option value="0">Search By</option>
+                                    <option value="">Search By</option>
                                     <option
                                         {{ isset($_REQUEST['search_by']) && $_REQUEST['search_by'] == 'mobile' ? 'selected' : '' }}
                                         value="mobile">Mobile</option>
@@ -41,13 +40,34 @@
                         <div class="col-md-2">
                             <button type="submit" class="btn btn-success" id="search_btn">Search</button>
                         </div>
-                        <div class="">
-                        </div>
+                        
                     </form>
                 </div>
             </div>
         </div>
         <!-- End of Search Panel -->
+        <div class="row">
+            @if (Session::has('message'))
+                <div class="alert alert-info">{{ Session::get('message') }}</div>
+            @endif
+            @if (Session::has('errormessage'))
+                <div class="alert alert-danger" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('errormessage') }}
+                </div>
+            @endif
+            @if ($errors->count() > 0 )
+                <div class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h6>The following errors have occurred:</h6>
+                    <ul>
+                        @foreach( $errors->all() as $message )
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
 
         <div class="x_panel">
             <div class="x_title">
@@ -58,7 +78,7 @@
                 <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
                     <div class="x_panel">
                         <div class="x_title">
-                            <h2> Basic Information</h2>
+                            <h2> Profile Information</h2>
                             <div class="clearfix"></div>
                         </div>
                         <div class="x_content">
@@ -95,175 +115,178 @@
                         </div>
                     </div>
                 </div>
-                @if (isset($profile))
-                    <div class="col-md-9 col-sm-9 col-xs-12">
-                        <div class="x_panel">
-                            <div class="x_title">
-                                <h2><i class="fa fa-book"></i> Fees Payment</h2>
-                                <div class="clearfix"></div>
-                            </div>
-                            <div class="x_content">
-                                <form action="{{ url($prefix . '/member/fees', $member_id) }}"
-                                    class="form-horizontal form-label-left" method="POST">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="member_monthly_fees_start_date" >Fees Payment Year</label>
-                                                <fieldset>
-                                                    <div class="control-group">
-                                                        <div class="controls">
-                                                            <div class="input-prepend input-group">
-                                                                <span class="add-on input-group-addon"><i
-                                                                        class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                <input type="text" class="form-control"
-                                                                    id="memberFeesYear" name="fees_payment_year"
-                                                                    placeholder="Fees Payment Month">
-                                                            </div>
+                
+                <div class="col-md-9 col-sm-9 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2><i class="fa fa-book"></i> Fees Payment</h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <form action="{{ url($prefix . '/member/fees') }}"
+                                class="form-horizontal form-label-left" method="POST">
+                                @csrf
+                                @php
+                                    if(isset($all_fees[0]['fees_payment_year'])){
+                                        $date_formate = $all_fees[0]['fees_payment_year'].'-'.$all_fees[0]['fees_payment_month'].'-01';
+                                        $last_paid_date = isset($all_fees[0]['fees_payment_year'])? date('m/d/Y',strtotime($date_formate)):""; 
+                                    }
+                                    
+                                @endphp
+                                <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="member_monthly_fees_start_date">Fees Paid From</label>
+                                            <fieldset>
+                                                <div class="control-group">
+                                                    <div class="controls">
+                                                        <div class="input-prepend input-group">
+                                                            <span class="add-on input-group-addon"><i
+                                                                    class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                            <input type="text" class="form-control feesDate" id="feesPaidDate"
+                                                               value="{{isset($last_paid_date)?$last_paid_date:''}}" name="fees_payment_from" readonly>
                                                         </div>
                                                     </div>
-                                                </fieldset>
-                                            </div>
+                                                </div>
+                                            </fieldset>
                                         </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="fees_payment_way">Payment
-                                                    Method
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <div class="d-flex">
-                                                    <div class="radio">
+                                        <div class="form-group">
+                                            <label for="traning_center_name">Total Paid Fees Amount
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="number" min="{{ isset($profile->member_monthly_fees_amount) ? $profile->member_monthly_fees_amount : '' }}" step="{{ isset($profile->member_monthly_fees_amount) ? $profile->member_monthly_fees_amount : '' }}" id="traning_center_name" name="total_fees_payment_amount"
+                                                    required="required"
+                                                    class="form-control col-md-7 col-xs-12 parsley-success" placeholder="Total fees amount" required>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="traning_center_name">Monthly fee amount
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" id="traning_center_name" name="fees_payment_amount"
+                                                    required="required" value=" {{ isset($profile->member_monthly_fees_amount) ? $profile->member_monthly_fees_amount : '' }}"
+                                                    class="form-control col-md-7 col-xs-12 parsley-success" placeholder="Member fee amount" readonly required>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="member_monthly_fees_start_date">Fees Paid To</label>
+                                            <fieldset>
+                                                <div class="control-group">
+                                                    <div class="controls">
+                                                        <div class="input-prepend input-group">
+                                                            <span class="add-on input-group-addon"><i
+                                                                    class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                            <input type="text" class="form-control feesDate" id="feesPaidDate"
+                                                                name="fees_payment_to" required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </fieldset>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="traning_center_name">Fees Leadger Number
+                                                <span class="required">*</span>
+                                            </label>
+                                            <input type="text" name="fees_leadger_number" required="required"
+                                                    class="form-control parsley-success" placeholder="Fees leadger number" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="fees_payment_way">Payment
+                                                Method
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div class="d-flex">
+                                                <div class="radio">
+                                                    <div class="iradio_flat-green hover" style="position: relative;">
+                                                        <input type="radio" class="flat"
+                                                            name="fees_payment_way" value="direct"
+                                                            style="position: absolute; opacity: 0;" required>
+                                                    </div> Direct
+                                                </div>
+                                                <div class="radio">
+                                                    <label class="hover">
                                                         <div class="iradio_flat-green hover" style="position: relative;">
-                                                            <input type="radio" class="flat"
-                                                                name="fees_payment_way" value="direct"
-                                                                style="position: absolute; opacity: 0;">
-                                                        </div> Direct
-                                                    </div>
-                                                    <div class="radio">
-                                                        <label class="hover">
-                                                            <div class="iradio_flat-green hover" style="position: relative;">
-                                                                <input type="radio" class="flat" name="fees_payment_way"
-                                                                    value="online" style="position: absolute; opacity: 0;"><ins
-                                                                    class="iCheck-helper"
-                                                                    style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                            </div> Online
-                                                        </label>
-                                                    </div>
+                                                            <input type="radio" class="flat" name="fees_payment_way"
+                                                                value="online" style="position: absolute; opacity: 0;" required><ins
+                                                                class="iCheck-helper"
+                                                                style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
+                                                        </div> Online
+                                                    </label>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+                                </div>
 
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="traning_center_name">Fees Leadger Number
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <input type="text" name="fees_leadger_number" required="required"
-                                                        class="form-control parsley-success" placeholder="Fees leadger number">
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="traning_center_name">Member fee amount
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <input type="text" id="traning_center_name" name="fees_payment_amount"
-                                                        required="required"
-                                                        class="form-control col-md-7 col-xs-12 parsley-success" placeholder="Member fee amount">
-                                            </div>
-                                        </div>
+                                
+
+                                <div class="ln_solid"></div>
+                                <div class="form-group">
+                                    <div class="col-md-8 col-sm-8 col-xs-12 col-md-offset-3">
+                                        <button onClick="history.go(0);" class="btn btn-primary" >Reset</button>
+                                        <button type="submit" class="btn btn-success">Payment</button>
                                     </div>
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="member_monthly_fees_start_date">Fees Paid Date</label>
-                                                <fieldset>
-                                                    <div class="control-group">
-                                                        <div class="controls">
-                                                            <div class="input-prepend input-group">
-                                                                <span class="add-on input-group-addon"><i
-                                                                        class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                <input type="text" class="form-control" id="feesPaidDate"
-                                                                    name="fees_paid_date">
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="ln_solid"></div>
-                                    <div class="form-group">
-                                        <div class="col-md-8 col-sm-8 col-xs-12 col-md-offset-3">
-                                            <button class="btn btn-primary" type="button">Cancel</button>
-                                            <button class="btn btn-primary" type="reset">Reset</button>
-                                            <button type="submit" class="btn btn-success">Submit</button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-
-                        <div class="x_panel">
-                            <div class="x_title">
-                                <h2><i class="fa fa-book"></i> Fees History</h2>
-                                <div class="clearfix"></div>
-                            </div>
-                            <div class="x_content">
-                                <table id="datatable-responsive"
-                                    class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0"
-                                    width="100%">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Member name</th>
-                                            <th>Leadger number</th>
-                                            <th>Payment year</th>
-                                            <th>Payment month</th>
-                                            <th>Payment amount</th>
-                                            <th>Payment way</th>
-                                            <th>Paid date</th>
-                                            <th>Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @isset($all_fees)
-                                            @forelse ($all_fees as $fees)
-                                                <tr>
-                                                    <td>{{ $fees->id }}</td>
-                                                    <td>{{ $fees->fees_member_name }}</td>
-                                                    <td>{{ $fees->fees_leadger_number }}</td>
-                                                    <td>{{ $fees->fees_payment_year }}</td>
-                                                    <td>{{ $fees->fees_payment_month }}</td>
-                                                    <td>{{ $fees->fees_payment_amount }}</td>
-                                                    <td>{{ $fees->fees_payment_way }}</td>
-                                                    <td>{{ $fees->fees_paid_date }}</td>
-                                                    <td>
-                                                        @if ($fees->fees_status == 'paid')
-                                                            <span class="badge badge-pill btn-success">{{ $fees->fees_status }}</span>
-                                                        @else
-                                                            <span class="badge badge-pill btn-warning">{{ $fees->fees_status }}</span>
-                                                        @endif
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <th colspan="8">No data available</th>
-                                                </tr>
-                                            @endforelse
-                                        @endisset
-                                    </tbody>
-                                </table>
-                            </div>
+                                </div>
+                            </form>
                         </div>
                     </div>
-                @else
-                    <p>Please find member first for add data</p>
-                @endif
+
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2><i class="fa fa-book"></i> Fees History</h2>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <table id="datatable-responsive"
+                                class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0"
+                                width="100%">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Date</th>
+                                        <th>Leadger No.</th>
+                                        <th>Year</th>
+                                        <th>Month</th>
+                                        <th>Amount</th>
+                                        <th>Payment way</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @isset($all_fees)
+                                        @forelse ($all_fees as $fees)
+                                            <tr>
+                                                <td>{{ $fees->id }}</td>
+                                                <td>{{ $fees->fees_member_name }}</td>
+                                                <td>{{ $fees->fees_paid_date }}</td>
+                                                <td>{{ $fees->fees_leadger_number }}</td>
+                                                <td>{{ $fees->fees_payment_year }}</td>
+                                                <td>{{ $fees->fees_payment_month }}</td>
+                                                <td>{{ $fees->fees_payment_amount }}</td>
+                                                <td>{{ Str::ucfirst($fees->fees_payment_way) }}</td>
+                                                
+                                                {{-- <td>
+                                                    @if ($fees->fees_status == 'paid')
+                                                        <span class="badge badge-pill btn-success">{{ $fees->fees_status }}</span>
+                                                    @else
+                                                        <span class="badge badge-pill btn-warning">{{ $fees->fees_status }}</span>
+                                                    @endif
+                                                </td> --}}
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <th colspan="8">No data available</th>
+                                            </tr>
+                                        @endforelse
+                                    @endisset
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
                 
             </div>
         </div>
@@ -275,39 +298,9 @@
 @section('JScript')
     <script>
         $("#memberFeesYear").daterangepicker();
-        $("#feesPaidDate").daterangepicker({
+        $(".feesDate").daterangepicker({
             singleDatePicker: !0,
             singleClasses: "picker_1"
-        });
-    </script>
-@endsection
-
-@section('js')
-    <script>
-        $("#memberSearch").submit(function(event) {
-            /* stop form from submitting normally */
-            event.preventDefault();
-
-            /* get the action attribute from the <form action=""> element */
-            var $form = $(this),
-                url = $form.attr('action');
-
- 
-            var nid = $('#member_nid').val();
-            var mobile = $('#member_mobile').val();
-
-            $.ajax({
-                type:'GET',
-                url:url,
-                data: {
-                    "_token": "{{ csrf_token() }}",
-                    "nid": nid,
-                    "mobile": mobile
-                },
-                success: function(response) {
-                    console.log(response);
-                },
-            });
         });
     </script>
 @endsection

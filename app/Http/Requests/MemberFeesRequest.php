@@ -24,10 +24,13 @@ class MemberFeesRequest extends FormRequest
     public function rules()
     {
         return [
-            'fees_leadger_number',
-            'fees_payment_year',
-            'fees_payment_amount',
-            'fees_payment_way',
+            'encrypt_member_id'=> 'required',
+            'fees_payment_from'=> 'required|date|before:fees_payment_to',
+            'fees_payment_to'=> 'required|date|after:fees_payment_from',
+            'fees_leadger_number'=> 'required|max:20',
+            'fees_payment_amount'=> 'required|numeric',
+            'total_fees_payment_amount'=> 'required|numeric',
+            'fees_payment_way'=> 'required',
         ];
     }
 }

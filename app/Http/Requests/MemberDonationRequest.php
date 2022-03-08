@@ -29,7 +29,7 @@ class MemberDonationRequest extends FormRequest
             'donation_amount'=> 'required|numeric',
             'donation_fiscale_year.*'=> 'required',
             'donation_title'=> 'required',
-            'donation_date'=> 'required'
+            'donation_date'=> 'required|date'
         ];
     }
 }

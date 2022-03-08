@@ -34,7 +34,7 @@ class MemberFeesController extends Controller
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
             if(isset($profile_data['status']) && $profile_data['status'] == true){
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
-                $data['all_fees'] = MemberMonthlyFeesHistory::where('fees_member_id', $data['profile']->id)->get();
+                $data['all_fees'] = MemberMonthlyFeesHistory::where('fees_member_id', $data['profile']->id)->orderBy('id','desc')->get();
             }
         }
         $data['member_id'] = Crypt::encryptString(isset($data['profile']) ? $data['profile']->id : '');
@@ -44,11 +44,12 @@ class MemberFeesController extends Controller
         return view('pages.fees', $data);
     }
 
-    public function saveMemberProfileFees(MemberFeesRequest $request, $encrypt_member_id)
+    public function saveMemberProfileFees(MemberFeesRequest $request)
     {
 
         try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
+
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberRegistration = $this->memberRegistrationService->memberProfileFeesSubmitProcess($request, $member_id);
 
             if($memberRegistration['status']){

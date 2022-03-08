@@ -11,6 +11,7 @@
 |
 */
 
+use App\System;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Route;
 
@@ -50,7 +51,7 @@ foreach ($groups as $group) {
           
             #Member fees
             Route::get('/member/fees', array('as' => 'Member Fees', 'task' => 'view', 'uses' => 'Member\MemberFeesController@memberFeesPage'));
-            Route::post('/member/fees/{encrypt_member_id}', array('as' => 'Member Fees save', 'task' => 'save', 'uses' => 'Member\MemberFeesController@saveMemberProfileFees'));
+            Route::post('/member/fees', array('as' => 'Member Fees save', 'task' => 'save', 'uses' => 'Member\MemberFeesController@saveMemberProfileFees'));
 
             #Member loan
             Route::get('/member/loan', array('as' => 'Member Loan', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanPage'));
@@ -103,5 +104,19 @@ Route::group(['prefix' => 'district-administrator','middleware' => 'district_adm
 
 Route::get('check-memeber',function(){
     $encrypt_member_id =12;
-   echo Crypt::encrypt($encrypt_member_id);
+   //echo Crypt::encrypt($encrypt_member_id);
+
+ //  echo System::getMonthsBetweenDates('7/01/2020','10/01/2020');
+
+                    $start    = new DateTime('7/01/2020');
+                    $end      = new DateTime('10/01/2020');
+                    $interval = DateInterval::createFromDateString('1 month');
+                    $period   = new DatePeriod($start, $interval, $end);
+
+                    foreach ($period as $dt) {
+
+               
+                     echo "<br>".$dt->format("Y").$dt->format("m");
+                    
+                    }
 });

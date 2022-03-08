@@ -309,44 +309,55 @@ class MemberRegistrationService{
         try {
             if(isset($memberProfile) && !empty($memberProfile)){
             
-                #Make start and end date readable
-                $dates = $request->fees_payment_year;
-                $datesArr = explode(" - ",$dates);
-
-                $start    = new DateTime($datesArr[0]);
-                $end      = new DateTime($datesArr[1]);
-                $interval = DateInterval::createFromDateString('1 month');
-                $period   = new DatePeriod($start, $interval, $end);
-
-                foreach ($period as $dt) {
-
-                    $memberFees = new MemberMonthlyFeesHistory();
-                    $memberFees->fees_member_id = $id;
-                    $memberFees->fees_member_name = $memberProfile->member_name;
-                    $memberFees->fees_leadger_number = $request->fees_leadger_number;
-                    $memberFees->fees_payment_year = $dt->format("Y");
-                    $memberFees->fees_payment_month = $dt->format("m");
-                    $memberFees->fees_payment_amount = $request->fees_payment_amount;
-                    $memberFees->fees_paid_date = date('Y-m-d',strtotime($request->fees_paid_date));
-                    $memberFees->fees_payment_way = $request->fees_payment_way;
+                #CheckTotalFees Amount
+                if(($request->total_fees_payment_amount % $memberProfile->member_monthly_fees_amount)==0){
                     
+                    $payment_month_count = System::getMonthsBetweenDates($request->fees_payment_from,$request->fees_payment_to);
+                    
+                    if(($payment_month_count*$memberProfile->member_monthly_fees_amount)!=$request->total_fees_payment_amount){
+                        System::EventLogWrite('FeesPayment',"SDate: ".$request->fees_payment_from."|EDate: ".$request->fees_payment_to." | Month Count: ".$payment_month_count." | MonthlyFess: ".$memberProfile->member_monthly_fees_amount." | Total Pay Fees".$request->total_fees_payment_amount);
+                        throw new Exception('Payment amount not sufficent!!');
+                    }
+                        
+                    #Make start and end date readable
+                    $start    = new DateTime($request->fees_payment_from);
+                    $end      = new DateTime($request->fees_payment_to);
+                    $interval = DateInterval::createFromDateString('1 month');
+                    $period   = new DatePeriod($start, $interval, $end);
 
-                    $memberFees->created_by = Auth::user()->user_name;
-                    $memberFees->created_id = Auth::user()->id;
-                    $memberFees->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
-                    $memberFees->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
-                    $memberFees->save();
-                    System::EventLogWrite('Member Registration Detail: Member Fees',json_encode($memberFees));
-                }
+                    foreach ($period as $dt) {
 
-                return ['status' => true, 'message' => 'Member Fees Saved Successfully.', 'fees'=>$memberFees];
+                        $memberFees = new MemberMonthlyFeesHistory();
+                        $memberFees->fees_member_id = $id;
+                        $memberFees->fees_member_name = $memberProfile->member_name;
+                        $memberFees->fees_leadger_number = $request->fees_leadger_number;
+                        $memberFees->fees_payment_year = $dt->format("Y");
+                        $memberFees->fees_payment_month = $dt->format("m");
+                        $memberFees->fees_payment_amount = $memberProfile->member_monthly_fees_amount;
+                        $memberFees->fees_paid_date = date('Y-m-d');
+                        $memberFees->fees_payment_way = $request->fees_payment_way;
+                        $memberFees->fees_status = 'paid';
+                        
+                        $memberFees->created_by = Auth::user()->user_name;
+                        $memberFees->created_id = Auth::user()->id;
+                        $memberFees->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                        $memberFees->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
+                        $memberFees->save();
+                        System::EventLogWrite('Member Registration Detail: Member Fees',json_encode($memberFees));
+                    }
+
+                    return ['status' => true, 'message' => 'Member Fees Saved Successfully.', 'fees'=>$memberFees];
                 
-            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+                }else return ['status' => false, 'message'=>'Total Amount must be multiple of monthly fees amount'] ;
+
+           
+            }else return ['status' => false, 'message'=>'Data not found!'] ;
+           
 
         } catch (\Exception $e) {
              $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Member fees not saved, please check your input'];
+            return ['status' => false, 'message' => $e->getMessage()];
         }
     }
 
