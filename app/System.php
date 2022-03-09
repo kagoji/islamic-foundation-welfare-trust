@@ -853,6 +853,21 @@ class System extends Model
         
     }
 
+    /********************************************
+    ## getMonthListByNumber
+    *********************************************/
+    public static function getMonthListByNumber($all=null)
+    {
+        $months=array('1'=>'January','2'=>'February','3'=>'March','4'=>'April','5'=>'May','6'=>'June','7'=>'July','8'=>'August','9'=>'September','10'=>'October','11'=>'November','12'=>'December');
+
+        $reponse = ($all===null || $all >12)? $months:$months[$all];
+
+        return $reponse;
+        
+    }
+
+
+
     
 
 

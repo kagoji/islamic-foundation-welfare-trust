@@ -375,42 +375,41 @@ class MemberRegistrationService{
                 $totalEmi = $request->total_emi_count;
 
                 #loan emi amount 
-                $loanEmiAmount = $request->loan_emi_amount;
+                $loanEmiAmount = $request->total_loan_amount;
 
                 #loan start date
                 $loanStartDate = date('Y-m-d', strtotime($request->loan_start_date));
 
                 #loan end date
-                $loanEndDate = date('Y-m-d', strtotime($request->loan_end_date));
+                $loanEndDate = date('Y-m-d', strtotime("+ $totalEmi months",strtotime($request->loan_start_date)));
 
                 $loanInfo = new MemberLoanInfo();
                 $loanInfo->loan_member_id = $memberProfile->id;
                 $loanInfo->loan_member_name = $memberProfile->member_name;
                 $loanInfo->loan_start_date = $loanStartDate;
                 $loanInfo->loan_end_date = $loanEndDate;
-                $loanInfo->total_loan_amount = $totalEmi * $loanEmiAmount;
-                $loanInfo->total_emi_count = $totalEmi;
-                $loanInfo->loan_emi_amount = $loanEmiAmount;
+                $loanInfo->total_loan_amount = $request->total_loan_amount;
+                $loanInfo->total_emi_count =$request->total_emi_count;
+                $loanInfo->loan_emi_amount = number_format(($request->total_loan_amount/$request->total_emi_count), 2, '.', '');
                 $loanInfo->loan_fiscale_year = $fiscaleYear;
                 $loanInfo->loan_title = $request->loan_title;
-                $loanInfo->loan_status = 'paid';
-
+                $loanInfo->loan_status = 'due';
                 $loanInfo->created_by = Auth::user()->user_name;
                 $loanInfo->created_id = Auth::user()->id;
                 $loanInfo->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
                 $loanInfo->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                 $loanInfo->save();
 
-                System::EventLogWrite('Member Registration Detail: Registration Loan',json_encode($loanInfo));
+                System::EventLogWrite('Member Loan Add: Add Loan ',json_encode($loanInfo));
 
-                return ['status' => true, 'message' => 'Member Registration SuccessFully completed.', 'loanInfo'=>$loanInfo];
+                return ['status' => true, 'message' => 'Member Loan information added.', 'loanInfo'=>$loanInfo];
                 
-            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+            }else return redirect()->back()->with('errormessage', 'Profile Data not found. Please check your input information!') ;
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Member loan not saved, please check your input'];
+            return ['status' => false, 'message' => $e->getMessage()];
         }
     }
 

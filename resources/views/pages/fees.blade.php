@@ -78,7 +78,7 @@
                 <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
                     <div class="x_panel">
                         <div class="x_title">
-                            <h2> Profile Information</h2>
+                            <h2> Member Information</h2>
                             <div class="clearfix"></div>
                         </div>
                         <div class="x_content">

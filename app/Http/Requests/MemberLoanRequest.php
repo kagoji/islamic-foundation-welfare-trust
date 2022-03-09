@@ -24,13 +24,13 @@ class MemberLoanRequest extends FormRequest
     public function rules()
     {
         return [
-            'loan_start_date',
-            'total_loan_amount',
-            'total_emi_count',
-            'loan_emi_amount',
-            'loan_fiscale_year',
-            'load_description',
-            'loan_status',
+            'encrypt_member_id'=> 'required',
+            'loan_start_date'=> 'required|date',
+            'loan_fiscale_year.*'=> 'required',
+            'loan_title'=> 'required|max:50',
+            'loan_emi_amount'=> 'required|numeric',
+            'total_loan_amount'=> 'required|numeric',
+            'total_emi_count'=> 'required',
         ];
     }
 }

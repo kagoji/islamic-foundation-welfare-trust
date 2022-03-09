@@ -14,11 +14,12 @@
                         id="memberSearch">
                         @csrf
                         <div class="col-md-3">
+
                         </div>
                         <div class="col-md-2">
                             <div class="form-group">
                                 <select class="form-control" name="search_by" required>
-                                    <option value="0">Search By</option>
+                                    <option value="">Search By</option>
                                     <option
                                         {{ isset($_REQUEST['search_by']) && $_REQUEST['search_by'] == 'mobile' ? 'selected' : '' }}
                                         value="mobile">Mobile</option>
@@ -49,8 +50,28 @@
         </div>
         <!-- End of Search Panel -->
 
-        
-            
+        <div class="row">
+            @if (Session::has('message'))
+                <div class="alert alert-info">{{ Session::get('message') }}</div>
+            @endif
+            @if (Session::has('errormessage'))
+                <div class="alert alert-danger" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('errormessage') }}
+                </div>
+            @endif
+            @if ($errors->count() > 0 )
+                <div class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h6>The following errors have occurred:</h6>
+                    <ul>
+                        @foreach( $errors->all() as $message )
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
         
         <div class="x_panel">
             <div class="x_title" >
@@ -61,7 +82,7 @@
                 <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
                     <div class="x_panel">
                         <div class="x_title">
-                            <h2> Basic Information</h2>
+                            <h2> Member Information</h2>
                             <div class="clearfix"></div>
                         </div>
                         <div class="x_content">
@@ -99,135 +120,142 @@
                     </div>
                 </div>
                 
-                @if (isset($profile))
-                    <div class="col-md-9 col-sm-9 col-xs-12">
-                        <div class="x_panel">
-                            <div class="x_title">
-                                <h2><i class="fa fa-book"></i> EMI Collection</h2>
-                                <div class="clearfix"></div>
-                            </div>
-                            <div class="x_content">
-                                <form action="{{  url($prefix.'/member/loan/history', $member_id)  }}" method="post">
-                                    @csrf
-                                    <div class="row">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="loan_payment_way">
-                                                    Loan Title
-                                                </label>
-                                                <div>
-                                                    <select class="form-control" name="loan_info_id">
-                                                        <option>Select loan</option>
-                                                        @if (isset($due_loans) && count($due_loans) > 0)
-                                                            @foreach ($due_loans as $loan)
-                                                                <option value="{{ $loan->id }}">{{ $loan->loan_title }}</option>
-                                                            @endforeach
-                                                        @endif
-                                                    </select>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="loan_payment_emi_amount">Emi Amount
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <div>
-                                                    <input type="text" id="loan_payment_emi_amount" name="loan_payment_emi_amount"
-                                                        required="required"
-                                                        class="form-control col-md-7 col-xs-12 parsley-success"
-                                                        placeholder="Emi Amount">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row mt-5">
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="loan_payment_way">
-                                                    Loan Payment Way
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <div class="d-flex">
-                                                    <div class="radio">
-                                                        <div class="iradio_flat-green hover" style="position: relative;">
-                                                            <input type="radio" class="flat"
-                                                                    name="loan_payment_way"
-                                                                    value="direct"
-                                                                    style="position: absolute; opacity: 0;">
-                                                        </div> Direct
-                                                    </div>
-                                                    <div class="radio" style="margin-top: 10px !important">
-                                                        <label class="hover">
-                                                            <div class="iradio_flat-green hover" style="position: relative;">
-                                                                <input type="radio" class="flat"
-                                                                    name="loan_payment_way"
-                                                                    value="online"
-                                                                    style="position: absolute; opacity: 0;">
-                                                            </div>
-                                                            Online
-                                                        </label>
-                                                    </div>
-                                                    
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6">
-                                            <div class="form-group">
-                                                <label for="loan_payment_leadger_number">Payment Leadger Number
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <div>
-                                                    <input type="text" id="loan_payment_leadger_number" name="loan_payment_leadger_number"
-                                                        required="required"
-                                                        class="form-control col-md-7 col-xs-12 parsley-success"
-                                                        placeholder="Leadger number">
-                                                    <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="ln_solid"></div>
-                                    <div class="form-group">
-                                        <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-3">
-                                            <button class="btn btn-primary" type="reset">Reset</button>
-                                            <button type="submit" class="btn btn-success">Submit</button>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
+                
+                <div class="col-md-9 col-sm-9 col-xs-12">
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <h2><i class="fa fa-book"></i> EMI Collection</h2>
+                            <div class="clearfix"></div>
                         </div>
-
-                        <!-- Loan info -->
-                        <div class="x_panel">
-                            <div class="x_title">
-                                <div id="x_title">
-                                    <h2><i class="fa fa-book"></i> Loan Info</h2>
-                                    <div>
-                                        <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target=".bs-example-modal-lg">Add Loan</button>
+                        <div class="x_content">
+                            <form action="{{ url($prefix.'/member/loan/history', $member_id)  }}" method="post">
+                                @csrf
+                                <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="loan_payment_way">
+                                                Loan Title
+                                            </label>
+                                            <div>
+                                                <select class="form-control" name="loan_info_id">
+                                                    <option>Select loan</option>
+                                                    @if (isset($member_loans) && count($member_loans) > 0)
+                                                        @foreach ($member_loans as $loan)
+                                                            @if ($loan->loan_status=='due')
+                                                                <option value="{{ $loan->id }}">{{ $loan->loan_title }}</option>
+                                                            @endif
+                                                            
+                                                        @endforeach
+                                                    @endif
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="loan_payment_emi_amount">Emi Amount
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div>
+                                                <input type="text" id="loan_payment_emi_amount" name="loan_payment_emi_amount"
+                                                    required="required"
+                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                    placeholder="Emi Amount">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="clearfix"></div>
+                                <div class="row mt-5">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="loan_payment_way">
+                                                Loan Payment Way
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div class="d-flex">
+                                                <div class="radio">
+                                                    <div class="iradio_flat-green hover" style="position: relative;">
+                                                        <input type="radio" class="flat"
+                                                                name="loan_payment_way"
+                                                                value="direct"
+                                                                style="position: absolute; opacity: 0;">
+                                                    </div> Direct
+                                                </div>
+                                                <div class="radio" style="margin-top: 10px !important">
+                                                    <label class="hover">
+                                                        <div class="iradio_flat-green hover" style="position: relative;">
+                                                            <input type="radio" class="flat"
+                                                                name="loan_payment_way"
+                                                                value="online"
+                                                                style="position: absolute; opacity: 0;">
+                                                        </div>
+                                                        Online
+                                                    </label>
+                                                </div>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="loan_payment_leadger_number">Payment Leadger Number
+                                                <span class="required">*</span>
+                                            </label>
+                                            <div>
+                                                <input type="text" id="loan_payment_leadger_number" name="loan_payment_leadger_number"
+                                                    required="required"
+                                                    class="form-control col-md-7 col-xs-12 parsley-success"
+                                                    placeholder="Leadger number">
+                                                <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ln_solid"></div>
+                                <div class="form-group">
+                                    <div class="col-md-9 col-sm-9 col-xs-12 col-md-offset-3">
+                                        <button class="btn btn-primary" type="reset">Reset</button>
+                                        <button type="submit" class="btn btn-success">Submit</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Loan info -->
+                    <div class="x_panel">
+                        <div class="x_title">
+                            <div id="x_title">
+                                <h2><i class="fa fa-book"></i> Loan Info</h2>
+                                @if (isset($profile))
+                                    <div>
+                                        <button type="button" class="btn btn-warning btn-sm" data-toggle="modal" data-target=".bs-example-modal-lg"><i class="fa fa-plus-square" aria-hidden="true"></i> Give Loan</button>
+                                    </div>
+                                @endif
                             </div>
-                            <div class="x_content">
-                                <table id="datatable-responsive"
-                                    class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0"
-                                    width="100%">
-                                    <thead>
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Member name</th>
-                                            <th>Loan Start Date</th>
-                                            <th>Loan End Date</th>
-                                            <th>Emi Count</th>
-                                            <th>Emi Amount</th>
-                                            <th>Loan Amount</th>
-                                            <th>Fiscale Year</th>
-                                            <th>Loan Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @forelse ($loan_infos as $item)
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="x_content">
+                            <table id="datatable-responsive"
+                                class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0"
+                                width="100%">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Member name</th>
+                                        <th>Loan Start Date</th>
+                                        <th>Loan End Date</th>
+                                        <th>Emi Count</th>
+                                        <th>Emi Amount</th>
+                                        <th>Loan Amount</th>
+                                        <th>Fiscale Year</th>
+                                        <th>Loan Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if(isset($member_loans) && count($member_loans))
+                                        @forelse ($member_loans as $item)
                                             <tr onclick="window.location='{{ request()->getRequestUri().'&loan_info_id='.$item->id  }}'" >
                                                 <td>{{ $item->id }}</td>
                                                 <td>{{ $item->loan_member_name }}</td>
@@ -250,61 +278,64 @@
                                                 <th colspan="9">No data available</th>
                                             </tr>
                                         @endforelse
+                                    @endif
+                                    
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Loan payement history -->
+                    @isset($_GET['loan_info_id'])
+                        <div class="x_panel">
+                            <div class="x_title">
+                                <h2><i class="fa fa-book"></i> Loan Payment History</h2>
+                                <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <table id="datatable-responsive"
+                                    class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0"
+                                    width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Member name</th>
+                                            <th>Leadger Number</th>
+                                            <th>Payment Year</th>
+                                            <th>Payment Month</th>
+                                            <th>EMI Amount</th>
+                                            <th>Payment Way</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($loan_history as $item)
+                                            <tr>
+                                                <td>{{ $item->id }}</td>
+                                                <td>{{ $item->loan_payment_member_name }}</td>
+                                                <td>{{ $item->loan_payment_leadger_number }}</td>
+                                                <td>{{ $item->loan_payment_year }}</td>
+                                                <td>{{ $item->loan_payment_months }}</td>
+                                                <td>{{ $item->loan_payment_emi_amount }}</td>
+                                                <td>{{ $item->loan_payment_way }}</td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <th colspan="7">No data available</th>
+                                            </tr>
+                                        @endforelse
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-
-                        <!-- Loan payement history -->
-                        @isset($_GET['loan_info_id'])
-                            <div class="x_panel">
-                                <div class="x_title">
-                                    <h2><i class="fa fa-book"></i> Loan Payment History</h2>
-                                    <div class="clearfix"></div>
-                                </div>
-                                <div class="x_content">
-                                    <table id="datatable-responsive"
-                                        class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0"
-                                        width="100%">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Member name</th>
-                                                <th>Leadger Number</th>
-                                                <th>Payment Year</th>
-                                                <th>Payment Month</th>
-                                                <th>EMI Amount</th>
-                                                <th>Payment Way</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse ($loan_history as $item)
-                                                <tr>
-                                                    <td>{{ $item->id }}</td>
-                                                    <td>{{ $item->loan_payment_member_name }}</td>
-                                                    <td>{{ $item->loan_payment_leadger_number }}</td>
-                                                    <td>{{ $item->loan_payment_year }}</td>
-                                                    <td>{{ $item->loan_payment_months }}</td>
-                                                    <td>{{ $item->loan_payment_emi_amount }}</td>
-                                                    <td>{{ $item->loan_payment_way }}</td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <th colspan="7">No data available</th>
-                                                </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        @endisset
-                    </div>
-
+                    @endisset
+                </div>
+                @if (isset($profile->id))
                     <div class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
-                          <div class="modal-content">
-                            <form action="{{ url($prefix.'/member/loan', $member_id) }}" class="form-horizontal form-label-left" method="POST">
+                            <div class="modal-content">
+                            <form action="{{ url($prefix.'/member/loan') }}" class="form-horizontal form-label-left" method="POST">
                                 @csrf
+                                <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
                                 <div class="modal-body">
                                     <div class="x_panel">
                                         <div class="x_title">
@@ -315,38 +346,26 @@
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
+                                                        <label for="member_name">Name
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <div class="">
+                                                            <input type="text" id="member_name" name="member_name"
+                                                                required="required" value="{{ isset($profile->member_name) ? $profile->member_name : '' }}" class="form-control parsley-success"
+                                                                data-parsley-id="5" readonly>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
                                                         <label for="training_roll_number">Loan Title
                                                             <span class="required">*</span>
                                                         </label>
                                                         <div class="">
                                                             <input type="text" id="loan_title" name="loan_title"
                                                                 required="required" class="form-control parsley-success"
-                                                                data-parsley-id="5">
+                                                                data-parsley-id="5" required>
                                                             <ul class="parsley-errors-list" id="parsley-id-5"></ul>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-6">
-                                                    <div class="form-group">
-                                                        <label for="loan_fiscale_year">Fiscale Year
-                                                            <span class="required">*</span>
-                                                        </label>
-                                                        <div class="d-flex">
-                                                            <input type="text" name="loan_fiscale_year[]" required="required"
-                                                                class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                id="fiscaleStart" placeholder="Fiscale Start">
-                                                            <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                            <span class="dividor">/</span>
-                                                            <input type="text" name="loan_fiscale_year[]" required="required"
-                                                                class="form-control col-md-7 col-xs-12 parsley-success" id="fiscaleEnd"
-                                                                placeholder="Fiscale End">
-                                                            <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
                                                     <div class="form-group">
                                                         <label for="loan_start_date">Loan Start Date</label>
                                                         <div>
@@ -357,16 +376,38 @@
                                                                             <span class="add-on input-group-addon"><i
                                                                                     class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
                                                                             <input type="text" name="loan_start_date" id="loanStartDate"
-                                                                                class="form-control">
+                                                                                class="form-control" required>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </fieldset>
                                                         </div>
                                                     </div>
+                                                    <div class="form-group">
+                                                        <label for="total_loan_amount">Loan Amount
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <div class="">
+                                                            <input type="number" min="1000" id="total_loan_amount" name="total_loan_amount"
+                                                                required="required" class="form-control parsley-success"
+                                                                data-parsley-id="5" required>
+                                                        </div>
+                                                    </div>
+                                                    
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
+                                                        <label for="reg_number">Reg. No
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <div class="">
+                                                            <input type="text" id="reg_number" name="reg_number"
+                                                               value="{{ isset($profile->member_number) ? $profile->member_number : '' }}" class="form-control parsley-success"
+                                                                data-parsley-id="5" readonly>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                    {{-- <div class="form-group">
                                                         <label for="member_monthly_fees_start_date">Loan End Date</label>
                                                         <div>
                                                             <fieldset>
@@ -383,47 +424,57 @@
                                                                 </div>
                                                             </fieldset>
                                                         </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-6">
+                                                    </div> --}}
                                                     <div class="form-group">
-                                                        <label for="loan_emi_amount">EMI Amount
+                                                        <label for="loan_fiscale_year">Fiscale Year
                                                             <span class="required">*</span>
                                                         </label>
-                                                        <div>
-                                                            <input type="text" id="loan_emi_amount" name="loan_emi_amount"
-                                                                required="required"
-                                                                class="form-control col-md-7 col-xs-12 parsley-success">
+                                                        <div class="d-flex">
+                                                            <input type="text" name="loan_fiscale_year[]" required="required"
+                                                                class="form-control  parsley-success"
+                                                                id="fiscaleStart" placeholder="Fiscale Start" required>
+                                                            <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                                            <span class="dividor">/</span>
+                                                            <input type="text" name="loan_fiscale_year[]" required="required"
+                                                                class="form-control  parsley-success" id="fiscaleEnd"
+                                                                placeholder="Fiscale End" required>
+                                                            <ul class="parsley-errors-list" id="parsley-id-5"></ul>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="col-md-6">
+                                                    
                                                     <div class="form-group">
                                                         <label for="training_roll_number">Total EMI Count
                                                             <span class="required">*</span>
                                                         </label>
                                                         <div>
-                                                            <input type="text" id="total_emi_count" name="total_emi_count"
-                                                                required="required" class="form-control parsley-success">
+                                                            <input type="number" id="total_emi_count" name="total_emi_count"
+                                                                min="3" step="1" class="form-control parsley-success" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="loan_emi_amount">EMI Amount
+                                                            <span class="required">*</span>
+                                                        </label>
+                                                        <div>
+                                                            <input type="number" step="0.01" id="loan_emi_amount" name="loan_emi_amount"
+                                                                required="required"
+                                                                class="form-control col-md-7 col-xs-12 parsley-success" readonly required>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            
                                         </div>
                                     </div>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                                    <button type="submit" class="btn btn-primary">Save changes</button>
+                                    <button type="submit" class="btn btn-primary">Add</button>
                                 </div>
                             </form>
-                          </div>
+                            </div>
                         </div>
                     </div>
-                @else
-                    <p>Plese select a member for store data</p>
                 @endif
             </div>
         </div>
@@ -452,34 +503,24 @@
             viewMode: "years",
             minViewMode: "years"
         });
-    </script>
-@endsection
 
-@section('js')
-    <script>
-        $("#memberSearch").submit(function(event) {
-            /* stop form from submitting normally */
-            event.preventDefault();
-
-            /* get the action attribute from the <form action=""> element */
-            var $form = $(this),
-                url = $form.attr('action');
-
- 
-            var nid = $('#member_nid').val();
-            var mobile = $('#member_mobile').val();
-
-            $.ajax({
-                type:'GET',
-                url:url,
-                data: {
-                    "_token": "{{ csrf_token() }}",
-                    "nid": nid,
-                    "mobile": mobile
-                },
-                success: function(response) {
-                    console.log(response);
-                },
+        //EMI Calculate
+        $(function(){
+            $('input[name=total_loan_amount]').change(function() {
+                var total_emi_count = parseFloat($('#total_emi_count').val());
+                var total_loan_amount = parseFloat($('#total_loan_amount').val());
+                var emi_amount = parseFloat(total_loan_amount == '' ? 0 : total_loan_amount) / parseFloat(total_emi_count == '' ? 0 : total_emi_count);
+                console.log(emi_amount);
+                $('#loan_emi_amount').val(emi_amount.toFixed(2));
+            });
+        });
+        $(function(){
+            $('input[name=total_emi_count]').change(function() {
+                var total_emi_count = parseFloat($('#total_emi_count').val());
+                var total_loan_amount = parseFloat($('#total_loan_amount').val());
+                var emi_amount = parseFloat(total_loan_amount == '' ? 0 : total_loan_amount) / parseFloat(total_emi_count == '' ? 0 : total_emi_count);
+                console.log(emi_amount);
+                $('#loan_emi_amount').val(emi_amount.toFixed(2));
             });
         });
     </script>

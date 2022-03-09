@@ -34,9 +34,12 @@ class MemberLoanController extends Controller
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
             if(isset($profile_data['status']) && $profile_data['status'] == true){
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+                $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
             }
         }
 
+       
+        $data['months'] = System::getMonthListByNumber();
         $data['member_id'] = Crypt::encryptString(isset($data['profile']) ? $data['profile']->id : '');
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
@@ -44,15 +47,15 @@ class MemberLoanController extends Controller
         $data['loan_infos'] = MemberLoanInfo::all();
         $data['loanInfoId'] = isset($_GET['loan_info_id']) ? $_GET['loan_info_id'] : '';
         $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $data['loanInfoId'])->get();
-        $data['due_loans'] = MemberLoanInfo::where('loan_status', 'due')->get();
+        
         return view('pages.loan', $data);
     }
 
-    public function saveMemberProfileLoan(MemberLoanRequest $request, $encrypt_member_id)
+    public function saveMemberProfileLoan(MemberLoanRequest $request)
     {
       
         try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberLoanInfo = $this->memberRegistrationService->memberProfileLoanSubmitProcess($request, $member_id);
             
             if($memberLoanInfo['status']){
