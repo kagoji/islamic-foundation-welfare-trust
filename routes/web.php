@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
+Route::get('/profile/details/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 
 $groups = [
     'administrator', 'divisional-administrator','district-administrator'
@@ -119,4 +120,11 @@ Route::get('check-memeber',function(){
                      echo "<br>".$dt->format("Y").$dt->format("m");
                     
                     }
+
+
+});
+
+Route::get('qr-check',function(){
+
+    return view('pages.qrcode');
 });

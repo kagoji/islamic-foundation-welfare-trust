@@ -107,6 +107,19 @@
                             
                         </div>
                     </div>
+                    @if(isset($profile->member_profile_image) && !empty($profile->member_profile_image))
+                    <div class="x_panel">
+                        
+                        <div class="x_content">
+                           
+                            <div class="profile_img">
+                                <div id="crop-avatar">
+                                    {!! QrCode::size(250)->generate(url('/profile/details/',Crypt::encrypt($profile->id))) !!}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @endif
                     
                 </div>
            
