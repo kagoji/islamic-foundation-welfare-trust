@@ -404,7 +404,7 @@ class MemberRegistrationService{
 
                 return ['status' => true, 'message' => 'Member Loan information added.', 'loanInfo'=>$loanInfo];
                 
-            }else return redirect()->back()->with('errormessage', 'Profile Data not found. Please check your input information!') ;
+            }else return ['status' => false, 'message' => 'Profile Data not found. Please check your input information!'] ;
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -418,14 +418,30 @@ class MemberRegistrationService{
         $memberProfile = MemberProfile::where('id',$id)->first();
 
         try {
-            if(isset($memberProfile) && !empty($memberProfile)){
-
-                $loanInfo = MemberLoanInfo::where('id', $request->loan_info_id)->where('loan_status', 'due')->first();
+            if(isset($memberProfile->id)){
             
+                #LonInfoCheck
+                $loanInfo = MemberLoanInfo::where('id', $request->loan_info_id)->where('loan_status', 'due')->first();
+                if(!isset($loanInfo->id))
+                    throw new Exception('Loan Information not found. Please check your information correctly.');
+                #CheckTotalFees Amount
+                if(($request->total_paid_emi_amount % $request->loan_payment_emi_amount) !=0)
+                    throw new Exception('Total Paid Amount must be multiple of EMI amount. Please check your information correctly.');
+                
+                $payment_month_count = System::getMonthsBetweenDates($request->member_loan_start_date,$request->member_loan_end_date);
+            
+                if(($payment_month_count*$request->loan_payment_emi_amount)!=$request->total_paid_emi_amount){
+                    System::EventLogWrite('Loan Payment',"SDate: ".$request->member_loan_start_date."|EDate: ".$request->member_loan_end_date." | Month Count: ".$payment_month_count." | MonthlyFess: ".$request->loan_payment_emi_amount." | Total Pay Fees".$request->total_paid_emi_amount);
+                    throw new Exception('Payment amount not sufficent!!');
+                }
+                System::EventLogWrite('Loan Payment',"SDate: ".$request->member_loan_start_date."|EDate: ".$request->member_loan_end_date." | Month Count: ".$payment_month_count." | MonthlyFess: ".$request->loan_payment_emi_amount." | Total Pay Fees".$request->total_paid_emi_amount);
+                
+
                 #loan start date
-                $loanStartDate = date('Y-m-d', strtotime($loanInfo->loan_start_date));
+                //$loanStartDate = date('Y-m-d', strtotime("-1 month",strtotime($request->member_loan_start_date)));
+                $loanStartDate = date('Y-m-d', strtotime($request->member_loan_start_date));
                 #loan end date
-                $loanEndDate = date('Y-m-d', strtotime($loanInfo->loan_end_date));
+                $loanEndDate = date('Y-m-d', strtotime($request->member_loan_end_date));
 
                 #if end date is not found current months will be the end date
                 $now = Carbon::now();
@@ -454,18 +470,18 @@ class MemberRegistrationService{
                     $loanHistroy->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $loanHistroy->save();
 
-                    System::EventLogWrite('Member Registration Detail: Registration Loan History',json_encode($loanHistroy));
+                    System::EventLogWrite('Member Laon Payment : Registration Payment History',json_encode($loanHistroy));
                 }
 
-                return ['status' => true, 'message' => 'Member Loan History Saved Successfully.'];
+                return ['status' => true, 'message' => 'Member Loan payment added Successfully.'];
 
-            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+            }else return ['status' => false, 'message' => 'Profile Data not found. Please check your input information!'] ;
 
         } catch (\Exception $e) {
-            dd($e);
+           
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Member loan history not saved, please check your input'];
+            return ['status' => false, 'message' => $e->getMessage()];
         }
     }
 

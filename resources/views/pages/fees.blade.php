@@ -72,6 +72,9 @@
         <div class="x_panel">
             <div class="x_title">
                 <h2><i class="fa fa-book"></i> Fees Information</h2>
+                <div class="text-right">
+                    <button type="button" class="btn btn-danger btn-sm"  onclick="window.location='{{url($prefix.'/member/fees')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> Clear All </button>
+                </div>
                 <div class="clearfix"></div>
             </div>
             <div class="x_content">

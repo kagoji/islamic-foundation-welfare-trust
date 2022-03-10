@@ -109,7 +109,7 @@ Route::get('check-memeber',function(){
 
  //  echo System::getMonthsBetweenDates('7/01/2020','10/01/2020');
 
-                    $start    = new DateTime('7/01/2020');
+                    $start    = new DateTime('8/01/2020');
                     $end      = new DateTime('10/01/2020');
                     $interval = DateInterval::createFromDateString('1 month');
                     $period   = new DatePeriod($start, $interval, $end);

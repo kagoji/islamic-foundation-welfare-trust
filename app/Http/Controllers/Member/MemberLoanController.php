@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\MemberLoanCollectRequest;
 use App\Http\Requests\MemberLoanRequest;
 use App\Model\MemberLoanInfo;
 use App\Model\MemberLoanPaymentHistory;
@@ -41,7 +42,7 @@ class MemberLoanController extends Controller
                 
                 #LoanInfoHistory
                 if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
-                    $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->get();
+                    $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
                     $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
                 }
             }
@@ -79,7 +80,7 @@ class MemberLoanController extends Controller
     }
 
 
-    public function memberLoanCollect(Request $request)
+    public function memberLoanCollect(MemberLoanCollectRequest $request)
     {
       
         try {
