@@ -146,7 +146,7 @@
                                                             <span class="add-on input-group-addon"><i
                                                                     class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
                                                             <input type="text" class="form-control feesDate" id="feesPaidDate"
-                                                               value="{{isset($last_paid_date)?$last_paid_date:''}}" name="fees_payment_from" readonly>
+                                                               value="{{isset($last_paid_date)?$last_paid_date:date('m/d/Y')}}" name="fees_payment_from" readonly>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -220,8 +220,6 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                
 
                                 <div class="ln_solid"></div>
                                 <div class="form-group">

@@ -31,10 +31,19 @@ class MemberLoanController extends Controller
     public function memberLoanPage()
     {
         if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
+            
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
+            
             if(isset($profile_data['status']) && $profile_data['status'] == true){
+                
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
+                
+                #LoanInfoHistory
+                if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
+                    $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->get();
+                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
+                }
             }
         }
 
@@ -44,9 +53,9 @@ class MemberLoanController extends Controller
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
         $data['prefix'] = $prefix;
-        $data['loan_infos'] = MemberLoanInfo::all();
-        $data['loanInfoId'] = isset($_GET['loan_info_id']) ? $_GET['loan_info_id'] : '';
-        $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $data['loanInfoId'])->get();
+        // $data['loan_infos'] = MemberLoanInfo::all();
+        // $data['loanInfoId'] = isset($_GET['loan_info_id']) ? $_GET['loan_info_id'] : '';
+        
         
         return view('pages.loan', $data);
     }
@@ -70,11 +79,11 @@ class MemberLoanController extends Controller
     }
 
 
-    public function saveMemberLoanHistory(Request $request, $encrypt_member_id)
+    public function memberLoanCollect(Request $request)
     {
       
         try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberLoanHistory = $this->memberRegistrationService->memberLoanHistorySubmitProcess($request, $member_id);
 
             if($memberLoanHistory['status']){

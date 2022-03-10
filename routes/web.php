@@ -56,8 +56,8 @@ foreach ($groups as $group) {
 
             #Member loan
             Route::get('/member/loan', array('as' => 'Member Loan', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanPage'));
-            Route::post('/member/loan', array('as' => 'Member Profile Loan Add', 'task' => 'save', 'uses' => 'Member\MemberLoanController@saveMemberProfileLoan'));
-            Route::post('/member/loan/history/{encrypt_member_id}', array('as' => 'Member Profile Loan History', 'task' => 'save', 'uses' => 'Member\MemberLoanController@saveMemberLoanHistory'));
+            Route::post('/member/loan', array('as' => 'Member Profile Loan History', 'task' => 'save', 'uses' => 'Member\MemberLoanController@memberLoanCollect'));
+            Route::post('/member/loan/add', array('as' => 'Member Profile Loan Add', 'task' => 'save', 'uses' => 'Member\MemberLoanController@saveMemberProfileLoan'));
 
 
             #Member donation
