@@ -54,6 +54,7 @@ class MemberLoanController extends Controller
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
         $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
         // $data['loan_infos'] = MemberLoanInfo::all();
         // $data['loanInfoId'] = isset($_GET['loan_info_id']) ? $_GET['loan_info_id'] : '';
         

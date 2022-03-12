@@ -29,8 +29,7 @@ class AdminController extends Controller
      */
     public function adminDashboard()
     {
-        //return view('pages.dashboard');
-        return view('pages.blank');
+        return view('pages.dashboard');
     }
     
     /**

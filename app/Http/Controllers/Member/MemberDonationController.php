@@ -41,7 +41,7 @@ class MemberDonationController extends Controller
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
         $data['prefix'] = $prefix;
-        
+        $data['page_title'] = $this->page_title;
         return view('pages.donation', $data);
     }
 

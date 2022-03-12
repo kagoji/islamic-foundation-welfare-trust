@@ -32,6 +32,16 @@
                     <li>
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile<span class="label label-default pull-right">View</span></a>
                     </li>
+                    
+                    <li>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/khatib/list') }}"><i class="fa fa-cube"></i>Khatib<span class="label label-info pull-right">List</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/imam/list') }}"><i class="fa fa-cubes"></i>Imam<span class="label label-info pull-right">List</span></a>
+                    </li>
+                    <li>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/muazzin/list') }}"><i class="fa fa-microphone"></i>Muazzin<span class="label label-info pull-right">List</span></a>
+                    </li>
                     <li>
                         
                     </li>

@@ -321,7 +321,7 @@
                                             <div class="x_content">
                                                 
                                                 <div class="loan_content">
-                                                    <p><label class="">Monthly Fees Amount (Tk.) :  {{isset($profile->member_monthly_fees_amount)?$profile->member_monthly_fees_amount:''}}</label></p>
+                                                    <p><label class="">Fees Amount (Tk.) :  {{isset($profile->member_monthly_fees_amount)?$profile->member_monthly_fees_amount:''}}</label></p>
                                                     <p><label class="">Fees due (month) :  {{isset($fees_month_diff_count)&& ($fees_month_diff_count-$fees_month_pay_count)>0?($fees_month_diff_count-$fees_month_pay_count):0}}</label></p>
                                                     <p><label class="">Last pay date :  {{isset($fees_last_paid_date)? \Carbon\Carbon::parse($fees_last_paid_date)->format('d F Y'):''}}</label></p>
                                                     <p><label class="">Total paid (Tk.): {{isset($total_paid_fees)? $total_paid_fees:0}} </label></p>
@@ -342,31 +342,29 @@
                                                 @if(isset($member_loans)&& count($member_loans)>0)
                                                     @foreach ($member_loans as $key => $loan)
                                                         
-                                                    
-                                                    {{-- <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                    <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                    <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p> --}}
-                                                
-                                                            
-                                                        <div class="x_panel">
-                                                            <div class="x_title">
-                                                                <h2><i class="fa fa-book"></i> Laon Information</h2>
-                                                                <div class="clearfix"></div>
-                                                            </div>
-                                                            <div class="x_content">
-                                                                <div class="loan_content">
-                                                                    @if(isset($member_loans)&& !empty($member_loans))
-                                                                        <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                                        <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                                                        <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p>
-                                                                    @else
-                                                                        <p>No loans available</p>
-                                                                    @endif
-                                                                    
-                                                                </div>
-                                                                
-                                                            </div>
-                                                        </div>
+                                                        @if($loan->loan_status=='due')
+                                                            @if(isset($loan_hostory[$loan->id][0]) && count($loan_hostory[$loan->id][0])>0)
+                                                               @php
+                                                                   $last_payemnt_date= collect($loan_hostory[$loan->id][0])->last()->created_at;
+                                                                   $loan_due_month = App\System::getMonthsBetweenDates($loan->loan_start_date,date('Y-m-d')); 
+                                                                   $total_loan_paid = collect($loan_hostory[$loan->id][0])->sum('loan_payment_emi_amount');
+                                                               @endphp
+                                                                <h2>{{$loan->loan_title}}</h2>
+                                                                <div class="ln_solid"></div>
+                                                                <p><label class="">Start at :  {{isset($loan->loan_start_date)?  \Carbon\Carbon::parse($loan->loan_start_date)->format('d F Y'):''}}</label></p>
+                                                                <p><label class="">Duration :  {{isset($loan->total_emi_count)?$loan->total_emi_count.' month' :''}}</label></p>
+                                                                <p><label class="">Last Pay : {{isset($last_payemnt_date)?  \Carbon\Carbon::parse($last_payemnt_date)->format('d F Y'):''}} </label></p>
+                                                                <p><label class="">EMI due  : {{isset($loan_due_month)?$loan_due_month.' month' :''}}</label></p>
+                                                                <p><label class="">Loan Amount:  {{isset($loan->total_loan_amount)?$loan->total_loan_amount.' (Tk.)' :''}}</label></p>
+                                                                <p><label class="">Paid Amount :  {{isset($total_loan_paid)?$total_loan_paid.' (Tk.)' :''}}</label></p>
+                                                                <p><label class="">Due Amount :  {{isset($loan->total_emi_count)?($loan->total_loan_amount-$total_loan_paid).' (Tk.)' :''}}</label></p>
+                                                            @else
+                                                                <p>No loans available</p>
+                                                            @endif
+                                                        @else
+                                                            <p>No loans available</p>
+                                                        @endif
+                                                        
                                                     @endforeach
                                                 @else
                                                     <p>No loans available</p>

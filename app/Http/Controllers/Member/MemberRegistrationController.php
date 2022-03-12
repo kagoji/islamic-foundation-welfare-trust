@@ -96,6 +96,7 @@ class MemberRegistrationController extends Controller
            
 
             $data['prefix'] = $prefix;
+            $data['page_title'] = $this->page_title;
             return view('pages.member-reg-details', $data);
 
         } catch (\Exception $e) {

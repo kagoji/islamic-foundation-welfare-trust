@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Common;
 use App\System;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Model\MemberProfile;
 use App\Services\MemberProfileService;
 use Illuminate\Support\Facades\Auth;
 
@@ -71,7 +72,7 @@ class ProfileManageController extends Controller
                 #LaonInforamtion
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
                 $data['loan_hostory'] = isset($profile_data['data']['loan_hostory'])?$profile_data['data']['loan_hostory']:'';
-                
+                //dd($data['loan_hostory']);
                //dd(collect($data['member_fees'])->last()->created_at);
                 // dd($profile_data);
                 //dd($data['registration_working_address']);
@@ -84,6 +85,91 @@ class ProfileManageController extends Controller
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
         return view('pages.profile-search',$data);
+ 
+     }
+
+      /**
+     * All Imam List
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request mobile/nid/number
+     * @return 'current_working_address','permanent_address','present_address','registration_working_address'
+     */
+
+    public function getAllImamList(){
+
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+
+        $all_imam_list = MemberProfile::where('member_type','imam')->paginate(15);
+        $all_imam_list->setPath(url($prefix . '/member/imam/list'));
+        $pagination = $all_imam_list->render();
+
+        $data['perPage'] = $all_imam_list->perPage();
+        $data['totalRecord'] = $all_imam_list->total();
+        $data['pagination'] = $pagination;
+        $data['all_imam_list'] = $all_imam_list;
+       
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        return view('pages.imam-list',$data);
+ 
+     }
+
+      /**
+     * All Khatib List
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request mobile/nid/number
+     * @return 'current_working_address','permanent_address','present_address','registration_working_address'
+     */
+
+    public function getAllKatibList(){
+
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+
+        $all_khatib_list = MemberProfile::where('member_type','khatib')->paginate(15);
+        $all_khatib_list->setPath(url($prefix . '/member/khatib/list'));
+        $pagination = $all_khatib_list->render();
+
+        $data['perPage'] = $all_khatib_list->perPage();
+        $data['totalRecord'] = $all_khatib_list->total();
+        $data['pagination'] = $pagination;
+        $data['all_khatib_list'] = $all_khatib_list;
+       
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        return view('pages.khatib-list',$data);
+ 
+     }
+
+
+      /**
+     * All Muazzin List
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request mobile/nid/number
+     * @return 'current_working_address','permanent_address','present_address','registration_working_address'
+     */
+
+    public function getAllMuazzinList(){
+
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+
+        $all_muazzin_list = MemberProfile::where('member_type','muazzin')->paginate(15);
+        $all_muazzin_list->setPath(url($prefix . '/member/muazzin/list'));
+        $pagination = $all_muazzin_list->render();
+
+        $data['perPage'] = $all_muazzin_list->perPage();
+        $data['totalRecord'] = $all_muazzin_list->total();
+        $data['pagination'] = $pagination;
+        $data['all_muazzin_list'] = $all_muazzin_list;
+       
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        return view('pages.muazzin-list',$data);
  
      }
 }

@@ -48,6 +48,7 @@ foreach ($groups as $group) {
 
 
             Route::post('/register/member',array('as' => 'Create Member Profile', 'task' => 'view', 'uses' => 'Admin\AdminController@createMemberProfile'));
+            #ProfileSearch
             Route::get('/member/profile-search', array('as' => 'Member Profile Search', 'task' => 'view', 'uses' => 'Common\ProfileManageController@memberProfileSerachPage'));
           
             #Member fees
@@ -69,7 +70,10 @@ foreach ($groups as $group) {
             Route::get('/get-upazila/by-district-{district_id}', array('as' => 'Get Upazila List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUpazilaListByDistrict'));
             Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUnionListByUpazila'));
 
-            #ProfileSearch
+            #MemberList
+            Route::get('/member/imam/list', array('as' => 'Member List of Imam', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllImamList'));
+            Route::get('/member/khatib/list', array('as' => 'Member List of Khatib', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllKatibList'));
+            Route::get('/member/muazzin/list', array('as' => 'Member List of Muazzin', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllMuazzinList'));
 
         });
     });
@@ -126,5 +130,5 @@ Route::get('check-memeber',function(){
 
 Route::get('qr-check',function(){
 
-    return view('pages.qrcode');
+    return view('pages.dashboard');
 });

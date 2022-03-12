@@ -421,9 +421,19 @@ class MemberRegistrationService{
             if(isset($memberProfile->id)){
             
                 #LonInfoCheck
-                $loanInfo = MemberLoanInfo::where('id', $request->loan_info_id)->where('loan_status', 'due')->first();
+                $loanInfo = MemberLoanInfo::where('id', $request->loan_info_id)->where('loan_member_id',$id)->where('loan_status', 'due')->first();
                 if(!isset($loanInfo->id))
                     throw new Exception('Loan Information not found. Please check your information correctly.');
+                
+                $loan_history = MemberLoanPaymentHistory::where('loan_payment_member_id',$id)->where('loan_info_id',$request->loan_info_id)->get();
+                $total_loan_paid=0;
+                if(count($loan_history)>0){
+                    $total_loan_paid = collect($loan_history)->sum('loan_payment_emi_amount');
+                    if(($request->total_paid_emi_amount + $total_loan_paid) > $loanInfo->total_loan_amount)
+                        throw new Exception('Paid Amount exceed your loan amount. Please check your information correctly.');
+                
+                }
+                
                 #CheckTotalFees Amount
                 if(($request->total_paid_emi_amount % $request->loan_payment_emi_amount) !=0)
                     throw new Exception('Total Paid Amount must be multiple of EMI amount. Please check your information correctly.');
@@ -470,7 +480,15 @@ class MemberRegistrationService{
                     $loanHistroy->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
                     $loanHistroy->save();
 
-                    System::EventLogWrite('Member Laon Payment : Registration Payment History',json_encode($loanHistroy));
+                    System::EventLogWrite('Member Laon Payment : Payment History',json_encode($loanHistroy));
+                }
+
+                #LaonInfoUpdate
+                System::EventLogWrite('Member Laon Info Updat : Paid '.($request->total_paid_emi_amount + $total_loan_paid).'##'.$loanInfo->total_loan_amount,json_encode($loanInfo));
+                if((float)($request->total_paid_emi_amount + $total_loan_paid) == (float) $loanInfo->total_loan_amount){
+                    $loanInfo->loan_status='paid';
+                    $loanInfo->save();
+                    System::EventLogWrite('Member Laon Info Updat : Paid',json_encode($loanInfo));
                 }
 
                 return ['status' => true, 'message' => 'Member Loan payment added Successfully.'];

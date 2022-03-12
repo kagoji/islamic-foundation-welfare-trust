@@ -31,7 +31,7 @@ class MemberLoanCollectRequest extends FormRequest
             'loan_info_id'=> 'required',
             'loan_payment_emi_amount'=> 'required|numeric',
             'total_paid_emi_amount'=> 'required|numeric',
-            'loan_payment_leadger_number'=> 'required',
+            'loan_payment_leadger_number'=> 'required|unique:member_loan_payment_histories,loan_payment_leadger_number',
             'loan_payment_way'=> 'required',
         ];
     }
