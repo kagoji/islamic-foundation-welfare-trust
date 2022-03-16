@@ -42,14 +42,13 @@ class MemberProfileService{
 
 
         } catch (\Exception $e) {
-            DB::rollBack();
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Search not completed. Please check your network connectivity!!.'];
         }
-
-        
      }
+
+    
 
     
 

@@ -45,7 +45,9 @@ class MemberRegistrationRequest extends FormRequest
             'member_nid' => 'required|regex:/[0-9]{9}/|unique:member_profiles,member_nid',
             'member_profile_image' => 'image|mimes:jpeg,png,jpg|max:3072',
             'member_registration_date' => 'required|date',
-            'member_social_account_link' => 'required_if:member_social_account,facebook,twitter'
+            'member_social_account_link' => 'required_if:member_social_account,facebook,twitter',
+            'member_monthly_fees_start_date'=> 'required|date',
+            'member_monthly_fees_amount'=> 'required|numeric',
         ];
     }
 }

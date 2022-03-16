@@ -6,22 +6,24 @@ use App\System;
 use App\Model\Division;
 use App\Model\MemberProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use App\Model\MemberAddressMeta;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\MemberAddressRequest;
-use App\Http\Requests\MemberDonationRequest;
-use App\Http\Requests\MemberEducationRequest;
-use App\Http\Requests\MemberFeesRequest;
-use App\Http\Requests\MemberLoanRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
+
+use App\Services\MemberProfileService;
+use App\Http\Requests\MemberAddressRequest;
 use App\Services\MemberRegistrationService;
+use App\Http\Requests\MemberDonationRequest;
+use App\Http\Requests\MemberEducationRequest;
+use App\Http\Requests\MemberBasicUpdateRequest;
 use App\Http\Requests\MemberRegistrationRequest;
-use App\Model\MemberAddressMeta;
-use Illuminate\Support\Carbon;
 
 class MemberRegistrationController extends Controller
 {
     protected $memberRegistrationService;
+
 
     public function __construct(MemberRegistrationService $memberRegistrationService)
     {
@@ -79,17 +81,49 @@ class MemberRegistrationController extends Controller
      }
 
      /**
-     * Member Registration Page.
+     * Member Details Page.
      *
      * @return \Illuminate\Http\Response
      */
 
     public function memberProfileDetails($encrypt_member_id){
+        
         try {
             $member_id = Crypt::decryptString($encrypt_member_id);
+
+
+            $profile_data = $this->memberRegistrationService->getMemberProfileDetailsByID($member_id);
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+                $data['member_address'] = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
+                $data['member_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
+
+
+                #AddressMeta
+                $member_meta = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
+                $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
+
+                if(isset($member_meta_address_collection['current_working_address']))
+                    $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
+                if(isset($member_meta_address_collection['permanent_address']))
+                    $data['permanent_address'] = collect($member_meta_address_collection['permanent_address']);
+
+                if(isset($member_meta_address_collection['present_address']))
+                    $data['present_address'] = collect($member_meta_address_collection['present_address']);
+
+                if(isset($member_meta_address_collection['registration_working_address']))
+                    $data['registration_working_address'] = collect($member_meta_address_collection['registration_working_address']);
+
+            }
+
+            if (isset($_REQUEST['tab']) && !empty($_REQUEST['tab'])) {
+                $tab = $_REQUEST['tab'];
+            } else {
+                $tab = 'profile';
+            }
+            $data['tab'] = $tab;
+
             $data['member_id'] = $encrypt_member_id;
-            $data['member'] = MemberProfile::where('id', $member_id)->first();
-            $data['member_registration_address'] = MemberAddressMeta::where('meta_member_id', $member_id)->first();
             $data['all_divisions'] = Division::all();
             $getPrefix= Request()->route()->getPrefix();
             $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
@@ -107,6 +141,34 @@ class MemberRegistrationController extends Controller
 
     }
 
+    /**
+     * Member Basic Update.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function saveMemberProfileDetailsBasic(MemberBasicUpdateRequest $request)
+    {
+        try {
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
+            $memberRegistration = $this->memberRegistrationService->memberProfileBasicUpdateProcess($request, $member_id);
+
+            if($memberRegistration['status']){
+                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=profile')->with('message', $memberRegistration['message']);
+            }else return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=profile')->with('errormessage', $memberRegistration['message']) ;
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return  redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=profile')->with('errormessage', $e->getMessage());
+        }
+        
+    }
+
+    /**
+     * Member Address Update.
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function saveMemberProfileDetails(MemberAddressRequest $request, $encrypt_member_id)
     {
         try {
@@ -125,6 +187,11 @@ class MemberRegistrationController extends Controller
         
     }
 
+    /**
+     * Member Education Update.
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function saveMemberProfileEducation(MemberEducationRequest $request, $encrypt_member_id)
     {
        

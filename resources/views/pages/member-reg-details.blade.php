@@ -1,8 +1,54 @@
 @extends('layouts.master')
+@section('Css')
+    <style type="text/css">
+        .registration_number {
+            margin: 0;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 200;
+        }
 
+        .registration_number {
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .digit-group input {
+            width: 30px;
+            height: 50px;
+            background-color: #73879C;
+            border: none;
+            line-height: 50px;
+            text-align: center;
+            font-size: 24px;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 200;
+            color: white;
+            margin: 0 2px;
+            font-weight: 700;
+        }
+
+        .digit-group .splitter {
+            padding: 0 5px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .prompt {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: black;
+        }
+        .fileupload {
+	        margin-bottom: 0px; 
+        }
+    </style>
+@endsection
 @section('content')
     <div class="right_col" role="main">
-        <div>
+        <div class="row">
             @if (Session::has('message'))
                 <div class="alert alert-info">{{ Session::get('message') }}</div>
             @endif
@@ -29,111 +75,91 @@
                 <div class="col-md-12">
                     <div class="" role="tabpanel" data-example-id="togglable-tabs">
                         <ul id="myTab1" class="nav nav-tabs bar_tabs" role="tablist">
-                            <li role="presentation" class="active"><a href="#tab_content11" id="home-tabb" role="tab" data-toggle="tab"
+                            <li role="presentation" class="{{isset($tab) && ($tab=='profile') ? 'active' : ''}}"><a href="#profile_tab" id="home-tabb" role="tab" data-toggle="tab"
                                     aria-controls="home" aria-expanded="true">Profile</a>
                             </li>
-                            <li role="presentation">
+                            <li role="presentation" class="{{isset($tab) && ($tab=='address') ? 'active' : ''}}">
                                 <a href="#address_tab" role="tab" id="address" data-toggle="tab" aria-controls="address"
                                     aria-expanded="false">Address
                                 </a>
                             </li>
-                            <li role="presentation" class="">
-                                <a href="#tab_content33" role="tab" id="profile-tabb3" data-toggle="tab" aria-controls="profile"
+                            <li role="presentation" class="{{isset($tab) && ($tab=='education') ? 'active' : ''}}">
+                                <a href="#education_tab" role="tab" id="profile-tabb3" data-toggle="tab" aria-controls="profile"
                                     aria-expanded="false">Education</a>
                             </li>
                         </ul>
                         <div id="myTabContent2" class="tab-content">
-                            <div role="tabpanel" class="tab-pane fade active in" id="tab_content11" aria-labelledby="home-tab">
-                                <form action="{{ url('/administrator/register/member') }}"
-                                    class="form-horizontal form-label-left" method="post">
+                            <div role="tabpanel" class="tab-pane fade in {{isset($tab) && ($tab=='profile') ? 'active' : ''}}" id="profile_tab" aria-labelledby="home-tab">
+                                <form action="{{ url($prefix.'/member/profile/details/basic') }}"
+                                    class="form-horizontal form-label-left" method="post" enctype="multipart/form-data">
                                     @csrf
-                                    <div class="col-md-6">
+                                    <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
+                                    <div class="col-md-8 col-sm-8 col-xs-12">
                                         <div class="x_panel">
                                             <div class="x_title">
-                                                <h2><i class="fa fa-book"></i>Basic Information</h2>
-                                                <div class="clearfix"></div>
+                                              <h2><i class="fa fa-bookmark"></i> Member Number <span class="required">*</span></h2>
+                                              <div class="clearfix"></div>
+                                            </div>
+                                            <div class="x_content">
+                                                <table class="table table-hover table-bordered digit-group" data-group-name="digits"
+                                                    data-autosubmit="false" autocomplete="off" style="margin-bottom: 10px;">
+                                                   
+                                                    <tbody>
+                                                        <tr>
+                                                            
+                                                            
+                                                            @if(isset($profile->member_number)&& !empty($profile->member_number))
+                                                                @php
+                                                                    $member_number = str_split($profile->member_number);
+                                                                @endphp
+                                                                @foreach($member_number as $digit => $code)
+                                                                    <td><input type="text" id="digit-{{($digit+1)}}" name="digits[]"
+                                                                            value="{{$code}}" readonly/>
+                                                                    </td>
+                                                                @endforeach
+                                                            @endif
+                    
+                                                        </tr>
+                                                       
+                                                    </tbody>
+                                                </table>
+                                                <div class="form-group col-md-6" style="margin-bottom: -2px;">
+                                                    <label for="member_registration_date" class="">Registration Date <span class="required">*</span></label>
+                                    
+                                                    <fieldset>
+                                                        <div class="control-group">
+                                                            <div class="controls">
+                                                                <div class="input-prepend input-group">
+                                                                    <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                    <input type="text" class="form-control" id="single_cal1" name="member_registration_date" value="{{isset($profile->member_registration_date)? \Carbon\Carbon::parse($profile->member_registration_date)->format('m/d/Y'):''}}" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </fieldset>
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="x_panel">
+                                            <div class="x_title">
+                                              <h2><i class="fa fa-book"></i> Member Profile Image</h2>
+                                              <div class="clearfix"></div>
                                             </div>
                                             <div class="x_content">
                                                 <div class="form-group">
-                                                    <label class="control-label"
-                                                        for="member-name">Member Name
-                                                        <span class="required">*</span>
-                                                    </label>
-                                                    <div class="">
-                                                        <input type="text" id="member_name" name="member_name" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            value="{{ $member->member_name }}">
-                                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class=""
-                                                        for="member_type">Member Type
-                                                        <span class="required">*</span>
-                                                    </label>
-                                                    <div class="d-flex">
-                                                        <div class="radio">
-                                                            <label class="hover">
-                                                                <div class="iradio_flat-green hover" style="position: relative;">
-                                                                    <input type="radio" class="flat" value="Khatib"
-                                                                        name="member_type" style="position: absolute; opacity: 0;"
-                                                                        @if ($member->member_type == 'khatib') checked @endif>
-                                                                    <ins class="iCheck-helper"
-                                                                        style="position: absolute; top: 0%; left: 0%; display: block; width: 100%;  height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;">
-                                                                    </ins>
-                                                                </div> Khatib
-                                                            </label>
-                                                        </div>
-                                                        <div class="radio">
-                                                            <label class="hover">
-                                                                <div class="iradio_flat-green hover" style="position: relative;">
-                                                                    <input type="radio" class="flat" name="member_type"
-                                                                        style="position: absolute; opacity: 0;"
-                                                                        @if ($member->member_type == 'imam') checked @endif>
-                                                                    <ins class="iCheck-helper"
-                                                                        style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                                </div> Imam
-                                                            </label>
-                                                        </div>
-                                                        <div class="radio">
-                                                            <label class="hover">
-                                                                <div class="iradio_flat-green hover" style="position: relative;">
-                                                                    <input type="radio" class="flat" name="member_type"
-                                                                        style="position: absolute; opacity: 0;"
-                                                                        @if ($member->member_type == 'muazzin') checked @endif><ins
-                                                                        class="iCheck-helper"
-                                                                        style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
-                                                                </div> Muazzin
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class="" for="member_id">Member
-                                                        ID
-                                                        <span class="required">*</span>
-                                                    </label>
-                                                    <div class="">
-                                                        <input type="text" id="member_number" name="member_number"
-                                                            required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            value="{{ $member->member_number }}">
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class=""
-                                                        for="member_profile_image">Member Image
-                                                    </label>
+                                                    
                                                     <div class="">
                                                         <div class="fileupload fileupload-new" data-provides="fileupload">
-                                                            <div class="fileupload-new thumbnail"
-                                                                style="width: 170px; height: 100px;">
-                                                                <img src="{{ $member->member_profile_image ? $member->member_profile_image :  asset('assets/images/default.jpg') }}" alt="">
+                                                            <div class="fileupload-new thumbnail" style="width: 170px; height: 100px;">
+                                                                <img src="{{isset($profile->member_profile_image) && !empty($profile->member_profile_image)?$profile->member_profile_image:asset('assets/images/user.png')}}" alt="">
                                                             </div>
                                                             <div class="fileupload-preview fileupload-exists"
-                                                                style="max-width: 150px; max-height: 150px; line-height: 20px;">
+                                                                style="max-width: 150px; max-height: 100px; line-height: 20px;">
                                                             </div>
-                                                            <div class="user-edit-image-buttons">
+                                                            <div class="user-edit-image-buttons" >
                                                                 <span class="btn btn-dark btn-file">
                                                                     <span class="fileupload-new"><i class="fa fa-picture"></i>
                                                                         Select image
@@ -141,200 +167,211 @@
                                                                     <span class="fileupload-exists"><i class="fa fa-picture"></i>
                                                                         Change
                                                                     </span>
+                                                                    
+                                                                    
                                                                     <input type="file" name="member_profile_image">
                                                                 </span>
-                                                                <a href="#" class="btn fileupload-exists btn-black"
+                                                                <a href="#" class="btn btn-danger fileupload-exists btn-black"
                                                                     data-dismiss="fileupload">
                                                                     <i class="fa fa-times"></i> Remove
                                                                 </a>
+                                                           
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class=""
-                                                        for="member_mobile_number">Member Mobile
-                                                        <span class="required">*</span>
-                                                    </label>
-                                                    <div class="">
-                                                        <input type="text" id="member_mobile_number" name="member_mobile_number"
-                                                            required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5" value="{{ $member->member_mobile_number }}">
-                                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class="" for="member_nid">Member
-                                                        NID
-                                                        <span class="required">*</span>
-                                                    </label>
-                                                    <div class="">
-                                                        <input type="text" id="member_nid" name="member_nid" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5" value="{{ $member->member_nid }}">
-                                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class=""
-                                                        for="member_social_account">Social Media Account
-                                                    </label>
-                                                    <div class="">
-                                                        <input type="text" id="member_social_account" name="member_social_account"
-                                                            required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5" value="{{ $member->member_social_account }}">
-                                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label class=""
-                                                        for="member_social_account_link">Social Media Account Link
-                                                    </label>
-                                                    <div class="">
-                                                        <input type="text" id="member_social_account_link"
-                                                            name="member_social_account_link" required="required"
-                                                            class="form-control col-md-7 col-xs-12 parsley-success"
-                                                            data-parsley-id="5" value="{{ $member->member_social_account_link }}">
-                                                        <ul class="parsley-errors-list" id="parsley-id-5"></ul>
-                                                    </div>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="member_registration_date"
-                                                        class="">Member
-                                                        Registration Date</label>
-                                                    <div class="">
-                                                        <fieldset>
-                                                            <div class="control-group">
-                                                                <div class="controls">
-                                                                    <div class="input-prepend input-group">
-                                                                        <span class="add-on input-group-addon"><i
-                                                                                class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                        <input type="text" class="form-control" id="single_cal1"
-                                                                            name="member_registration_date"
-                                                                            value="{{ \Carbon\Carbon::parse($member->member_registration_date)->format('d/m/Y') }}">
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </fieldset>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
-                                        <div class="x_panel">
-                                            <div class="x_title">
-                                                <h2>
-                                                    <h2><i class="fa fa-book"></i>Masjid Information (During Registration)</h2>
-                                                    <div class="clearfix"></div>
-                                                </h2>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            {{-- Start of Basic Panel  --}}
+                                            <div class="col-md-6">
+                
+                                                <div class="x_panel">
+                                                    <div class="x_title">
+                                                      <h2><i class="fa fa-book"></i> Basic Information</h2>
+                                                      <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="x_content">
+                                                        <div class="form-group">
+                                                            <label class="" for="member-name">Member Name
+                                                                <span class="required">*</span>
+                                                            </label>
+                                                            
+                                                                <input type="text" id="member_name" name="member_name" value="{{isset($profile->member_name)?$profile->member_name:''}}"  class="form-control ">
+                                                               
+                                                        </div>
+                                                        <div class="form-group">
+                                                            
+                                                            <label class="" for="member_type">Member Type
+                                                                <span class="required">*</span>
+                                                            </label>
+                                                            <p>
+                                                                <input type="radio" class="flat" name="member_type" {{isset($profile->member_type)&&($profile->member_type=='khatib')? 'checked':''}}  value="khatib"  required/>  Khatib
+                                                                <input type="radio" class="flat" name="member_type" {{isset($profile->member_type)&&($profile->member_type=='imam')? 'checked':''}}  value="imam"   required/>  Imam
+                                                                <input type="radio" class="flat" name="member_type" {{isset($profile->member_type)&&($profile->member_type=='muazzin')? 'checked':''}} value="muazzin"    required/>  Muazzin
+                                                                
+                                                            </p>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class=""
+                                                                for="member_mobile_number">Member Mobile
+                                                                <span class="required">*</span>
+                                                            </label>
+                                                            <div class="">
+                                                                <input type="text" id="member_mobile_number" name="member_mobile_number" value="{{isset($profile->member_mobile_number)?$profile->member_mobile_number:''}}"  class="form-control" required>
+                                                                
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="" for="member_nid">Member NID
+                                                                <span class="required">*</span>
+                                                            </label>
+                                                            <div class="">
+                                                                <input type="text" id="member_nid" value="{{isset($profile->member_nid)?$profile->member_nid:''}}" class="form-control " readonly>
+                                                           
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label for="member_registration_date" class="">Monthly Fees Start at<span class="required">*</span></label>
+                                        
+                                                            <fieldset>
+                                                                <div class="control-group">
+                                                                    <div class="controls">
+                                                                        <div class="input-prepend input-group">
+                                                                            <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                            <input type="text" class="form-control" id="single_cal1" name="member_monthly_fees_start_date" value="{{isset($profile->member_monthly_fees_start_date)? \Carbon\Carbon::parse($profile->member_monthly_fees_start_date)->format('m/d/Y'):''}}" required>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+                                                            
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="member_monthly_fees_amount"> Fees Amount
+                                                                <span class="required">*</span>
+                                                            </label>
+                                                            <div class="">
+                                                                <input type="number" id="member_monthly_fees_amount" name="member_monthly_fees_amount" value="{{isset($profile->member_monthly_fees_amount)?$profile->member_monthly_fees_amount:''}}" class="form-control" required>
+                                                           
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class="" for="member_social_account">Social Media Account </label>
+                                                            <select class="form-control" name="member_social_account">
+                                                                <option value="0">Social media </option>
+                                                                <option  value="facebook" {{isset($profile->member_social_account)&&($profile->member_social_account=='facebook')? 'selected':''}}>Facebook</option>
+                                                                <option  value="twitter" {{isset($profile->member_social_account)&&($profile->member_social_account=='twitter')? 'selected':''}}>Twitter</option>
+                                                            </select>
+                 
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label class=""
+                                                                for="member_social_account_link">Social Media Account Link
+                                                            </label>
+                                                            <div class="">
+                                                                <input type="text" id="member_social_account_link" name="member_social_account_link" value="{{isset($profile->member_social_account_link)?$profile->member_social_account_link:''}}" class="form-control " >                                 
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        
+                                                    </div>
+                                                </div>
+                                                
                                             </div>
-                                            <div class="form-group">
-                                                <label class=""
-                                                    for="current_work_mosque_name">Working Mosque Name(Current)
-                                                    <span class="required">*</span>
-                                                </label>
-                                                <div class="">
-                                                    <input type="text" id="current_work_mosque_name" name="current_work_mosque_name"
-                                                        required="required" class="form-control col-md-7 col-xs-12 parsley-success"
-                                                        data-parsley-id="5" value="{{ $member->current_work_mosque_name }}">
-                                                    <ul class="parsley-errors-list" id="parsley-id-5"></ul>
+                                            {{-- End of Basic Panel --}}
+                                            {{-- Start of MasjidInfo  --}}
+                                            <div class="col-md-6">
+                                                <div class="x_panel">
+                                                    <div class="x_title">
+                                                      <h2><i class="fa fa-book"></i> Masjid Information (During Registration)</h2>
+                                                      <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="x_content">
+                                                        
+                                                        <div class="form-group">
+                                                            <label class="control-label" for="membership_registration_mosque_name"> Masjid Name ( as Registration Period)
+                                                                <span class="required">*</span>
+                                                            </label>
+                                                            <div class="">
+                                                                <input type="text" id="membership_registration_mosque_name"  value="{{isset($profile->membership_registration_mosque_name)?$profile->membership_registration_mosque_name:''}}" class="form-control" readonly>
+                                                           
+                                                            </div>
+                                                        </div>
+                
+                                                        <div class="form-group">
+                                                            <label class="control-label">Member Registration Address</label>
+                                                            <div class="">
+                                                                <table class="table">
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <th>Division</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_division)?$registration_working_address[0]->meta_member_division:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th>District</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_district)?$registration_working_address[0]->meta_member_district:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th>Upazilla</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_upazilla)?$registration_working_address[0]->meta_member_upazilla:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                       
+                                                                        <tr>
+                                                                            <th>Union/Ward</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_union)?$registration_working_address[0]->meta_member_union:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th>Thana</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_thana)?$registration_working_address[0]->meta_member_thana:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th>Post Office</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_post_office)?$registration_working_address[0]->meta_member_post_office:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                            <th>Village</th>
+                                                                            <td>
+                                                                                <input type="text"  class="form-control" value="{{isset($registration_working_address[0]->meta_member_village)?$registration_working_address[0]->meta_member_village:''}}"  readonly>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                  
+                                                    </div>
                                                 </div>
                                             </div>
+                                            {{-- End of MasjidInfo --}}
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="ln_solid"></div>
                                             <div class="form-group">
-                                                <label class="">Member Current
-                                                    Address</label>
-                                                <div class="">
-                                                    <table class="table table-bordered">
-                                                        <tbody>
-                                                            <tr>
-                                                                <th>Division</th>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <select class="form-control"
-                                                                            name="member_registration_district">
-                                                                            <option>
-                                                                                {{ $member_registration_address->meta_member_division }}
-                                                                            </option>
-                                                                        </select>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <th>District</th>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <select class="form-control"
-                                                                            name="member_registration_district">
-                                                                            <option>
-                                                                                {{ $member_registration_address->meta_member_district }}
-                                                                            </option>
-                                                                        </select>
-                                                                    </div>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <th>Upazilla</th>
-                                                                <td>
-                                                                    <select class="form-control"
-                                                                        name="member_registration_upazilla">
-                                                                        <option>
-                                                                            {{ $member_registration_address->meta_member_upazilla }}
-                                                                        </option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <th>Thana</th>
-                                                                <td>
-                                                                    <select class="form-control">
-                                                                        <option>
-                                                                            {{ $member_registration_address->meta_member_union }}
-                                                                        </option>
-                                                                    </select>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <th>Union/Ward</th>
-                                                                <td>
-                                                                    <input type="text" id="current-mosque-name"
-                                                                        name="member_registration_union" required="required"
-                                                                        class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                        placeholder="Village"
-                                                                        value="{{ $member_registration_address->meta_member_thana }}">
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <th>Post Office</th>
-                                                                <td>
-                                                                    <input type="text" id="current-mosque-name"
-                                                                        name="member_registration_union" required="required"
-                                                                        class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                        placeholder="Village"
-                                                                        value="{{ $member_registration_address->meta_member_post_office }}">
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <th>Village</th>
-                                                                <td>
-                                                                    <input type="text" id="current-mosque-name"
-                                                                        name="member_registration_union" required="required"
-                                                                        class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                        placeholder="Village"
-                                                                        value="{{ $member_registration_address->meta_member_village }}">
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
+                                                <div class=" col-md-offset-3">
+                                                    <button onClick="window.location.reload();" class="btn btn-primary" type="reset">Reset</button>
+                                                    <button type="submit" class="btn btn-success">Update</button>
+                              
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </form>
                             </div>
-                            <div role="tabpanel" class="tab-pane fade" id="address_tab" aria-labelledby="address_tab">
+                            <div role="tabpanel" class="tab-pane fade in {{isset($tab) && ($tab=='address') ? 'active' : ''}}" id="address_tab" aria-labelledby="address_tab">
                                 <form id="address-form" action="{{ url($prefix.'/member/profile/details', $member_id) }}" class="form-horizontal form-label-left" method="POST">
                                     @csrf
                                     <div class="x_panel">
@@ -612,7 +649,7 @@
     
                                 </form>
                             </div>
-                            <div role="tabpanel" class="tab-pane fade" id="tab_content33" aria-labelledby="profile-tab">
+                            <div role="tabpanel" class="tab-pane fade in {{isset($tab) && ($tab=='education') ? 'active' : ''}}" id="education_tab" aria-labelledby="profile-tab">
                                 <form action="{{ url($prefix.'/member/profile/education', $member_id) }}" class="form-horizontal form-label-left" method="POST">
                                     @csrf
                                     <div class="x_panel">

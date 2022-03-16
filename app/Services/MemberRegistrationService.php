@@ -94,7 +94,8 @@ class MemberRegistrationService{
             $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
             $memberProfile->member_social_account = $request->member_social_account;
             $memberProfile->member_social_account_link = $request->member_social_account_link;
-            $memberProfile->member_monthly_fees_start_date = $memberProfile->member_registration_date;
+            $memberProfile->member_monthly_fees_start_date = date('Y-m-d',strtotime($request->member_monthly_fees_start_date));
+            $memberProfile->member_monthly_fees_amount = $request->member_monthly_fees_amount;
             $memberProfile->created_by = Auth::user()->user_name;
             $memberProfile->created_id = Auth::user()->id;
             $memberProfile->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
@@ -149,6 +150,54 @@ class MemberRegistrationService{
         }
     }
 
+    /**
+     * member Profile Basic Update.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function memberProfileBasicUpdateProcess($request,$member_id){
+        
+        $memberProfile = MemberProfile::where('id',$member_id)->first();
+
+        try {
+            if(isset($memberProfile) && !empty($memberProfile)){
+            
+                if (!empty($request->file('member_profile_image'))) {
+
+                    $image = $request->file('member_profile_image');
+                    $img_location = $image->getRealPath();
+                    $img_ext = $image->getClientOriginalExtension();
+                    $user_profile_image = User::memberProfileImageUpload($img_location,$request->member_registration_district,$img_ext);
+                    System::EventLogWrite('Member Registration: Profile Image URL ',$user_profile_image);
+                } else {
+                    $user_profile_image=$memberProfile->member_profile_image;
+                }
+
+                    $memberProfile->member_name = trim($request->member_name);
+                    $memberProfile->member_type = $request->member_type;
+                    $memberProfile->member_profile_image = $user_profile_image;
+                    $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
+                    $memberProfile->member_social_account = $request->member_social_account;
+                    $memberProfile->member_social_account_link = $request->member_social_account_link;
+                    $memberProfile->member_monthly_fees_start_date = date('Y-m-d',strtotime($request->member_monthly_fees_start_date));
+                    $memberProfile->member_monthly_fees_amount = $request->member_monthly_fees_amount;
+                    $memberProfile->save();
+
+                    System::EventLogWrite('Member Registration: Basic Profile Update',json_encode($memberProfile));
+                    System::EventLogWrite('Member Registration: Basic Profile Update BY',json_encode(Auth()->user()));
+
+
+                return ['status' => true, 'message' => 'Basic Profile Update.'];
+           
+            }else return ['status' => false, 'message'=>'Data not found!'] ;
+           
+
+        } catch (\Exception $e) {
+             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => $e->getMessage()];
+        }
+    }
   
     public function memberProfileDetailsSubmitProcess($request, $id)
     {
@@ -538,4 +587,29 @@ class MemberRegistrationService{
             return ['status' => false, 'message' => 'Member donation not saved, please check your input'];
         }
     }
+
+    /**
+     * member profile data By ID.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+    public function getMemberProfileDetailsByID($member_id){
+        try {
+
+           $details = $this->memberRepository->getMemberProfileDetailsByMemberID($member_id);
+
+           if(isset($details['profile']->id)){
+               return ['status' => true, 'data' => $details];
+           }else return ['status' => false, 'message' => 'Member profile not found'];
+
+
+       } catch (\Exception $e) {
+           $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+           \App\System::ErrorLogWrite($message);
+           return ['status' => false, 'message' => 'Profile not completed. Please check your network connectivity!!.'];
+       }
+
+        
+     }
 }

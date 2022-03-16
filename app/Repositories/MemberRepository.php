@@ -48,4 +48,28 @@ class MemberRepository implements MemberRepositoryInterface
 
        return $data;
    }
+
+   public function getMemberProfileDetailsByMemberID($member_id){
+
+     $profile= MemberProfile::where('id',$member_id)->first();
+     
+     if(isset($profile->id)){
+         $data['member_address'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
+         $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
+         $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
+         $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();
+         if(!empty($data['member_loans'])&& count($data['member_loans'])>0){
+              $loan_hostory = array();
+             foreach($data['member_loans'] as $key => $loan){
+                  $history = MemberLoanPaymentHistory::where('loan_info_id',$loan->id)->where('loan_payment_member_id',$profile->id)->get();
+                  $loan_hostory[$loan->id][]=$history;
+             }
+             $data['loan_hostory'] = $loan_hostory;
+         }
+     }
+
+     $data['profile'] =$profile;
+
+     return $data;
+ }
 }

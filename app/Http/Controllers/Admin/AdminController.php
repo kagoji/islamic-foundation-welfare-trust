@@ -55,7 +55,7 @@ class AdminController extends Controller
      */
     public function createMemberProfile(Request $request)
     {
-        dd($request->all());
+        //dd($request->all());
     }
     
     /**
