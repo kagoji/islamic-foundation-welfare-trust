@@ -29,6 +29,7 @@ use DateInterval;
 use DatePeriod;
 use DateTime;
 use Illuminate\Support\Facades\Date;
+use phpDocumentor\Reflection\Types\Null_;
 
 class MemberRegistrationService{
     protected $memberRepository;
@@ -173,19 +174,18 @@ class MemberRegistrationService{
                     $user_profile_image=$memberProfile->member_profile_image;
                 }
 
-                    $memberProfile->member_name = trim($request->member_name);
-                    $memberProfile->member_type = $request->member_type;
-                    $memberProfile->member_profile_image = $user_profile_image;
-                    $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
-                    $memberProfile->member_social_account = $request->member_social_account;
-                    $memberProfile->member_social_account_link = $request->member_social_account_link;
-                    $memberProfile->member_monthly_fees_start_date = date('Y-m-d',strtotime($request->member_monthly_fees_start_date));
-                    $memberProfile->member_monthly_fees_amount = $request->member_monthly_fees_amount;
-                    $memberProfile->save();
+                $memberProfile->member_name = trim($request->member_name);
+                $memberProfile->member_type = $request->member_type;
+                $memberProfile->member_profile_image = $user_profile_image;
+                $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
+                $memberProfile->member_social_account = $request->member_social_account;
+                $memberProfile->member_social_account_link = $request->member_social_account_link;
+                $memberProfile->member_monthly_fees_start_date = date('Y-m-d',strtotime($request->member_monthly_fees_start_date));
+                $memberProfile->member_monthly_fees_amount = $request->member_monthly_fees_amount;
+                $memberProfile->save();
 
-                    System::EventLogWrite('Member Registration: Basic Profile Update',json_encode($memberProfile));
-                    System::EventLogWrite('Member Registration: Basic Profile Update BY',json_encode(Auth()->user()));
-
+                System::EventLogWrite('Member Registration: Basic Profile Update',json_encode($memberProfile));
+                System::EventLogWrite('Member Registration: Basic Profile Update BY',json_encode(Auth()->user()));
 
                 return ['status' => true, 'message' => 'Basic Profile Update.'];
            
@@ -198,8 +198,12 @@ class MemberRegistrationService{
             return ['status' => false, 'message' => $e->getMessage()];
         }
     }
-  
-    public function memberProfileDetailsSubmitProcess($request, $id)
+    /**
+     * member Profile Address Update.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function memberProfileAddressDetailsSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
 
@@ -241,39 +245,48 @@ class MemberRegistrationService{
                     if(array_key_exists($value,$request->village)){
                         $village = $request->village[$value];
                     }
+
+                    if(isset($district->id)){
+                        $memberAddreessMeta = new MemberAddressMeta();
+                        $memberAddreessMeta->meta_member_id = $memberProfile->id;
+                        $memberAddreessMeta->meta_member_name = $memberProfile->member_name;
+                        $memberAddreessMeta->meta_member_address_key = $value;
+            
+                        $memberAddreessMeta->meta_member_division = $division->division_name;
+                        $memberAddreessMeta->meta_member_division_id = $division->id;
+            
+                        $memberAddreessMeta->meta_member_district = $district->district_name;
+                        $memberAddreessMeta->meta_member_district_id = $district->id;
+            
+                        $memberAddreessMeta->meta_member_upazilla = $upazila->upazila_name;
+                        $memberAddreessMeta->meta_member_upazilla_id = $upazila->id;
+            
+                        $memberAddreessMeta->meta_member_union = $union->union_name;
+                        $memberAddreessMeta->meta_member_union_id = $union->id;
+            
+                        $memberAddreessMeta->meta_member_thana = $thana;
+                        $memberAddreessMeta->meta_member_post_office = $post_office;
+                        $memberAddreessMeta->meta_member_village = $village;
+            
+                        $memberAddreessMeta->created_by = Auth::user()->user_name;
+                        $memberAddreessMeta->created_id = Auth::user()->id;
+                        $memberAddreessMeta->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                        $memberAddreessMeta->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
+                        $memberAddreessMeta->save(); 
         
-                    $memberAddreessMeta = new MemberAddressMeta();
-                    $memberAddreessMeta->meta_member_id = $memberProfile->id;
-                    $memberAddreessMeta->meta_member_name = $memberProfile->member_name;
-                    $memberAddreessMeta->meta_member_address_key = $value;
-        
-                    $memberAddreessMeta->meta_member_division = $division->division_name;
-                    $memberAddreessMeta->meta_member_division_id = $division->id;
-        
-                    $memberAddreessMeta->meta_member_district = $district->district_name;
-                    $memberAddreessMeta->meta_member_district_id = $district->id;
-        
-                    $memberAddreessMeta->meta_member_upazilla = $upazila->upazila_name;
-                    $memberAddreessMeta->meta_member_upazilla_id = $upazila->id;
-        
-                    $memberAddreessMeta->meta_member_union = $union->union_name;
-                    $memberAddreessMeta->meta_member_union_id = $union->id;
-        
-                    $memberAddreessMeta->meta_member_thana = $thana;
-                    $memberAddreessMeta->meta_member_post_office = $post_office;
-                    $memberAddreessMeta->meta_member_village = $village;
-        
-                    $memberAddreessMeta->created_by = Auth::user()->user_name;
-                    $memberAddreessMeta->created_id = Auth::user()->id;
-                    $memberAddreessMeta->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
-                    $memberAddreessMeta->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
-                    $memberAddreessMeta->save(); 
-    
-                    System::EventLogWrite('Member Registration Detail: Registration Address Meta',json_encode($memberAddreessMeta));
+                        System::EventLogWrite("Member Address Detail: Address Meta |$value =>",json_encode($memberAddreessMeta));
+                    }
                 }
-                return ['status' => true, 'message' => 'Member Address Saved Successfully.', 'member'=>$memberProfile];
+
+                if(!empty($request->current_work_mosque_name)){
+                    $memberProfile->current_work_mosque_name = trim($request->current_work_mosque_name);
+                    $memberProfile->save();
+                    System::EventLogWrite("Member Address Detail: Address Current masjid: ",$request->current_work_mosque_name);
+                }
+
+                return ['status' => true, 'message' => 'Member Address Updated Successfully.', ];
                 
-            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+            }else return ['status' => false, 'message'=>'Data not found!'] ;
 
         } catch (\Exception $e) {
              $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -289,59 +302,81 @@ class MemberRegistrationService{
         $memberProfile = MemberProfile::where('id',$id)->first();
 
         try {
+
             if(isset($memberProfile) && !empty($memberProfile)){
+                
+                DB::beginTransaction();
 
                 $memberProfile->member_education_type = $request->member_education_type;
                 $memberProfile->member_is_trained_up = $request->member_is_trained_up;
-                $memberProfile->traning_center_name = $request->traning_center_name;
-                $memberProfile->training_team_member = $request->training_team_member;
-                $memberProfile->training_roll_number = $request->training_roll_number;
+                if($request->member_is_trained_up==1){
+                    $memberProfile->traning_center_name = $request->traning_center_name;
+                    $memberProfile->training_team_number = $request->training_team_number;
+                    $memberProfile->training_roll_number = $request->training_roll_number;
+                }else{
+                    $memberProfile->traning_center_name = '';
+                    $memberProfile->training_team_number = '';
+                    $memberProfile->training_roll_number = '';
+                }
+                
                 $memberProfile->save();
 
-                foreach($request->eduation_qualication as $key => $value){
+                foreach($request->member_educational_qualifications as $key => $value){
                
                     #exam name
-                    if(array_key_exists($key,$request->education_exam_name)){
-                        $exam = $request->education_exam_name[$key];
-                    }
-         
-                    #university name
-                    if(array_key_exists($key,$request->education_exam_board_or_university)){
-                        $university = $request->education_exam_board_or_university[$key];
-                    }
+                    
+                    $exam = !empty($request->education_exam_name[$key])?$request->education_exam_name[$key]:"";
+                    $university = !empty($request->education_exam_board_or_university[$key])?$request->education_exam_board_or_university[$key]:'';
+                    $passedYear = !empty($request->exam_passed_year[$key])?$request->exam_passed_year[$key]:'';
+                    $result = !empty($request->exam_result[$key])?$request->exam_result[$key]:'';
+                    $update = !empty($request->member_educational_qualifications[$key])?$request->member_educational_qualifications[$key]:'null';
+                    $update2 = $request->member_educational_qualifications[$key];  
 
-                    #passedyear
-                    if(array_key_exists($key,$request->exam_passed_year)){
-                        $passedYear = $request->exam_passed_year[$key];
-                    }
-        
-                    #result
-                    if(array_key_exists($key,$request->exam_result)){
-                        $result = $request->exam_result[$key];
-                    }
-        
-                    $memberEducation = new MemberEducationalQualification();
-                    $memberEducation->education_member_id = $id;
-                    $memberEducation->education_member_name = $memberProfile->member_name;
-                    $memberEducation->education_exam_name = $exam;
-                    $memberEducation->education_exam_board_or_university = $university;
-                    $memberEducation->exam_passed_year = $passedYear;
-                    $memberEducation->exam_result = $result;
-                    $memberEducation->exam_passed_year = $passedYear;
+                    if($update != 'null'){
+                        $memberEducation =  MemberEducationalQualification::find($update);
+                        if(!empty($exam)){
+                            $memberEducation->education_member_id = $id;
+                            $memberEducation->education_member_name = $memberProfile->member_name;
+                            $memberEducation->education_exam_name = $exam;
+                            $memberEducation->education_exam_board_or_university = $university;
+                            $memberEducation->exam_passed_year = $passedYear;
+                            $memberEducation->exam_result = $result;
+                            $memberEducation->exam_passed_year = $passedYear;
+                            $memberEducation->save();
+                            System::EventLogWrite('Member Registration Detail: Registration Educationqualification Update',json_encode($memberEducation));
+                        }else{
 
-                    $memberEducation->created_by = Auth::user()->user_name;
-                    $memberEducation->created_id = Auth::user()->id;
-                    $memberEducation->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
-                    $memberEducation->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
-                    $memberEducation->save();
+                            $memberEducation->delete();
+                            System::EventLogWrite('Member Registration Detail: Registration Educationqualification Delete',json_encode($memberEducation));
+                        }
+                        
+                    }else{
+                        $memberEducation =  new MemberEducationalQualification();
+                        $memberEducation->education_member_id = $id;
+                        $memberEducation->education_member_name = $memberProfile->member_name;
+                        $memberEducation->education_exam_name = $exam;
+                        $memberEducation->education_exam_board_or_university = $university;
+                        $memberEducation->exam_passed_year = $passedYear;
+                        $memberEducation->exam_result = $result;
+                        $memberEducation->exam_passed_year = $passedYear;
+
+                        $memberEducation->created_by = Auth::user()->user_name;
+                        $memberEducation->created_id = Auth::user()->id;
+                        $memberEducation->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                        $memberEducation->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
+                        $memberEducation->save();
+                        System::EventLogWrite('Member Registration Detail: Registration Educationqualification Insert',json_encode($memberEducation));
+                    }
                 
-                    System::EventLogWrite('Member Registration Detail: Registration Educationqualification',json_encode($memberEducation));
+                    
                 }
+                DB::commit();
                 return ['status' => true, 'message' => 'Member Educationqualification Saved Successfully.', 'member'=>$memberProfile];
                 
-            }else return redirect()->back()->with('errormessage', 'Data not found!') ;
+            }else return ['status' => false, 'message'=>'Data not found!'] ;
 
         } catch (\Exception $e) {
+            DB::rollBack();
              $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Member education qualification not saved, please check your input'];

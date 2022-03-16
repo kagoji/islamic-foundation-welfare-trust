@@ -38,7 +38,7 @@ class CreateMemberProfilesTable extends Migration
             $table->enum('member_education_type',['kaomi', 'alia', 'general', 'hifz', 'kariyana'])->nullable();
             $table->boolean('member_is_trained_up')->default(0)->comment('0 not trained, 1 trained');
             $table->string('traning_center_name')->nullable();
-            $table->string('training_team_member')->nullable();
+            $table->string('training_team_number')->nullable();
             $table->string('training_roll_number')->nullable();
             $table->date('member_monthly_fees_start_date')->nullable();
             $table->float('member_monthly_fees_amount')->default(0);

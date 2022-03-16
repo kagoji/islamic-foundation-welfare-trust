@@ -24,10 +24,15 @@ class MemberEducationRequest extends FormRequest
     public function rules()
     {
         return [
-            'education_exam_name',
-            'education_exam_board_or_university	',
-            'exam_passed_year	',
-            'exam_result',
+            'education_exam_name.*' => 'required',
+            'education_exam_name.*' => 'required',
+            'education_exam_board_or_university.*'=> 'required',
+            'exam_passed_year.*'=> 'required',
+            'exam_result.*'=> 'required',
+            'traning_center_name' => 'required_if:member_is_trained_up,1',
+            'training_team_number' => 'required_if:member_is_trained_up,1',
+            'training_roll_number' => 'required_if:member_is_trained_up,1',
+            'member_education_type' => 'required',
         ];
     }
 }

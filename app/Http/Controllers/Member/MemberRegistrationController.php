@@ -98,7 +98,7 @@ class MemberRegistrationController extends Controller
                 $data['member_address'] = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
                 $data['member_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
 
-
+     
                 #AddressMeta
                 $member_meta = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
                 $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
@@ -169,20 +169,21 @@ class MemberRegistrationController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function saveMemberProfileDetails(MemberAddressRequest $request, $encrypt_member_id)
+    public function saveMemberProfileAddressDetails(MemberAddressRequest $request)
     {
         try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
-            $memberRegistration = $this->memberRegistrationService->memberProfileDetailsSubmitProcess($request, $member_id);
+
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
+            $memberRegistration = $this->memberRegistrationService->memberProfileAddressDetailsSubmitProcess($request, $member_id);
 
             if($memberRegistration['status']){
-                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$encrypt_member_id)->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
+                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=address')->with('message', $memberRegistration['message']);
+            }else return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=address')->with('errormessage', $memberRegistration['message']) ;
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage', $e->getMessage());
+            return  redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=address')->with('errormessage', $e->getMessage());
         }
         
     }
@@ -192,21 +193,23 @@ class MemberRegistrationController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function saveMemberProfileEducation(MemberEducationRequest $request, $encrypt_member_id)
+    public function saveMemberProfileEducation(MemberEducationRequest $request)
     {
        
         try {
-            $member_id =  Crypt::decryptString($encrypt_member_id);
+
+      
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberRegistration = $this->memberRegistrationService->memberProfileEducationSubmitProcess($request, $member_id);
 
             if($memberRegistration['status']){
-                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$encrypt_member_id)->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
+                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=education')->with('message', $memberRegistration['message']);
+            }else return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=education')->with('errormessage', $memberRegistration['message']) ;
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return redirect()->back()->with('errormessage', $e->getMessage());
+            return  redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=address')->with('errormessage', $e->getMessage());
         }
     }
 
