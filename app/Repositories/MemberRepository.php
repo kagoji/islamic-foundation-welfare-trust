@@ -33,6 +33,7 @@ class MemberRepository implements MemberRepositoryInterface
            $data['member_meta'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
            $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
            $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
+           $data['member_donations'] = MemberDonationDistribution::where('donation_member_id',$profile->id)->orderBy('id','desc')->get();
            $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();
            if(!empty($data['member_loans'])&& count($data['member_loans'])>0){
                 $loan_hostory = array();
@@ -57,6 +58,7 @@ class MemberRepository implements MemberRepositoryInterface
          $data['member_address'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
          $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
          $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
+         $data['member_donations'] = MemberDonationDistribution::where('donation_member_id',$profile->id)->orderBy('id','desc')->get();
          $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();
          if(!empty($data['member_loans'])&& count($data['member_loans'])>0){
               $loan_hostory = array();

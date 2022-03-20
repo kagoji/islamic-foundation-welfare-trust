@@ -72,9 +72,12 @@ class ProfileManageController extends Controller
                 #LaonInforamtion
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
                 $data['loan_hostory'] = isset($profile_data['data']['loan_hostory'])?$profile_data['data']['loan_hostory']:'';
-                //dd($data['loan_hostory']);
+
+                #DonationInforamtions
+                $data['member_donations'] = isset($profile_data['data']['member_donations'])?$profile_data['data']['member_donations']:'';
+                //dd($data['member_donations']);
                //dd(collect($data['member_fees'])->last()->created_at);
-                // dd($profile_data);
+                // dd($data);
                 //dd($data['registration_working_address']);
             }else{
                 return redirect($prefix.'/member/profile-search')->with('errormessage', $profile_data['message']);

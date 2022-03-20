@@ -385,9 +385,9 @@
                                     <div class="x_content">
                                         
                                         <div class="loan_content">
-                                            <p><label class="">Fees due (month) :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                            <p><label class="">Last pay date :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                            <p><label class="">Total paid (Tk.): {{isset($profile->member_number)?$profile->member_number:''}} </label></p>
+                                            <p><label class="">Last Donation :  {{isset($member_donations[0]->donation_title)?$member_donations[0]->donation_title:''}}</label></p>
+                                            <p><label class="">Last pay date :  {{isset($member_donations[0]->donation_date)? \Carbon\Carbon::parse($member_donations[0]->donation_date)->format('d F Y'):''}} </label></p>
+                                            <p><label class="">Total paid (Tk.): {{isset($member_donations[0]->donation_amount)?$member_donations[0]->donation_amount:''}} </label></p>
                                         </div>
                                     </div>
                                 </div>
