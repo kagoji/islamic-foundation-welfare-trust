@@ -2,6 +2,79 @@
 
 @section('content')
     <div class="right_col" role="main">
+
+        <div>
+            @if (Session::has('message'))
+                <div class="alert alert-info">{{ Session::get('message') }}</div>
+            @endif
+            @if (Session::has('errormessage'))
+                <div class="alert alert-danger" role="alert">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    {{ Session::get('errormessage') }}
+                </div>
+            @endif
+            @if ($errors->count() > 0 )
+                <div class="alert alert-danger">
+                    <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                    <h6>The following errors have occurred:</h6>
+                    <ul>
+                        @foreach( $errors->all() as $message )
+                            <li>{{ $message }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        </div>
+        {{-- Start of Search Panel --}}
+        <div class="x_panel">
+            <div class="x_title">
+                <h2><i class="fa fa-search"></i> Search</h2>
+                <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+                <div class="row">
+                    {{--<form action="{{ url(Request()->route()->getPrefix().'/member/profile-search') }}" method="get" id="memberSearch">--}}
+                    <form action="" method="get" id="memberSearch">
+                        @csrf
+                        <div class="col-md-3">
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <?php
+                                $district = isset($_GET['district'])?$_GET['district']:'' ;
+                                $upazila = isset($_GET['upazila'])?$_GET['upazila']:'' ;
+                                ?>
+                                <select id="form-field-select-34 district_change" onchange="districtChange()"  class="district_change form-control district_list" name="district">
+                                    <option value="">District </option>
+
+                                    @if(isset($all_districts) && !empty($all_districts) && count($all_districts)>0)
+                                        @foreach($all_districts as $key =>$districts)
+                                            {{-- <option data-code="{{$districts->division_code}}"  value="{{$districts->id}}">{{$districts->division_name}}-{{$districts->division_code}}</option> --}}
+                                            <option data-code="{{$districts->district_code}}"  value="{{ old('district',$districts->id) }}" {{ $district == $districts->id ? 'selected' : '' }}>{{$districts->district_name}}</option>
+                                        @endforeach
+                                    @endif
+
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <select id="form-field-select-35 upazila_change" class="upazila_change form-control  upazila_list" name="upazila">
+                                    <option value="">Upazila </option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-success" id="search_btn">Search</button>
+                        </div>
+                        <div class="">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
         <div class="x_content">
             <div class="x_panel">
                 <div class="x_title">
@@ -9,6 +82,9 @@
                         <i class="fa fa-list-alt"></i>
                         Khatib List
                     </h2>
+                    <div class="text-right">
+                        <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/khatib/list?ext=export')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> PDF </button>
+                    </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="x_content">
@@ -91,4 +167,53 @@
           
         </div>
     </div>
+
+@endsection
+
+@section('JScript')
+<script>
+    var site_url = $('.site_url').val();
+    var site_prefix = $('.site_prefix').val();
+    var district_search_id = "<?= $district ?>";
+    var upazila_id = "<?= $upazila ?>";
+    if (district_search_id !== '') {
+        $(".district_change").val(district_search_id).change();
+    }
+
+    /*GetUpazila By District*/
+
+    /*$('.district_change').on('change', function (e) {
+        var upazila_id = '';
+    });
+
+*/
+    function districtChange() {
+        var optionSelected = $(".district_change").find("option:selected");
+        var district_id = optionSelected.val();
+        var district_code = optionSelected.data('code');
+        var district_name = optionSelected.text();
+
+        console.log('Dis ID '+district_id);
+        console.log('Dis CODE'+district_code);
+        if (district_id != "0") {
+            $.ajax({
+                type: 'GET',
+                url: site_url + site_prefix + '/get-upazila/by-district-'+district_id,
+            }).done(function (response) {
+                $('.upazila_list').html(response);
+                /*if (upazila_id !== '') {
+                    alert(upazila_id)
+                    $('.upazila_list').val(upazila_id);
+                }*/
+
+            }).fail(function (response) {
+
+            })
+        }
+    };
+    if (upazila_id !== '') {
+        alert(upazila_id)
+        $('.upazila_list').val(upazila_id);
+    }
+</script>
 @endsection

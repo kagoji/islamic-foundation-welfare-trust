@@ -8,6 +8,8 @@ use App\Http\Controllers\Controller;
 use App\Model\MemberProfile;
 use App\Services\MemberProfileService;
 use Illuminate\Support\Facades\Auth;
+use App\Model\District;
+use PDF;
 
 class ProfileManageController extends Controller
 {
@@ -129,10 +131,31 @@ class ProfileManageController extends Controller
 
     public function getAllKatibList(){
 
+//        view()->share('p', $p);
+//        $pdf_doc = PDF::loadView('export_pdf', $p);
+//        $pdf_doc = PDF::loadView('pages.pdf-file.khatib-pdf');
+//
+//        return $pdf_doc->download('pdf.pdf');
+
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $district = isset($_GET['district'])?$_GET['district']:0;
+        $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
+        $pdf = isset($_GET['ext'])?$_GET['ext']:'';
 
-        $all_khatib_list = MemberProfile::where('member_type','khatib')->paginate(15);
+        if($pdf == 'export'){
+            $all_khatib_list = MemberProfile::where('member_type','khatib');
+            if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
+            if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
+            $all_khatib_list = $all_khatib_list->get();
+            $pdf_doc = PDF::loadView('pages.pdf-file.khatib-pdf', compact('all_khatib_list'));
+            return $pdf_doc->download('pdf.pdf');
+        }
+
+        $all_khatib_list = MemberProfile::where('member_type','khatib');
+            if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
+            if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
+        $all_khatib_list = $all_khatib_list->paginate(15);
         $all_khatib_list->setPath(url($prefix . '/member/khatib/list'));
         $pagination = $all_khatib_list->render();
 
@@ -140,6 +163,7 @@ class ProfileManageController extends Controller
         $data['totalRecord'] = $all_khatib_list->total();
         $data['pagination'] = $pagination;
         $data['all_khatib_list'] = $all_khatib_list;
+        $data['all_districts'] = District::all();
        
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
