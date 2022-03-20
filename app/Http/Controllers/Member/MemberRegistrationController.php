@@ -209,7 +209,7 @@ class MemberRegistrationController extends Controller
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return  redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=address')->with('errormessage', $e->getMessage());
+            return  redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=education')->with('errormessage', $e->getMessage());
         }
     }
 

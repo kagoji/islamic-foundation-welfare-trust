@@ -265,14 +265,14 @@
                                                 </div>
                                             </div>
                                             <div class="form-group">
-                                                <label for="member_registration_date" class="">Monthly Fees Start at<span class="required">*</span></label>
+                                                <label for="member_monthly_fees_start_date" class="">Monthly Fees Start at<span class="required">*</span></label>
                             
                                                 <fieldset>
                                                     <div class="control-group">
                                                         <div class="controls">
                                                             <div class="input-prepend input-group">
                                                                 <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                <input type="text" class="form-control" id="single_cal1" name="member_monthly_fees_start_date" value="{{isset($profile->member_monthly_fees_start_date)? \Carbon\Carbon::parse($profile->member_monthly_fees_start_date)->format('m/d/Y'):''}}" required>
+                                                                <input type="text" class="form-control" id="member_monthly_fees_start_date" name="member_monthly_fees_start_date" value="{{isset($profile->member_monthly_fees_start_date)? \Carbon\Carbon::parse($profile->member_monthly_fees_start_date)->format('m/d/Y'):''}}" required>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -395,7 +395,14 @@
 @endsection
 @section('JScript')
     <script>
+
+        
         $(function () {
+
+            $("#member_monthly_fees_start_date").daterangepicker({
+                singleDatePicker: !0,
+                singleClasses: "picker_1"
+            });
 
             var site_url = $('.site_url').val();
             var site_prefix = $('.site_prefix').val();
