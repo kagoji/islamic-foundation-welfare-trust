@@ -105,8 +105,13 @@ class ProfileManageController extends Controller
 
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $district = isset($_GET['district'])?$_GET['district']:0;
+        $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
 
-        $all_imam_list = MemberProfile::where('member_type','imam')->paginate(15);
+        $all_imam_list = MemberProfile::where('member_type','imam');
+        if($district>0){$all_imam_list = $all_imam_list->where('member_registration_district_id', $district);}
+        if($upazila>0){$all_imam_list = $all_imam_list->where('member_registration_upazilla_id', $upazila);}
+        $all_imam_list = $all_imam_list->paginate(15);
         $all_imam_list->setPath(url($prefix . '/member/imam/list'));
         $pagination = $all_imam_list->render();
 
@@ -114,6 +119,7 @@ class ProfileManageController extends Controller
         $data['totalRecord'] = $all_imam_list->total();
         $data['pagination'] = $pagination;
         $data['all_imam_list'] = $all_imam_list;
+        $data['all_districts'] = District::all();
        
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
@@ -167,8 +173,13 @@ class ProfileManageController extends Controller
 
         $getPrefix= Request()->route()->getPrefix();
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $district = isset($_GET['district'])?$_GET['district']:0;
+        $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
 
-        $all_muazzin_list = MemberProfile::where('member_type','muazzin')->paginate(15);
+        $all_muazzin_list = MemberProfile::where('member_type','muazzin');
+        if($district>0){$all_muazzin_list = $all_muazzin_list->where('member_registration_district_id', $district);}
+        if($upazila>0){$all_muazzin_list = $all_muazzin_list->where('member_registration_upazilla_id', $upazila);}
+        $all_muazzin_list = $all_muazzin_list->paginate(15);
         $all_muazzin_list->setPath(url($prefix . '/member/muazzin/list'));
         $pagination = $all_muazzin_list->render();
 
@@ -176,6 +187,7 @@ class ProfileManageController extends Controller
         $data['totalRecord'] = $all_muazzin_list->total();
         $data['pagination'] = $pagination;
         $data['all_muazzin_list'] = $all_muazzin_list;
+        $data['all_districts'] = District::all();
        
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;

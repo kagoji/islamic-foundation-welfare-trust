@@ -83,12 +83,12 @@
                         Khatib List
                     </h2>
                     <?php
-                    $pdf_url = 'ext=pdf&file_name=Khatib Report&district='.$district.'&upazila='.$upazila;
-                    $excel_url = 'ext=excel&file_name=Khatib Report&district='.$district.'&upazila='.$upazila;
+//                    $pdf_url = 'ext=pdf&file_name=Khatib Report&district='.$district.'&upazila='.$upazila;
+                    $excel_url = 'ext=excel&file_name=Khatib Report&member_type=khatib&district='.$district.'&upazila='.$upazila;
 
                     ?>
                     <div class="text-right">
-                        <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/export?'.$pdf_url)}}'"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF </button>
+                        {{--<button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/export?'.$pdf_url)}}'"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF </button>--}}
                         <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/export?'.$excel_url)}}'"><i class="fa fa-file-excel-o" aria-hidden="true"></i> EXCEL </button>
                     </div>
                     <div class="clearfix"></div>

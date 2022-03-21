@@ -113,16 +113,15 @@ class CommonInfoController extends Controller
 
     public function getExport()
     {
-
         try {
             $district = isset($_GET['district'])?$_GET['district']:0;
             $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
             $file_name = isset($_GET['file_name'])?$_GET['file_name']:0;
+            $member_type = isset($_GET['member_type'])?$_GET['member_type']:'';
             $exp_opt = isset($_GET['ext'])?$_GET['ext']:'';
 
             if($exp_opt == 'excel'){
-                $name = 'Khatib Report';
-                $all_khatib_list = MemberProfile::where('member_type','khatib');
+                $all_khatib_list = MemberProfile::where('member_type',$member_type);
                 if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
                 if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
                 $all_khatib_list = $all_khatib_list->get();
@@ -130,7 +129,7 @@ class CommonInfoController extends Controller
             }
 
             if($exp_opt == 'pdf'){
-                $all_khatib_list = MemberProfile::where('member_type','khatib');
+                $all_khatib_list = MemberProfile::where('member_type',$member_type);
                 if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
                 if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
                 $all_khatib_list = $all_khatib_list->get();
