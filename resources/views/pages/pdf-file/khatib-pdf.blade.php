@@ -21,7 +21,7 @@
         <th>District</th>
         <th>Reg. Dates</th>
         <th>Monthly Fees.</th>
-        <th>Status{{count($all_khatib_list)}}</th>
+        <th>Status</th>
     </tr>
     </thead>
     <tbody>

@@ -83,7 +83,8 @@
                         Khatib List
                     </h2>
                     <div class="text-right">
-                        <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/khatib/list?ext=export')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> PDF </button>
+                        <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/khatib/list?ext=pdf')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> PDF </button>
+                        <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/khatib/list?ext=excel')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> EXCEL </button>
                     </div>
                     <div class="clearfix"></div>
                 </div>
