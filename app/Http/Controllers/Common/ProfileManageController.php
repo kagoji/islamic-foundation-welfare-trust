@@ -9,9 +9,7 @@ use App\Model\MemberProfile;
 use App\Services\MemberProfileService;
 use Illuminate\Support\Facades\Auth;
 use App\Model\District;
-use PDF;
-use App\Exports\ExportKhatib;
-use Maatwebsite\Excel\Facades\Excel;
+
 
 class ProfileManageController extends Controller
 {
@@ -136,24 +134,6 @@ class ProfileManageController extends Controller
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
         $district = isset($_GET['district'])?$_GET['district']:0;
         $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
-        $exp_opt = isset($_GET['ext'])?$_GET['ext']:'';
-
-        if($exp_opt == 'excel'){
-            $all_khatib_list = MemberProfile::where('member_type','khatib');
-            if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
-            if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
-            $all_khatib_list = $all_khatib_list->get();
-            return Excel::download(new ExportKhatib($all_khatib_list), 'Report.xlsx');
-        }
-
-        if($exp_opt == 'pdf'){
-            $all_khatib_list = MemberProfile::where('member_type','khatib');
-            if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
-            if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
-            $all_khatib_list = $all_khatib_list->get();
-            $pdf_doc = PDF::loadView('pages.pdf-file.khatib-pdf', compact('all_khatib_list'));
-            return $pdf_doc->download('pdf.pdf');
-        }
 
         $all_khatib_list = MemberProfile::where('member_type','khatib');
             if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}

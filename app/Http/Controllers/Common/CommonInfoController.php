@@ -9,6 +9,10 @@ use App\Model\District;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use App\Model\MemberProfile;
+use PDF;
+use App\Exports\ExportKhatib;
+use Maatwebsite\Excel\Facades\Excel;
 
 class CommonInfoController extends Controller
 {
@@ -106,4 +110,40 @@ class CommonInfoController extends Controller
             return $list_option;
         }
     }
+
+    public function getExport()
+    {
+
+        try {
+            $district = isset($_GET['district'])?$_GET['district']:0;
+            $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
+            $file_name = isset($_GET['file_name'])?$_GET['file_name']:0;
+            $exp_opt = isset($_GET['ext'])?$_GET['ext']:'';
+
+            if($exp_opt == 'excel'){
+                $name = 'Khatib Report';
+                $all_khatib_list = MemberProfile::where('member_type','khatib');
+                if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
+                if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
+                $all_khatib_list = $all_khatib_list->get();
+                return Excel::download(new ExportKhatib($all_khatib_list), $file_name.'.xlsx');
+            }
+
+            if($exp_opt == 'pdf'){
+                $all_khatib_list = MemberProfile::where('member_type','khatib');
+                if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
+                if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
+                $all_khatib_list = $all_khatib_list->get();
+                $pdf_doc = PDF::loadView('pages.pdf-file.khatib-pdf', compact('all_khatib_list'));
+                return $pdf_doc->download($file_name.'.pdf');
+            }
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage','Something wrong happend');
+        }
+    }
+
+
 }

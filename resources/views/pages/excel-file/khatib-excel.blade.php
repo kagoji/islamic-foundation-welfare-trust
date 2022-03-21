@@ -7,7 +7,7 @@
     <meta http-equiv=Content-Type content="text/html; charset=windows-1252">
     <meta name=ProgId content=Excel.Sheet>
     <meta name=Generator content="Microsoft Excel 15">
-    <title>Document</title>
+    <title>Report</title>
 </head>
 
 <body>
@@ -22,10 +22,11 @@
             <th>Reg.No</th>
             <th>Name</th>
             <th>Mobile</th>
+            <th>Current Work Mosque Name</th>
             <th>District</th>
+            <th>Upazila</th>
             <th>Reg. Dates</th>
             <th>Monthly Fees.</th>
-            <th>Status</th>
         </tr>
         </thead>
         <tbody>
@@ -37,16 +38,12 @@
                     <td>{{ isset($member->member_number)?$member->member_number:'' }}</td>
                     <td>{{ isset($member->member_name)?$member->member_name:'' }}</td>
                     <td>{{ isset($member->member_mobile_number)?$member->member_mobile_number:'' }}</td>
+                    <td>{{ isset($member->current_work_mosque_name)?$member->current_work_mosque_name:'' }}</td>
                     <td>{{ isset($member->member_registration_district)?$member->member_registration_district:'' }}</td>
+                    <td>{{ isset($member->member_registration_upazilla)?$member->member_registration_upazilla:'' }}</td>
                     <td>{{ isset($member->member_registration_date)?$member->member_registration_date:'' }}</td>
                     <td>{{ isset($member->member_monthly_fees_amount)?$member->member_monthly_fees_amount:'' }}</td>
-                    <td>
-                        @if ($member->membership_status == 'active')
-                            <span class="badge badge-pill btn-success">{{ Str::ucfirst($member->membership_status) }}</span>
-                        @else
-                            <span class="badge badge-pill btn-warning">{{ Str::ucfirst($member->membership_status) }}</span>
-                        @endif
-                    </td>
+
                 </tr>
             @endforeach
         @else

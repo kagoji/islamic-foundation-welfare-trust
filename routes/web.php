@@ -43,8 +43,11 @@ foreach ($groups as $group) {
             Route::post('/member/profile/details/basic', array('as' => 'Member Profile Details Basic Update', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileDetailsBasic'));
             Route::post('/member/profile/details/address', array('as' => 'Member Profile Address Update', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileAddressDetails'));
             Route::post('/member/profile/details/education', array('as' => 'Member Profile Education', 'task' => 'save', 'uses' => 'Member\MemberRegistrationController@saveMemberProfileEducation'));
-            
-           
+
+
+            #Member file Export
+            Route::get('/member/export', array('as' => 'Member Excel Export', 'task' => 'download', 'uses' => 'Common\CommonInfoController@getExport'));
+
             
 
 
