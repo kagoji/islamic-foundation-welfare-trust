@@ -113,7 +113,8 @@ class ProfileManageController extends Controller
         if($upazila>0){$all_imam_list = $all_imam_list->where('member_registration_upazilla_id', $upazila);}
         $all_imam_list = $all_imam_list->paginate(15);
         $all_imam_list->setPath(url($prefix . '/member/imam/list'));
-        $pagination = $all_imam_list->render();
+        $pagination = $all_imam_list->appends(['district' => $district, 'upazila' => $upazila])->render();
+   
 
         $data['perPage'] = $all_imam_list->perPage();
         $data['totalRecord'] = $all_imam_list->total();
@@ -146,7 +147,7 @@ class ProfileManageController extends Controller
             if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
         $all_khatib_list = $all_khatib_list->paginate(15);
         $all_khatib_list->setPath(url($prefix . '/member/khatib/list'));
-        $pagination = $all_khatib_list->render();
+        $pagination = $all_khatib_list->appends(['district' => $district, 'upazila' => $upazila])->render();
 
         $data['perPage'] = $all_khatib_list->perPage();
         $data['totalRecord'] = $all_khatib_list->total();
@@ -181,7 +182,7 @@ class ProfileManageController extends Controller
         if($upazila>0){$all_muazzin_list = $all_muazzin_list->where('member_registration_upazilla_id', $upazila);}
         $all_muazzin_list = $all_muazzin_list->paginate(15);
         $all_muazzin_list->setPath(url($prefix . '/member/muazzin/list'));
-        $pagination = $all_muazzin_list->render();
+        $pagination = $all_muazzin_list->appends(['district' => $district, 'upazila' => $upazila])->render();
 
         $data['perPage'] = $all_muazzin_list->perPage();
         $data['totalRecord'] = $all_muazzin_list->total();
