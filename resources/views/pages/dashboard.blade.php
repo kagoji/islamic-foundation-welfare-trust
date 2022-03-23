@@ -216,22 +216,6 @@
                 </div>
             {{--</div>--}}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 <div class="x_content">
                     <div class="x_panel">
                         {{--<div class="x_title">--}}
@@ -250,7 +234,7 @@
 
 
                                 <div class="row m-35 pc-40">
-                                    <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                         <div class="row">
                                             <script type = "text/javascript" src = "https://www.gstatic.com/charts/loader.js">
                                             </script>
@@ -287,7 +271,8 @@
                                             </script>
                                         </div>
                                     </div>
-                                    <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+
                                         <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
                                         <div id="chart_div"></div>
                                         <br/>
@@ -298,22 +283,17 @@
                                             <button class="button button-blue" id="short">Short</button>
                                         </div>--}}
                                         <script type="text/javascript">
+
                                             google.charts.load('current', {'packages':['bar']});
                                             google.charts.setOnLoadCallback(drawChart);
-
+                                            var barChartData = <?php echo json_encode($payment_chart) ?> ;
                                             function drawChart() {
-                                                var data = google.visualization.arrayToDataTable([
-                                                    ['Year', 'Sales', 'Expenses', 'Profit'],
-                                                    ['2014', 1000, 400, 200],
-                                                    ['2015', 1170, 460, 250],
-                                                    ['2016', 660, 1120, 300],
-                                                    ['2017', 1030, 540, 350]
-                                                ]);
+                                                var data = google.visualization.arrayToDataTable(barChartData);
 
                                                 var options = {
                                                     chart: {
-                                                        title: 'Company Performance',
-                                                        subtitle: 'Sales, Expenses, and Profit: 2014-2017',
+                                                        title: 'Islamic Foundation Monthly fees',
+                                                        subtitle: 'Khatib, Imam, and Muazzin',
                                                     },
                                                     bars: 'vertical', // Required for Material Bar Charts.
                                                     hAxis: {format: 'decimal'},
@@ -344,14 +324,6 @@
                         {{--</div>--}}
                     </div>
                 </div>
-
-
-
-
-
-
-
-
         </div>
 
     </div>
