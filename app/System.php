@@ -844,6 +844,8 @@ class System extends Model
     *********************************************/
     public static function getMonthsBetweenDates(string $start_date, string $end_date): ?int
     {
+        $start_date = date("Y-m-d", strtotime($start_date));
+        $end_date = date("Y-m-d", strtotime($end_date));
         $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
         $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
         $interval = $startDate->diff($endDate);
