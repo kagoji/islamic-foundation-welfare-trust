@@ -183,7 +183,7 @@
                                                             <span class="add-on input-group-addon"><i
                                                                     class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
                                                             <input type="text" class="form-control feesDate" id="feesPaidDate"
-                                                                name="fees_payment_to" required>
+                                                                name="fees_payment_to"  value="{{isset($last_paid_date)?date('m/d/Y',strtotime($last_paid_date."+1 months")):date('m/d/Y',strtotime("+1 months"))}}" required>
                                                         </div>
                                                     </div>
                                                 </div>
