@@ -202,7 +202,7 @@
                                                 <span class="required">*</span>
                                             </label>
                                             <div class="d-flex">
-                                                <div class="radio">
+                                                {{--<div class="radio">
                                                     <div class="iradio_flat-green hover" style="position: relative;">
                                                         <input type="radio" class="flat"
                                                             name="fees_payment_way" value="direct"
@@ -218,8 +218,18 @@
                                                                 style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; background: rgb(255, 255, 255); border: 0px; opacity: 0;"></ins>
                                                         </div> Online
                                                     </label>
-                                                </div>
+                                                </div>--}}
+
+                                                <label class="radio-inline">
+                                                    <input value="direct" type="radio" name="fees_payment_way" checked>Direct
+                                                </label>
+                                                <label class="radio-inline">
+                                                    <input value="online" type="radio" name="fees_payment_way">Online
+                                                </label>
+
+
                                             </div>
+
                                         </div>
                                     </div>
                                 </div>
