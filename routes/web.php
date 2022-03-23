@@ -115,19 +115,19 @@ Route::get('check-memeber',function(){
     $encrypt_member_id =12;
    //echo Crypt::encrypt($encrypt_member_id);
 
- //  echo System::getMonthsBetweenDates('7/01/2020','10/01/2020');
+ echo System::getMonthsBetweenDates('8/01/2020','10/01/2020');
 
-                    $start    = new DateTime('8/01/2020');
-                    $end      = new DateTime('10/01/2020');
-                    $interval = DateInterval::createFromDateString('1 month');
-                    $period   = new DatePeriod($start, $interval, $end);
+                    // $start    = new DateTime('8/01/2020');
+                    // $end      = new DateTime('10/01/2020');
+                    // $interval = DateInterval::createFromDateString('1 month');
+                    // $period   = new DatePeriod($start, $interval, $end);
 
-                    foreach ($period as $dt) {
+                    // foreach ($period as $dt) {
 
                
-                     echo "<br>".$dt->format("Y").$dt->format("m");
+                    //  echo "<br>".$dt->format("Y").$dt->format("m");
                     
-                    }
+                    // }
 
 
 });
