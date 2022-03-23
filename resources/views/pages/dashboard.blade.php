@@ -57,7 +57,7 @@
                                                 </div>--}}
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="singleBox bgGray br20 p20">
-                                                        <h1 class="singleBoxTitle">{{$user_count['khatib']}}</h1>
+                                                        <h1 class="singleBoxTitle">{{isset($user_count['khatib'])?$user_count['khatib']:0}}</h1>
                                                         <h5 class="singleBoxSubTitle">Number of Participant</h5>
                                                         <div class="icon">
                                                             <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
@@ -69,19 +69,19 @@
                                         <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                             <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['khatib'])>0?$location_count['khatib'][0]->div_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{ isset($location_count['khatib'])&&count($location_count['khatib'])>0?$location_count['khatib'][0]->div_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Division</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['khatib'])>0?$location_count['khatib'][0]->dis_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['khatib'])&&count($location_count['khatib'])>0?$location_count['khatib'][0]->dis_count:0}}</h3>
                                                     <p class="SurveyorType text-center">District</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['khatib'])>0?$location_count['khatib'][0]->upa_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['khatib'])&&count($location_count['khatib'])>0?$location_count['khatib'][0]->upa_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Upazila</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['khatib'])>0?$location_count['khatib'][0]->uni_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['khatib'])&&count($location_count['khatib'])>0?$location_count['khatib'][0]->uni_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Union</p>
                                                 </div>
 
@@ -118,7 +118,7 @@
                                                 </div>--}}
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="singleBox bgGray br20 p20">
-                                                        <h1 class="singleBoxTitle">{{$user_count['imam']}}</h1>
+                                                        <h1 class="singleBoxTitle">{{isset($user_count['imam'])?$user_count['imam']:0}}</h1>
                                                         <h5 class="singleBoxSubTitle">Number of Participant</h5>
                                                         <div class="icon">
                                                             <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
@@ -130,19 +130,19 @@
                                         <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                             <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['imam'])>0?$location_count['imam'][0]->div_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['imam']) && count($location_count['imam'])>0?$location_count['imam'][0]->div_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Division</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['imam'])>0?$location_count['imam'][0]->dis_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['imam']) && count($location_count['imam'])>0?$location_count['imam'][0]->dis_count:0}}</h3>
                                                     <p class="SurveyorType text-center">District</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['imam'])>0?$location_count['imam'][0]->upa_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['imam']) &&count($location_count['imam'])>0?$location_count['imam'][0]->upa_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Upazila</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{count($location_count['imam'])>0?$location_count['imam'][0]->uni_count:0}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['imam']) &&count($location_count['imam'])>0?$location_count['imam'][0]->uni_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Union</p>
                                                 </div>
 
@@ -178,7 +178,7 @@
                                                 </div>--}}
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="singleBox bgGray br20 p20">
-                                                        <h1 class="singleBoxTitle">{{$user_count['muazzin']}}</h1>
+                                                        <h1 class="singleBoxTitle">{{isset($user_count['muazzin'])?  $user_count['muazzin']:0}}</h1>
                                                         <h5 class="singleBoxSubTitle">Number of Participant</h5>
                                                         <div class="icon">
                                                             <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
@@ -190,19 +190,19 @@
                                         <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                             <div class="singleBox bgGray br20 SurveyorCountBoxContent">
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{$location_count['muazzin'][0]->div_count}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['muazzin'][0])?$location_count['muazzin'][0]->div_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Division</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{$location_count['muazzin'][0]->dis_count}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['muazzin'][0]) ? $location_count['muazzin'][0]->dis_count:0}}</h3>
                                                     <p class="SurveyorType text-center">District</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{$location_count['muazzin'][0]->upa_count}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['muazzin'][0]) ? $location_count['muazzin'][0]->upa_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Upazila</p>
                                                 </div>
                                                 <div class="SurveyorCountBox">
-                                                    <h3 class="SurveyorTitle text-center">{{$location_count['muazzin'][0]->uni_count}}</h3>
+                                                    <h3 class="SurveyorTitle text-center">{{isset($location_count['muazzin'][0])?$location_count['muazzin'][0]->uni_count:0}}</h3>
                                                     <p class="SurveyorType text-center">Union</p>
                                                 </div>
 
@@ -273,7 +273,7 @@
 
                                                     // Set chart options
                                                     var options = {
-                                                        'title':'Browser market shares at a specific website, 2014',
+                                                        'title':'Islamic Foundation Trust Member',
                                                         'width':550,
                                                         'height':400,
                                                         pieHole: 0.4
