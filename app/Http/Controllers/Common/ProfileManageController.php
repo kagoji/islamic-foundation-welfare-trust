@@ -219,9 +219,10 @@ class ProfileManageController extends Controller
 
 
             $profile_data = $this->memberProfileService->getMemberProfileDetailsByID($member_id);
-
+            $data = array();
             if(isset($profile_data['status']) && $profile_data['status'] == true){
-                $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+               //dd($profile_data['data']['profile']);
+                $data['profile'] = isset($profile_data['data']['profile'])? $profile_data['data']['profile']:'';
 
                 #AddressMeta
                 $member_meta = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
