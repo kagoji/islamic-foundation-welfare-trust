@@ -37,7 +37,7 @@ class DashboardService{
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Search not completed. Please check your network connectivity!!.'];
+            return ['status' => false, 'message' => 'Something Error. Please check your network connectivity.'];
         }
     }
     public function userLocation(){
@@ -52,7 +52,7 @@ class DashboardService{
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Search not completed. Please check your network connectivity!!.'];
+            return ['status' => false, 'message' => 'Something Error. Please check your network connectivity!!.'];
         }
     }
     public function userDetailChart(){
@@ -67,7 +67,7 @@ class DashboardService{
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Search not completed. Please check your network connectivity!!.'];
+            return ['status' => false, 'message' => 'Something Error. Please check your network connectivity!!.'];
         }
     }
     public function paymentDetailChart(){
@@ -93,7 +93,7 @@ class DashboardService{
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Search not completed. Please check your network connectivity!!.'];
+            return ['status' => false, 'message' => 'Something Error. Please check your network connectivity!!.'];
         }
     }
 
