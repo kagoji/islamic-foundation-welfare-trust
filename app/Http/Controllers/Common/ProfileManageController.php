@@ -206,7 +206,16 @@ class ProfileManageController extends Controller
     public function profilePublicCardPage($encrypt_member_id){
         
         try {
-            $member_id = Crypt::decryptString($encrypt_member_id);
+
+            $srz_member_id = Crypt::decryptString($encrypt_member_id);
+            #Serilizecheck
+            $data = @unserialize($srz_member_id);
+            if ($data !== false) {
+                $member_id = $data;
+            } else {
+                $member_id = $srz_member_id;
+            }
+            
 
 
             $profile_data = $this->memberProfileService->getMemberProfileDetailsByID($member_id);
@@ -252,7 +261,7 @@ class ProfileManageController extends Controller
 
           
             $data['page_title'] = $this->page_title;
-            //dd($data);
+            //dd($member_id);
             return view('pages.profile-public-card', $data);
 
         } catch (\Exception $e) {

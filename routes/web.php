@@ -113,19 +113,27 @@ Route::group(['prefix' => 'district-administrator','middleware' => 'district_adm
 
 
 Route::get('check-memeber',function(){
+
+    $str = "i:2;";
+$data = @unserialize($str);
+if ($data !== false) {
+    echo "ok".$data;
+} else {
+    echo "not ok";
+}
     $encrypt_member_id =12;
    //echo Crypt::encrypt($encrypt_member_id);
 
  //echo System::getMonthsBetweenDates('8/01/2020','10/01/2020');
 
-        $start_date = date("Y-m-d", strtotime('8/12/2020'));
-        $end_date = date("Y-m-d", strtotime('10/09/2020'));
-        $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
-        $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
-        $interval = $startDate->diff($endDate);
-        $months = ($interval->y * 12) + $interval->m;
+        // $start_date = date("Y-m-d", strtotime('8/12/2020'));
+        // $end_date = date("Y-m-d", strtotime('10/09/2020'));
+        // $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
+        // $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
+        // $interval = $startDate->diff($endDate);
+        // $months = ($interval->y * 12) + $interval->m;
 
-        echo "##>".$interval->m;
+        // echo "##>".$interval->m;
 
                     // $start    = new DateTime('8/01/2020');
                     // $end      = new DateTime('10/01/2020');
