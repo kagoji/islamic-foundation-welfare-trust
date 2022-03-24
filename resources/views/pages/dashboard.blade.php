@@ -234,7 +234,7 @@
 
 
                                 <div class="row m-35 pc-40">
-                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                    <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                         <div class="row">
                                             <script type = "text/javascript" src = "https://www.gstatic.com/charts/loader.js">
                                             </script>
@@ -271,7 +271,7 @@
                                             </script>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                    <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 
                                         <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
                                         <div id="chart_div"></div>
@@ -293,7 +293,7 @@
                                                 var options = {
                                                     chart: {
                                                         title: 'Islamic Foundation Monthly fees',
-                                                        subtitle: 'Khatib, Imam, and Muazzin',
+                                                        //subtitle: 'Khatib, Imam, and Muazzin',
                                                     },
                                                     bars: 'vertical', // Required for Material Bar Charts.
                                                     hAxis: {format: 'decimal'},
@@ -324,6 +324,8 @@
                         {{--</div>--}}
                     </div>
                 </div>
+
+        
         </div>
 
     </div>

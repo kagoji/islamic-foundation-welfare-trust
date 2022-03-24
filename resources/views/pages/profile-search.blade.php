@@ -117,7 +117,7 @@
                            
                             <div class="profile_img">
                                 <div id="crop-avatar">
-                                    {!! QrCode::size(250)->generate(url('/profile/details/',Crypt::encrypt($profile->id))) !!}
+                                    {!! QrCode::size(250)->generate(url('/profile/card',Crypt::encrypt($profile->id))) !!}
                                 </div>
                             </div>
                         </div>

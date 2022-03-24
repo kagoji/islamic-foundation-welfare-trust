@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
-Route::get('/profile/details/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
+Route::get('/profile/card/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicCardPage'));
+Route::get('/404', array('as' => '404 Page', 'task' => 'view', 'uses' => 'Common\ProfileManageController@get404Page'));
 
 $groups = [
     'administrator', 'divisional-administrator','district-administrator'
