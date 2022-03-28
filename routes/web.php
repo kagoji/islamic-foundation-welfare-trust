@@ -134,5 +134,5 @@ Route::get('check-memeber',function(){
 
 Route::get('qr-check',function(){
 
-    return view('pages.dashboard');
+    return view('card.id-card-pdf');
 });
