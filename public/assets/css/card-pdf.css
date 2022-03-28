@@ -110,8 +110,8 @@ a {
   position: absolute;
   bottom: 10px;
   right: 16px;
-  width: 76px;
-  height: 76px; }
+  width: 46px;
+  height: 46px; }
   .qrCode img {
     -o-object-fit: contain;
     object-fit: contain; }

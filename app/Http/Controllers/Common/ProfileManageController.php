@@ -264,7 +264,7 @@ class ProfileManageController extends Controller
           
             $data['page_title'] = $this->page_title;
             //dd($member_id);
-            return view('pages.profile-public-card', $data);
+            return view('card.card-preview', $data);
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -288,6 +288,29 @@ class ProfileManageController extends Controller
         $data['page_title'] = $this->page_title;
         return view('layouts.404', $data);
      }
+
+     /**
+     * Qr Landing
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request encrypt_member_id
+     * @return Profile card
+     */
+
+    public function profileQrLandingPage($encrypt_member_id){
+        
+        try {
+
+            $decrypt_id = base64_decode($encrypt_member_id);
+            //return redirect('/profile/card',Crypt::encrypt($decrypt_id));
+            return redirect()->route('QRProfileID', ['encrypt_member_id' => Crypt::encrypt($decrypt_id)]);
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->to('/404')->with('errormessage', $e->getMessage());
+        }
+    }
 
      /**
      * Profile ID Card Download
@@ -318,9 +341,11 @@ class ProfileManageController extends Controller
 
           
             $data['page_title'] = $this->page_title;
-           // $pdf_doc = PDF::loadView('card.id-card-pdf', $data);
-           // return $pdf_doc->download($data['profile']->member_number.'_id_card.pdf');
-            return view('card.id-card-pdf', $data);
+           // $pdf_doc = PDF::loadView('card.card-download-pdf', $data);
+            //return $pdf_doc->download($data['profile']->member_number.'_id_card.pdf');
+            //return view('card.id-card-pdf', $data);
+            return view('card.card-download-pdf', $data);
+            //return view('card.card-preview', $data);
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

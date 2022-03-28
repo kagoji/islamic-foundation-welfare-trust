@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
-Route::get('/profile/card/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicCardPage'));
+Route::get('/profile/qr-view/{encrypt_member_id}', array('as' => 'QR Landing', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profileQrLandingPage'));
+Route::get('/profile/card/{encrypt_member_id}', array('as' => 'QRProfileID', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicCardPage'));
 Route::get('/profile/card/download/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicIdCardDownload'));
 Route::get('/404', array('as' => '404 Page', 'task' => 'view', 'uses' => 'Common\ProfileManageController@get404Page'));
 
@@ -115,15 +116,20 @@ Route::group(['prefix' => 'district-administrator','middleware' => 'district_adm
 
 Route::get('check-memeber',function(){
 
-    $str = "i:2;";
-$data = @unserialize($str);
-if ($data !== false) {
-    echo "ok".$data;
-} else {
-    echo "not ok";
-}
-    $encrypt_member_id =12;
-   //echo Crypt::encrypt($encrypt_member_id);
+    $number=12;
+    $encrypt = System::EncryptData($number);
+    echo "<br>".$encrypt;
+    $dencrypt = System::DecryptData($encrypt);
+    echo "<br>".$dencrypt;
+//     $str = "i:2;";
+// $data = @unserialize($str);
+// if ($data !== false) {
+//     echo "ok".$data;
+// } else {
+//     echo "not ok";
+// }
+//     $encrypt_member_id =12;
+//    //echo Crypt::encrypt($encrypt_member_id);
 
  //echo System::getMonthsBetweenDates('8/01/2020','10/01/2020');
 
