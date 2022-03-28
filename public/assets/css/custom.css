@@ -143,3 +143,12 @@ body.loginPageBody  .copyright a {
     display: flex;
     justify-content: space-between;
 }
+
+.masud{
+    padding: 10px 20px 0;
+    margin-left: 230px;
+    background: purple;
+    min-height: 100vh;
+}.nav-sm .masud{
+     margin-left: 0;
+ }

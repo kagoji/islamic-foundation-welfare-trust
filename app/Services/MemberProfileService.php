@@ -48,6 +48,29 @@ class MemberProfileService{
         }
      }
 
+     /**
+     * member profile data By ID.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+    public function getMemberProfileDetailsByID($member_id){
+        try {
+
+           $details = $this->memberRepository->getMemberProfileDetailsByMemberID($member_id);
+
+           if(isset($details['profile']->id)){
+               return ['status' => true, 'data' => $details];
+           }else return ['status' => false, 'message' => 'Member profile not found'];
+
+
+       } catch (\Exception $e) {
+           $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+           \App\System::ErrorLogWrite($message);
+           return ['status' => false, 'message' => 'Profile not completed. Please check your network connectivity!!.'];
+       }
+    }
+
     
 
     

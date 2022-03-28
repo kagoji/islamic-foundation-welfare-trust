@@ -83,13 +83,16 @@
                         Khatib List
                     </h2>
                     <?php
+                    $date = date("Y-m-d-H:i:s");
 //                    $pdf_url = 'ext=pdf&file_name=Khatib Report&district='.$district.'&upazila='.$upazila;
-                    $excel_url = 'ext=excel&file_name=Khatib Report&member_type=khatib&district='.$district.'&upazila='.$upazila;
+                    $excel_url = 'ext=excel&file_name=Khatib-list-'.$date.'&member_type=khatib&district='.$district.'&upazila='.$upazila;
 
                     ?>
                     <div class="text-right">
+                        @if(count($all_khatib_list)>0)
                         {{--<button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/export?'.$pdf_url)}}'"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> PDF </button>--}}
                         <button type="button" class="btn btn-primary btn-sm"  onclick="window.location='{{url($prefix.'/member/export?'.$excel_url)}}'"><i class="fa fa-file-excel-o" aria-hidden="true"></i> EXCEL </button>
+                        @endif
                     </div>
                     <div class="clearfix"></div>
                 </div>

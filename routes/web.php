@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
-Route::get('/profile/details/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
+Route::get('/profile/card/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicCardPage'));
+Route::get('/404', array('as' => '404 Page', 'task' => 'view', 'uses' => 'Common\ProfileManageController@get404Page'));
 
 $groups = [
     'administrator', 'divisional-administrator','district-administrator'
@@ -112,22 +113,39 @@ Route::group(['prefix' => 'district-administrator','middleware' => 'district_adm
 
 
 Route::get('check-memeber',function(){
+
+    $str = "i:2;";
+$data = @unserialize($str);
+if ($data !== false) {
+    echo "ok".$data;
+} else {
+    echo "not ok";
+}
     $encrypt_member_id =12;
    //echo Crypt::encrypt($encrypt_member_id);
 
- //  echo System::getMonthsBetweenDates('7/01/2020','10/01/2020');
+ //echo System::getMonthsBetweenDates('8/01/2020','10/01/2020');
 
-                    $start    = new DateTime('8/01/2020');
-                    $end      = new DateTime('10/01/2020');
-                    $interval = DateInterval::createFromDateString('1 month');
-                    $period   = new DatePeriod($start, $interval, $end);
+        // $start_date = date("Y-m-d", strtotime('8/12/2020'));
+        // $end_date = date("Y-m-d", strtotime('10/09/2020'));
+        // $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
+        // $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
+        // $interval = $startDate->diff($endDate);
+        // $months = ($interval->y * 12) + $interval->m;
 
-                    foreach ($period as $dt) {
+        // echo "##>".$interval->m;
+
+                    // $start    = new DateTime('8/01/2020');
+                    // $end      = new DateTime('10/01/2020');
+                    // $interval = DateInterval::createFromDateString('1 month');
+                    // $period   = new DatePeriod($start, $interval, $end);
+
+                    // foreach ($period as $dt) {
 
                
-                     echo "<br>".$dt->format("Y").$dt->format("m");
+                    //  echo "<br>".$dt->format("Y").$dt->format("m");
                     
-                    }
+                    // }
 
 
 });

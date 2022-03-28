@@ -42,6 +42,7 @@ class MemberFeesController extends Controller
         $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
+//        return $data;
         return view('pages.fees', $data);
     }
 

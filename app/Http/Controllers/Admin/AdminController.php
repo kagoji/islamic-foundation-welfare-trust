@@ -3,9 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\DashboardService;
+use App\System;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Model\MemberProfile;
+use DB;
+use App\Model\MemberAddressMeta;
 
 class AdminController extends Controller
 {
@@ -16,9 +21,10 @@ class AdminController extends Controller
      * @param  mixed $request
      * @return void
      */
-    public function __construct(Request $request)
+    public function __construct(Request $request, DashboardService $dashboardService)
     {
         $this->page_title = $request->route()->getName();
+        $this->dashboard = $dashboardService;
     }
 
         
@@ -29,7 +35,12 @@ class AdminController extends Controller
      */
     public function adminDashboard()
     {
-        return view('pages.dashboard');
+        $user_count = $this->dashboard->totalUser();
+        $location_count = $this->dashboard->userLocation();
+        $user_chart = $this->dashboard->userDetailChart();
+        $payment_chart = $this->dashboard->paymentDetailChart();
+
+        return view('pages.dashboard',compact('user_chart','user_count','location_count','payment_chart'));
     }
     
     /**
