@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Common;
 
 use App\System;
 use App\Model\District;
+use PDF;
 use App\Model\MemberProfile;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -195,11 +196,11 @@ class ProfileManageController extends Controller
      }
 
 
-     /**
+    /**
      * Profile Card Page
      * if user meta data exist then update else insert user meta data.
      *
-     * @param  Request mobile/nid/number
+     * @param  Request encrypt_member_id
      * @return Profile card
      */
 
@@ -287,6 +288,46 @@ class ProfileManageController extends Controller
         $data['page_title'] = $this->page_title;
         return view('layouts.404', $data);
      }
+
+     /**
+     * Profile ID Card Download
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request encrypt_member_id
+     * @return Profile card
+     */
+
+    public function profilePublicIdCardDownload($encrypt_member_id){
+        
+        try {
+
+            $srz_member_id = Crypt::decryptString($encrypt_member_id);
+            #Serilizecheck
+            $data = @unserialize($srz_member_id);
+            if ($data !== false) {
+                $member_id = $data;
+            } else {
+                $member_id = $srz_member_id;
+            }
+            
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsByID($member_id);
+            $data = array();
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                $data['profile'] = isset($profile_data['data']['profile'])? $profile_data['data']['profile']:'';
+            }
+
+          
+            $data['page_title'] = $this->page_title;
+           // $pdf_doc = PDF::loadView('card.id-card-pdf', $data);
+           // return $pdf_doc->download($data['profile']->member_number.'_id_card.pdf');
+            return view('card.id-card-pdf', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->to('/404')->with('errormessage', $e->getMessage());
+        }
+    }
 
 
 }

@@ -23,7 +23,7 @@ a {
 .IslamicCard {
   -webkit-box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.16);
   box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.16);
-  background: url(../images/card/main-logo.png) no-repeat scroll right bottom 3px;
+  background: url(../img/main-logo.png) no-repeat scroll right bottom 3px;
   border-radius: 6px;
   overflow: hidden;
   position: relative;
@@ -31,7 +31,7 @@ a {
   height: 206px; }
 
 .cardLeft {
-  background: #1e9156 url(../images/card/shape.svg) no-repeat scroll top left;
+  background: #1e9156 url(../../shape.svg) no-repeat scroll top left;
   width: 47px;
   height: 100%;
   position: absolute; }
@@ -110,8 +110,8 @@ a {
   position: absolute;
   bottom: 10px;
   right: 16px;
-  width: 46px;
-  height: 46px; }
+  width: 76px;
+  height: 76px; }
   .qrCode img {
     -o-object-fit: contain;
     object-fit: contain; }
@@ -119,3 +119,8 @@ a {
 .backLogo {
   padding-top: 13px;
   padding-bottom: 20px; }
+
+.bgLogo {
+  position: absolute;
+  right: 0;
+  bottom: 0; }
