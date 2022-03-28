@@ -30,7 +30,7 @@
                         <a href="{{ url(Request()->route()->getPrefix() . '/dashboard') }}"><i class="fa fa-home"></i>Dashboard</a>
                     </li>
                     <li>
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile<span class="label label-default pull-right">View</span></a>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile search<span class="label label-default pull-right">View</span></a>
                     </li>
                     
                     <li>
