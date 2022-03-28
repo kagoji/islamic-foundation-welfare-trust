@@ -23,7 +23,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::get('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
 Route::post('/login', array('as' => 'login', 'task' => 'view', 'uses' => 'SystemAuthController@authPostLogin'));
-Route::get('/profile/details/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'SystemAuthController@authLogin'));
+Route::get('/profile/qr-view/{encrypt_member_id}', array('as' => 'QR Landing', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profileQrLandingPage'));
+Route::get('/profile/card/{encrypt_member_id}', array('as' => 'QRProfileID', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicCardPage'));
+Route::get('/profile/card/download/{encrypt_member_id}', array('as' => 'QR Profile Details', 'task' => 'view', 'uses' => 'Common\ProfileManageController@profilePublicIdCardDownload'));
+Route::get('/404', array('as' => '404 Page', 'task' => 'view', 'uses' => 'Common\ProfileManageController@get404Page'));
 
 $groups = [
     'administrator', 'divisional-administrator','district-administrator'
@@ -112,19 +115,32 @@ Route::group(['prefix' => 'district-administrator','middleware' => 'district_adm
 
 
 Route::get('check-memeber',function(){
-    $encrypt_member_id =12;
-   //echo Crypt::encrypt($encrypt_member_id);
+
+    $number=12;
+    $encrypt = System::EncryptData($number);
+    echo "<br>".$encrypt;
+    $dencrypt = System::DecryptData($encrypt);
+    echo "<br>".$dencrypt;
+//     $str = "i:2;";
+// $data = @unserialize($str);
+// if ($data !== false) {
+//     echo "ok".$data;
+// } else {
+//     echo "not ok";
+// }
+//     $encrypt_member_id =12;
+//    //echo Crypt::encrypt($encrypt_member_id);
 
  //echo System::getMonthsBetweenDates('8/01/2020','10/01/2020');
 
-        $start_date = date("Y-m-d", strtotime('8/12/2020'));
-        $end_date = date("Y-m-d", strtotime('10/09/2020'));
-        $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
-        $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
-        $interval = $startDate->diff($endDate);
-        $months = ($interval->y * 12) + $interval->m;
+        // $start_date = date("Y-m-d", strtotime('8/12/2020'));
+        // $end_date = date("Y-m-d", strtotime('10/09/2020'));
+        // $startDate = $start_date instanceof Datetime ? $start_date : new DateTime($start_date);
+        // $endDate = $end_date instanceof Datetime ? $end_date : new DateTime($end_date);
+        // $interval = $startDate->diff($endDate);
+        // $months = ($interval->y * 12) + $interval->m;
 
-        echo "##>".$interval->m;
+        // echo "##>".$interval->m;
 
                     // $start    = new DateTime('8/01/2020');
                     // $end      = new DateTime('10/01/2020');
@@ -143,5 +159,5 @@ Route::get('check-memeber',function(){
 
 Route::get('qr-check',function(){
 
-    return view('pages.dashboard');
+    return view('card.id-card-pdf');
 });

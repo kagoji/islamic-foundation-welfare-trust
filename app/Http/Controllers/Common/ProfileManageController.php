@@ -3,12 +3,14 @@
 namespace App\Http\Controllers\Common;
 
 use App\System;
+use App\Model\District;
+use PDF;
+use App\Model\MemberProfile;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-use App\Model\MemberProfile;
-use App\Services\MemberProfileService;
 use Illuminate\Support\Facades\Auth;
-use App\Model\District;
+use Illuminate\Support\Facades\Crypt;
+use App\Services\MemberProfileService;
 
 
 class ProfileManageController extends Controller
@@ -77,10 +79,7 @@ class ProfileManageController extends Controller
 
                 #DonationInforamtions
                 $data['member_donations'] = isset($profile_data['data']['member_donations'])?$profile_data['data']['member_donations']:'';
-                //dd($data['member_donations']);
-               //dd(collect($data['member_fees'])->last()->created_at);
-                // dd($data);
-                //dd($data['registration_working_address']);
+            
             }else{
                 return redirect($prefix.'/member/profile-search')->with('errormessage', $profile_data['message']);
             }
@@ -162,7 +161,7 @@ class ProfileManageController extends Controller
      }
 
 
-      /**
+    /**
      * All Muazzin List
      * if user meta data exist then update else insert user meta data.
      *
@@ -195,4 +194,165 @@ class ProfileManageController extends Controller
         return view('pages.muazzin-list',$data);
  
      }
+
+
+    /**
+     * Profile Card Page
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request encrypt_member_id
+     * @return Profile card
+     */
+
+    public function profilePublicCardPage($encrypt_member_id){
+        
+        try {
+
+            $srz_member_id = Crypt::decryptString($encrypt_member_id);
+            #Serilizecheck
+            $data = @unserialize($srz_member_id);
+            if ($data !== false) {
+                $member_id = $data;
+            } else {
+                $member_id = $srz_member_id;
+            }
+            
+
+
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsByID($member_id);
+            $data = array();
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+               //dd($profile_data['data']['profile']);
+                $data['profile'] = isset($profile_data['data']['profile'])? $profile_data['data']['profile']:'';
+
+                #AddressMeta
+                $member_meta = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
+                $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
+
+                if(isset($member_meta_address_collection['current_working_address']))
+                    $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
+                if(isset($member_meta_address_collection['permanent_address']))
+                    $data['permanent_address'] = collect($member_meta_address_collection['permanent_address']);
+
+                if(isset($member_meta_address_collection['present_address']))
+                    $data['present_address'] = collect($member_meta_address_collection['present_address']);
+
+                if(isset($member_meta_address_collection['registration_working_address']))
+                    $data['registration_working_address'] = collect($member_meta_address_collection['registration_working_address']);
+
+                #FeesCalCulate
+                $data['member_fees'] = isset($profile_data['data']['member_fees'])?$profile_data['data']['member_fees']:'';
+                if(!empty($data['member_fees'])&& count($data['member_fees'])>0){
+                    $data['fees_month_diff_count'] = System::getMonthsBetweenDates($data['profile']->member_monthly_fees_start_date,date('Y-m-d'));
+                    $data['fees_month_pay_count'] = count($data['member_fees']);
+                    $data['fees_last_paid_date'] = collect($data['member_fees'])->last()->created_at;
+                    $data['total_paid_fees'] = collect($data['member_fees'])->sum('fees_payment_amount');
+                }
+                
+                #EducationInfo
+                $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
+                
+                #LaonInforamtion
+                $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
+                $data['loan_hostory'] = isset($profile_data['data']['loan_hostory'])?$profile_data['data']['loan_hostory']:'';
+
+                #DonationInforamtions
+                $data['member_donations'] = isset($profile_data['data']['member_donations'])?$profile_data['data']['member_donations']:'';
+
+            }
+
+          
+            $data['page_title'] = $this->page_title;
+            //dd($member_id);
+            return view('card.card-preview', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+
+            //echo $message;
+            return redirect()->to('/404')->with('errormessage', $e->getMessage());
+        }
+    }
+
+    /**
+     * 404 Page
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request mobile/nid/number
+     * @return Profile card
+     */
+
+     public function get404Page()
+     {
+        $data['page_title'] = $this->page_title;
+        return view('layouts.404', $data);
+     }
+
+     /**
+     * Qr Landing
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request encrypt_member_id
+     * @return Profile card
+     */
+
+    public function profileQrLandingPage($encrypt_member_id){
+        
+        try {
+
+            $decrypt_id = base64_decode($encrypt_member_id);
+            //return redirect('/profile/card',Crypt::encrypt($decrypt_id));
+            return redirect()->route('QRProfileID', ['encrypt_member_id' => Crypt::encrypt($decrypt_id)]);
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->to('/404')->with('errormessage', $e->getMessage());
+        }
+    }
+
+     /**
+     * Profile ID Card Download
+     * if user meta data exist then update else insert user meta data.
+     *
+     * @param  Request encrypt_member_id
+     * @return Profile card
+     */
+
+    public function profilePublicIdCardDownload($encrypt_member_id){
+        
+        try {
+
+            $srz_member_id = Crypt::decryptString($encrypt_member_id);
+            #Serilizecheck
+            $data = @unserialize($srz_member_id);
+            if ($data !== false) {
+                $member_id = $data;
+            } else {
+                $member_id = $srz_member_id;
+            }
+            
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsByID($member_id);
+            $data = array();
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                $data['profile'] = isset($profile_data['data']['profile'])? $profile_data['data']['profile']:'';
+            }
+
+          
+            $data['page_title'] = $this->page_title;
+           // $pdf_doc = PDF::loadView('card.card-download-pdf', $data);
+            //return $pdf_doc->download($data['profile']->member_number.'_id_card.pdf');
+            //return view('card.id-card-pdf', $data);
+            return view('card.card-download-pdf', $data);
+            //return view('card.card-preview', $data);
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->to('/404')->with('errormessage', $e->getMessage());
+        }
+    }
+
+
 }

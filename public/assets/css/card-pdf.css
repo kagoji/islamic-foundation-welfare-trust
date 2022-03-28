@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap");
+/*
+
+font-family: 'Montserrat', sans-serif;
+font-family: 'Roboto', sans-serif;
+
+*/
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none; }
+
+body {
+  width: 414px;
+  margin: 0 auto; }
+
+a {
+  text-decoration: none; }
+
+.mainBody {
+  padding: 15px; }
+
+.IslamicCard {
+  -webkit-box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.16);
+  box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.16);
+  background: url(../img/main-logo.png) no-repeat scroll right bottom 3px;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 15px;
+  height: 206px; }
+
+.cardLeft {
+  background: #1e9156 url(../../shape.svg) no-repeat scroll top left;
+  width: 47px;
+  height: 100%;
+  position: absolute; }
+
+.cardRight {
+  padding-left: 47px; }
+  .cardRight .backPart {
+    text-align: center;
+    padding-top: 18px; }
+
+.logo {
+  text-align: center;
+  padding-top: 16px;
+  padding-bottom: 8px; }
+  .logo img {
+    width: 190px;
+    height: 34px; }
+
+.userInfoWrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  position: relative;
+  z-index: 1;
+  margin-left: -30px; }
+  .userInfoWrap .userImg {
+    margin-right: 20px; }
+    .userInfoWrap .userImg .imgInner {
+      -webkit-box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.16);
+      box-shadow: 0px 3px 6px 0px rgba(0, 0, 0, 0.16);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-align: center;
+      -ms-flex-align: center;
+      align-items: center;
+      justify-self: center;
+      overflow: hidden; }
+      .userInfoWrap .userImg .imgInner img {
+        -o-object-fit: contain;
+        object-fit: contain; }
+
+.userInfo {
+  padding-bottom: 10px; }
+  .userInfo h4 {
+    color: #1e9155;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 3px;
+    font-family: "Montserrat", sans-serif; }
+  .userInfo h2 {
+    color: #107842;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 13px;
+    font-family: "Montserrat", sans-serif; }
+  .userInfo h6 {
+    font-size: 10px;
+    font-weight: 500;
+    color: #2a2a2a;
+    font-family: "Montserrat", sans-serif; }
+  .userInfo p {
+    font-size: 12px;
+    font-weight: 400;
+    color: #2a2a2a;
+    margin-bottom: 5px;
+    font-family: "Montserrat", sans-serif; }
+    .userInfo p b {
+      font-weight: 500; }
+
+.qrCode {
+  position: absolute;
+  bottom: 10px;
+  right: 16px;
+  width: 46px;
+  height: 46px; }
+  .qrCode img {
+    -o-object-fit: contain;
+    object-fit: contain; }
+
+.backLogo {
+  padding-top: 13px;
+  padding-bottom: 20px; }
+
+.bgLogo {
+  position: absolute;
+  right: 0;
+  bottom: 0; }

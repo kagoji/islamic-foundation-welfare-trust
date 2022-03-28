@@ -70,88 +70,131 @@
             </div>
         </div>
         {{-- End of Search Panel --}}
-
-        {{-- Start of Search Default Design --}}
-        <div class="x_panel">
-            <div class="x_title">
-                <h2><i class="fa fa-book"></i> Profile Information</h2>
-                <div class="text-right">
-                    <button type="button" class="btn btn-danger btn-sm"  onclick="window.location='{{url($prefix.'/member/profile-search')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> Clear All </button>
+        @isset($profile->member_number)
+            {{-- Start of Search Default Design --}}
+            <div class="x_panel">
+                <div class="x_title">
+                    <h2><i class="fa fa-book"></i> Profile Information</h2>
+                    <div class="text-right">
+                        <button type="button" class="btn btn-danger btn-sm"  onclick="window.location='{{url($prefix.'/member/profile-search')}}'"><i class="fa fa-refresh" aria-hidden="true"></i> Clear All </button>
+                    </div>
+                    <div class="clearfix"></div>
                 </div>
-                <div class="clearfix"></div>
-            </div>
-            <div class="x_content">
-                <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
+                <div class="x_content">
+                    <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
 
-                    <div class="x_panel">
-                        <div class="x_title">
-                          <h2> Basic Information</h2>
-                          <div class="clearfix"></div>
-                        </div>
-                        <div class="x_content">
-                           
-                            <div class="profile_img">
-                                <div id="crop-avatar">
-                                    @if(isset($profile->member_profile_image) && !empty($profile->member_profile_image))
-                                        <img class="img-responsive avatar-view" src="{{ $profile->member_profile_image}}" alt="{{ $profile->member_name}}" title="Change the avatar">
-                                    @else
-                                        <img class="img-responsive avatar-view" src="{{ asset('images/user.png') }}" alt="Avatar" title="Change the avatar">
-                                    @endif
-                                </div>
+                        <div class="x_panel">
+                            <div class="x_title">
+                            <h2> Basic Information</h2>
+                            <div class="clearfix"></div>
                             </div>
-                            <div class="profile_content">
-                                <p><label class="">Member ID :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
-                                <p><label class="">Member Name :  {{isset($profile->member_name)?$profile->member_name:''}}</label></p>
-                                <p><label class="">Member Type :  {{isset($profile->member_type)? Str::ucfirst($profile->member_type):''}}</label></p>
-                                <p><label class="">Mobile:  {{isset($profile->member_mobile_number)?$profile->member_mobile_number:''}}</label></p>
-                                <p><label class="">NID:  {{isset($profile->member_nid)?$profile->member_nid:''}}</label></p>
-                                <p><label class="">Registration Date: {{isset($profile->member_registration_date)?  \Carbon\Carbon::parse($profile->member_registration_date)->format('d F Y'):''}}</label></p>
-                            </div>
+                            <div class="x_content">
                             
+                                <div class="profile_img">
+                                    <div id="crop-avatar">
+                                        @if(isset($profile->member_profile_image) && !empty($profile->member_profile_image))
+                                            <img class="img-responsive avatar-view" src="{{ $profile->member_profile_image}}" alt="{{ $profile->member_name}}" title="Change the avatar">
+                                        @else
+                                            <img class="img-responsive avatar-view" src="{{ asset('images/user.png') }}" alt="Avatar" title="Change the avatar">
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="profile_content">
+                                    <p><label class="">Member ID :  {{isset($profile->member_number)?$profile->member_number:''}}</label></p>
+                                    <p><label class="">Member Name :  {{isset($profile->member_name)?$profile->member_name:''}}</label></p>
+                                    <p><label class="">Member Type :  {{isset($profile->member_type)? Str::ucfirst($profile->member_type):''}}</label></p>
+                                    <p><label class="">Mobile:  {{isset($profile->member_mobile_number)?$profile->member_mobile_number:''}}</label></p>
+                                    <p><label class="">NID:  {{isset($profile->member_nid)?$profile->member_nid:''}}</label></p>
+                                    <p><label class="">Registration Date: {{isset($profile->member_registration_date)?  \Carbon\Carbon::parse($profile->member_registration_date)->format('d F Y'):''}}</label></p>
+                                </div>
+                                
+                            </div>
                         </div>
-                    </div>
-                    @if(isset($profile->member_profile_image) && !empty($profile->member_profile_image))
-                    <div class="x_panel">
-                        
-                        <div class="x_content">
-                           
-                            <div class="profile_img">
-                                <div id="crop-avatar">
-                                    {!! QrCode::size(250)->generate(url('/profile/details/',Crypt::encrypt($profile->id))) !!}
+                        @if(isset($profile->member_profile_image) && !empty($profile->member_profile_image))
+                        <div class="x_panel">
+                            
+                            <div class="x_content">
+                            
+                                <div class="profile_img">
+                                    <div id="crop-avatar">
+                                        {!! QrCode::size(250)->generate(url('/profile/qr-view',base64_encode($profile->id))) !!}
+                                    </div>
                                 </div>
                             </div>
                         </div>
+                        @endif
+                        
                     </div>
-                    @endif
-                    
-                </div>
-           
-                <div class="col-md-9 col-sm-9 col-xs-12">
+            
+                    <div class="col-md-9 col-sm-9 col-xs-12">
 
-                    <div class="x_panel">
-                        <div class="x_title">
-                          <h2> Others Information</h2>
-                          <div class="clearfix"></div>
-                        </div>
-                        <div class="x_content">
-                            <div class="col-md-12">
-                                <div class="col-md-8">
-                                    {{-- Start of CurrentWorking Address --}}
-                                        <div class="x_panel">
-                                            <div class="x_title">
-                                                <h2><i class="fa fa-book"></i> Current Working Address</h2>
-                                                <div class="clearfix"></div>
+                        <div class="x_panel">
+                            <div class="x_title">
+                            <h2> Others Information</h2>
+                            <div class="clearfix"></div>
+                            </div>
+                            <div class="x_content">
+                                <div class="col-md-12">
+                                    <div class="col-md-8">
+                                        {{-- Start of CurrentWorking Address --}}
+                                            <div class="x_panel">
+                                                <div class="x_title">
+                                                    <h2><i class="fa fa-book"></i> Current Working Address</h2>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                                <div class="x_content">
+                                                    
+                                                    <div class="">
+                                                        <table class="table table-bordered">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th colspan="2">Masjid Name:</th>
+                                                                    <th colspan="4">{{isset($profile->current_work_mosque_name)?$profile->current_work_mosque_name:''}}</th>
+                                                                    
+                                                                </tr>
+                                                                <tr>
+                                                                    <th>District</th>
+                                                                    <th>Upazilla</th>
+                                                                    <th>Thana</th>
+                                                                    <th>Union/Ward</th>
+                                                                    <th>Post Ofiice</th>
+                                                                    <th>Village</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @if(isset($current_working_address) && count($current_working_address)>0)
+                                                                    @foreach ($current_working_address as $address)
+                                                                        <tr>
+                                                                            <th>{{$address->meta_member_district}}</th>
+                                                                            <th>{{$address->meta_member_upazilla}}</th>
+                                                                            <th>{{$address->meta_member_thana}}</th>
+                                                                            <th>{{$address->meta_member_union}}</th>
+                                                                            <th>{{$address->meta_member_post_office}}</th>
+                                                                            <th>{{$address->meta_member_village}}</th>
+                                                                        </tr>
+                                                                    @endforeach
+                                                                @else
+                                                                    <tr>
+                                                                        <th colspan="6">No Data Available</th>
+                                                                    </tr>
+                                                                @endif  
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <div class="x_content">
-                                                
-                                                <div class="">
-                                                    <table class="table table-bordered">
-                                                        <thead>
-                                                            <tr>
-                                                                <th colspan="2">Masjid Name:</th>
-                                                                <th colspan="4">{{isset($profile->current_work_mosque_name)?$profile->current_work_mosque_name:''}}</th>
-                                                                
-                                                            </tr>
+                                        {{-- End of CurrentWorking Address --}}
+                                        {{-- Start of Permanet Address --}}
+                                            <div class="x_panel">
+                                                <div class="x_title">
+                                                    <h2><i class="fa fa-book"></i> Present Address</h2>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                                <div class="x_content">
+                                                    
+                                                    <div class="">
+                                                        <table class="table table-bordered">
+                                                            <thead>
                                                             <tr>
                                                                 <th>District</th>
                                                                 <th>Upazilla</th>
@@ -160,34 +203,34 @@
                                                                 <th>Post Ofiice</th>
                                                                 <th>Village</th>
                                                             </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            @if(isset($current_working_address) && count($current_working_address)>0)
-                                                                @foreach ($current_working_address as $address)
+                                                            </thead>
+                                                            <tbody>
+                                                                @if(isset($present_address) && count($present_address)>0)
+                                                                    @foreach ($present_address as $address)
+                                                                        <tr>
+                                                                            <th>{{$address->meta_member_district}}</th>
+                                                                            <th>{{$address->meta_member_upazilla}}</th>
+                                                                            <th>{{$address->meta_member_thana}}</th>
+                                                                            <th>{{$address->meta_member_union}}</th>
+                                                                            <th>{{$address->meta_member_post_office}}</th>
+                                                                            <th>{{$address->meta_member_village}}</th>
+                                                                        </tr>
+                                                                    @endforeach
+                                                                @else
                                                                     <tr>
-                                                                        <th>{{$address->meta_member_district}}</th>
-                                                                        <th>{{$address->meta_member_upazilla}}</th>
-                                                                        <th>{{$address->meta_member_thana}}</th>
-                                                                        <th>{{$address->meta_member_union}}</th>
-                                                                        <th>{{$address->meta_member_post_office}}</th>
-                                                                        <th>{{$address->meta_member_village}}</th>
+                                                                        <th colspan="6">No Data Available</th>
                                                                     </tr>
-                                                                @endforeach
-                                                            @else
-                                                                <tr>
-                                                                    <th colspan="6">No Data Available</th>
-                                                                </tr>
-                                                            @endif  
-                                                        </tbody>
-                                                    </table>
+                                                                @endif  
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    {{-- End of CurrentWorking Address --}}
-                                    {{-- Start of Permanet Address --}}
+                                        {{-- End of Permanet Address --}}
+                                        {{-- Start of current Address --}}
                                         <div class="x_panel">
                                             <div class="x_title">
-                                                <h2><i class="fa fa-book"></i> Present Address</h2>
+                                                <h2><i class="fa fa-book"></i> Permanent Address</h2>
                                                 <div class="clearfix"></div>
                                             </div>
                                             <div class="x_content">
@@ -205,8 +248,8 @@
                                                         </tr>
                                                         </thead>
                                                         <tbody>
-                                                            @if(isset($present_address) && count($present_address)>0)
-                                                                @foreach ($present_address as $address)
+                                                            @if(isset($permanent_address) && count($permanent_address)>0)
+                                                                @foreach ($permanent_address as $address)
                                                                     <tr>
                                                                         <th>{{$address->meta_member_district}}</th>
                                                                         <th>{{$address->meta_member_upazilla}}</th>
@@ -220,190 +263,149 @@
                                                                 <tr>
                                                                     <th colspan="6">No Data Available</th>
                                                                 </tr>
-                                                            @endif  
+                                                            @endif
                                                         </tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
-                                    {{-- End of Permanet Address --}}
-                                    {{-- Start of current Address --}}
-                                    <div class="x_panel">
-                                        <div class="x_title">
-                                            <h2><i class="fa fa-book"></i> Permanent Address</h2>
-                                            <div class="clearfix"></div>
-                                        </div>
-                                        <div class="x_content">
-                                            
-                                            <div class="">
-                                                <table class="table table-bordered">
-                                                    <thead>
-                                                    <tr>
-                                                        <th>District</th>
-                                                        <th>Upazilla</th>
-                                                        <th>Thana</th>
-                                                        <th>Union/Ward</th>
-                                                        <th>Post Ofiice</th>
-                                                        <th>Village</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @if(isset($permanent_address) && count($permanent_address)>0)
-                                                            @foreach ($permanent_address as $address)
-                                                                <tr>
-                                                                    <th>{{$address->meta_member_district}}</th>
-                                                                    <th>{{$address->meta_member_upazilla}}</th>
-                                                                    <th>{{$address->meta_member_thana}}</th>
-                                                                    <th>{{$address->meta_member_union}}</th>
-                                                                    <th>{{$address->meta_member_post_office}}</th>
-                                                                    <th>{{$address->meta_member_village}}</th>
-                                                                </tr>
-                                                            @endforeach
-                                                        @else
-                                                            <tr>
-                                                                <th colspan="6">No Data Available</th>
-                                                            </tr>
-                                                        @endif
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- End of current Address --}}
-                                    {{-- Start of Edicational Qualification --}}
-                                    <div class="x_panel">
-                                        <div class="x_title">
-                                            <h2><i class="fa fa-book"></i> Educational Qualification</h2>
-                                            <div class="clearfix"></div>
-                                        </div>
-                                        <div class="x_content">
-                                            
-                                            <div class="">
-                                                <table class="table table-bordered">
-                                                    <thead>
-                                                      <tr>
-                                                        <th>Exam Name</th>
-                                                        <th>Board/University</th>
-                                                        <th>Pass Year</th>
-                                                        <th>Reqult</th>
-                                                      </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @if(isset($profile_education) && count($profile_education)>0)
-                                                            @foreach ($profile_education as $education)
-                                                                <tr>
-                                                                    <th>{{$education->education_exam_name}}</th>
-                                                                    <th>{{$education->education_exam_board_or_university}}</th>
-                                                                    <th>{{$education->exam_passed_year}}</th>
-                                                                    <th>{{$education->exam_result}}</th>
-                                                                </tr>
-                                                            @endforeach
-                                                        @else
-                                                            <tr>
-                                                                <th colspan="6">No Data Available</th>
-                                                            </tr>
-                                                        @endif
-                                                      
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {{-- End of current Address --}}
-                                </div>
-                                <div class="col-md-4">
-                                    {{-- Start of Loan Information --}}
+                                        {{-- End of current Address --}}
+                                        {{-- Start of Edicational Qualification --}}
                                         <div class="x_panel">
                                             <div class="x_title">
-                                                <h2><i class="fa fa-book"></i> Monthly Fees Information</h2>
-                                            <div class="clearfix"></div>
+                                                <h2><i class="fa fa-book"></i> Educational Qualification</h2>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                            <div class="x_content">
+                                                
+                                                <div class="">
+                                                    <table class="table table-bordered">
+                                                        <thead>
+                                                        <tr>
+                                                            <th>Exam Name</th>
+                                                            <th>Board/University</th>
+                                                            <th>Pass Year</th>
+                                                            <th>Reqult</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            @if(isset($profile_education) && count($profile_education)>0)
+                                                                @foreach ($profile_education as $education)
+                                                                    <tr>
+                                                                        <th>{{$education->education_exam_name}}</th>
+                                                                        <th>{{$education->education_exam_board_or_university}}</th>
+                                                                        <th>{{$education->exam_passed_year}}</th>
+                                                                        <th>{{$education->exam_result}}</th>
+                                                                    </tr>
+                                                                @endforeach
+                                                            @else
+                                                                <tr>
+                                                                    <th colspan="6">No Data Available</th>
+                                                                </tr>
+                                                            @endif
+                                                        
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{-- End of current Address --}}
+                                    </div>
+                                    <div class="col-md-4">
+                                        {{-- Start of Loan Information --}}
+                                            <div class="x_panel">
+                                                <div class="x_title">
+                                                    <h2><i class="fa fa-book"></i> Monthly Fees Information</h2>
+                                                <div class="clearfix"></div>
+                                                </div>
+                                                <div class="x_content">
+                                                    
+                                                    <div class="loan_content">
+                                                        <p><label class="">Fees Amount (Tk.) :  {{isset($profile->member_monthly_fees_amount)?$profile->member_monthly_fees_amount:''}}</label></p>
+                                                        <p><label class="">Fees due (month) :  {{isset($fees_month_diff_count)&& ($fees_month_diff_count-$fees_month_pay_count)>0?($fees_month_diff_count-$fees_month_pay_count):0}}</label></p>
+                                                        <p><label class="">Last pay date :  {{isset($fees_last_paid_date)? \Carbon\Carbon::parse($fees_last_paid_date)->format('d F Y'):''}}</label></p>
+                                                        <p><label class="">Total paid (Tk.): {{isset($total_paid_fees)? $total_paid_fees:0}} </label></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        {{-- End of Loan Information --}}
+                                        {{-- Start of Loan Information --}}
+                                        <div class="x_panel">
+                                            <div class="x_title">
+                                                <h2><i class="fa fa-book"></i> Laon Information</h2>
+                                                <div class="clearfix"></div>
                                             </div>
                                             <div class="x_content">
                                                 
                                                 <div class="loan_content">
-                                                    <p><label class="">Fees Amount (Tk.) :  {{isset($profile->member_monthly_fees_amount)?$profile->member_monthly_fees_amount:''}}</label></p>
-                                                    <p><label class="">Fees due (month) :  {{isset($fees_month_diff_count)&& ($fees_month_diff_count-$fees_month_pay_count)>0?($fees_month_diff_count-$fees_month_pay_count):0}}</label></p>
-                                                    <p><label class="">Last pay date :  {{isset($fees_last_paid_date)? \Carbon\Carbon::parse($fees_last_paid_date)->format('d F Y'):''}}</label></p>
-                                                    <p><label class="">Total paid (Tk.): {{isset($total_paid_fees)? $total_paid_fees:0}} </label></p>
+                                                    {{-- Multiple Loan History --}}
+                                                    @if(isset($member_loans)&& count($member_loans)>0)
+                                                        @foreach ($member_loans as $key => $loan)
+                                                            
+                                                            @if($loan->loan_status=='due')
+                                                                @if(isset($loan_hostory[$loan->id][0]) && count($loan_hostory[$loan->id][0])>0)
+                                                                @php
+                                                                    $last_payemnt_date= collect($loan_hostory[$loan->id][0])->last()->created_at;
+                                                                    $loan_due_month = App\System::getMonthsBetweenDates($loan->loan_start_date,date('Y-m-d')); 
+                                                                    $total_loan_paid = collect($loan_hostory[$loan->id][0])->sum('loan_payment_emi_amount');
+                                                                @endphp
+                                                                    <h2>{{$loan->loan_title}}</h2>
+                                                                    <div class="ln_solid"></div>
+                                                                    <p><label class="">Start at :  {{isset($loan->loan_start_date)?  \Carbon\Carbon::parse($loan->loan_start_date)->format('d F Y'):''}}</label></p>
+                                                                    <p><label class="">Duration :  {{isset($loan->total_emi_count)?$loan->total_emi_count.' month' :''}}</label></p>
+                                                                    <p><label class="">Last Pay : {{isset($last_payemnt_date)?  \Carbon\Carbon::parse($last_payemnt_date)->format('d F Y'):''}} </label></p>
+                                                                    <p><label class="">EMI due  : {{isset($loan_due_month)?$loan_due_month.' month' :''}}</label></p>
+                                                                    <p><label class="">Loan Amount:  {{isset($loan->total_loan_amount)?$loan->total_loan_amount.' (Tk.)' :''}}</label></p>
+                                                                    <p><label class="">Paid Amount :  {{isset($total_loan_paid)?$total_loan_paid.' (Tk.)' :''}}</label></p>
+                                                                    <p><label class="">Due Amount :  {{isset($loan->total_emi_count)?($loan->total_loan_amount-$total_loan_paid).' (Tk.)' :''}}</label></p>
+                                                                @else
+                                                                    <p>No loans available</p>
+                                                                @endif
+                                                            @else
+                                                                <p>No loans available</p>
+                                                            @endif
+                                                            
+                                                        @endforeach
+                                                    @else
+                                                        <p>No loans available</p>
+                                                    @endif
+                                                    
                                                 </div>
+                                                
                                             </div>
                                         </div>
+                                        
                                     {{-- End of Loan Information --}}
                                     {{-- Start of Loan Information --}}
                                     <div class="x_panel">
                                         <div class="x_title">
-                                            <h2><i class="fa fa-book"></i> Laon Information</h2>
-                                            <div class="clearfix"></div>
+                                            <h2><i class="fa fa-book"></i> Donation Information</h2>
+                                        <div class="clearfix"></div>
                                         </div>
                                         <div class="x_content">
                                             
                                             <div class="loan_content">
-                                                {{-- Multiple Loan History --}}
-                                                @if(isset($member_loans)&& count($member_loans)>0)
-                                                    @foreach ($member_loans as $key => $loan)
-                                                        
-                                                        @if($loan->loan_status=='due')
-                                                            @if(isset($loan_hostory[$loan->id][0]) && count($loan_hostory[$loan->id][0])>0)
-                                                               @php
-                                                                   $last_payemnt_date= collect($loan_hostory[$loan->id][0])->last()->created_at;
-                                                                   $loan_due_month = App\System::getMonthsBetweenDates($loan->loan_start_date,date('Y-m-d')); 
-                                                                   $total_loan_paid = collect($loan_hostory[$loan->id][0])->sum('loan_payment_emi_amount');
-                                                               @endphp
-                                                                <h2>{{$loan->loan_title}}</h2>
-                                                                <div class="ln_solid"></div>
-                                                                <p><label class="">Start at :  {{isset($loan->loan_start_date)?  \Carbon\Carbon::parse($loan->loan_start_date)->format('d F Y'):''}}</label></p>
-                                                                <p><label class="">Duration :  {{isset($loan->total_emi_count)?$loan->total_emi_count.' month' :''}}</label></p>
-                                                                <p><label class="">Last Pay : {{isset($last_payemnt_date)?  \Carbon\Carbon::parse($last_payemnt_date)->format('d F Y'):''}} </label></p>
-                                                                <p><label class="">EMI due  : {{isset($loan_due_month)?$loan_due_month.' month' :''}}</label></p>
-                                                                <p><label class="">Loan Amount:  {{isset($loan->total_loan_amount)?$loan->total_loan_amount.' (Tk.)' :''}}</label></p>
-                                                                <p><label class="">Paid Amount :  {{isset($total_loan_paid)?$total_loan_paid.' (Tk.)' :''}}</label></p>
-                                                                <p><label class="">Due Amount :  {{isset($loan->total_emi_count)?($loan->total_loan_amount-$total_loan_paid).' (Tk.)' :''}}</label></p>
-                                                            @else
-                                                                <p>No loans available</p>
-                                                            @endif
-                                                        @else
-                                                            <p>No loans available</p>
-                                                        @endif
-                                                        
-                                                    @endforeach
-                                                @else
-                                                    <p>No loans available</p>
-                                                @endif
-                                                
+                                                <p><label class="">Last Donation :  {{isset($member_donations[0]->donation_title)?$member_donations[0]->donation_title:''}}</label></p>
+                                                <p><label class="">Last pay date :  {{isset($member_donations[0]->donation_date)? \Carbon\Carbon::parse($member_donations[0]->donation_date)->format('d F Y'):''}} </label></p>
+                                                <p><label class="">Total paid (Tk.): {{isset($member_donations[0]->donation_amount)?$member_donations[0]->donation_amount:''}} </label></p>
                                             </div>
-                                            
                                         </div>
+                                    </div>
+                                {{-- End of Loan Information --}}
                                     </div>
                                     
-                                {{-- End of Loan Information --}}
-                                {{-- Start of Loan Information --}}
-                                <div class="x_panel">
-                                    <div class="x_title">
-                                        <h2><i class="fa fa-book"></i> Donation Information</h2>
-                                    <div class="clearfix"></div>
-                                    </div>
-                                    <div class="x_content">
-                                        
-                                        <div class="loan_content">
-                                            <p><label class="">Last Donation :  {{isset($member_donations[0]->donation_title)?$member_donations[0]->donation_title:''}}</label></p>
-                                            <p><label class="">Last pay date :  {{isset($member_donations[0]->donation_date)? \Carbon\Carbon::parse($member_donations[0]->donation_date)->format('d F Y'):''}} </label></p>
-                                            <p><label class="">Total paid (Tk.): {{isset($member_donations[0]->donation_amount)?$member_donations[0]->donation_amount:''}} </label></p>
-                                        </div>
-                                    </div>
-                                </div>
-                            {{-- End of Loan Information --}}
                                 </div>
                                 
+
+
                             </div>
-                            
-
-
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        {{-- End of Search Default Design --}}
+            {{-- End of Search Default Design --}}
+        @endisset
+        
     </div>
 @endsection
 

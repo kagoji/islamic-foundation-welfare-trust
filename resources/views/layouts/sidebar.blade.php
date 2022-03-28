@@ -2,7 +2,7 @@
     <div class="left_col scroll-view">
         <div class="navbar nav_title" style="border: 0;">
             <a href="index.html" class="site_title"><i class="fa fa-university"></i>
-                <span>{{ Auth::user()->user_name }}</span></a>
+                <span>{{ Auth::Check()?Auth::user()->user_name:'' }}</span></a>
         </div>
 
         <div class="clearfix"></div>
@@ -30,7 +30,7 @@
                         <a href="{{ url(Request()->route()->getPrefix() . '/dashboard') }}"><i class="fa fa-home"></i>Dashboard</a>
                     </li>
                     <li>
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile<span class="label label-default pull-right">View</span></a>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile search<span class="label label-default pull-right">View</span></a>
                     </li>
                     
                     <li>

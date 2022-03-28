@@ -1,0 +1,91 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css");
+/*
+
+font-family: 'Montserrat', sans-serif;
+font-family: 'Roboto', sans-serif;
+
+*/
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none; }
+
+body {
+  max-width: 414px;
+  width: 100%;
+  margin: 0 auto; }
+  @media (max-width: 414px) {
+    body {
+      max-width: 100%; } }
+
+p {
+  font-family: "Roboto", sans-serif; }
+
+a {
+  text-decoration: none; }
+
+.headerLogo {
+  border-bottom: 3px solid #1e9155; }
+
+.footer {
+  border-top: 3px solid #1e9155;
+  padding: 10px; }
+  .footer p {
+    text-align: center; }
+    .footer p a {
+      font-size: 10px;
+      font-weight: 500;
+      color: #2a2a2a;
+      font-family: "Montserrat", sans-serif; }
+
+.frontPart {
+  padding-top: 22px; }
+
+.IslamicCard {
+  height: auto; }
+
+.infoItemWrap .IslamicCard {
+  position: relative; }
+  .infoItemWrap .IslamicCard .printIcon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer; }
+  .infoItemWrap .IslamicCard .panel .panel-heading {
+    background: #1e9155;
+    color: #fff; }
+    .infoItemWrap .IslamicCard .panel .panel-heading .panel-title {
+      position: relative;
+      width: 100%;
+      cursor: pointer; }
+      .infoItemWrap .IslamicCard .panel .panel-heading .panel-title::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        content: "\f105";
+        font-family: "fontawesome";
+        -webkit-transition: all 0.5s;
+        -o-transition: all 0.5s;
+        transition: all 0.5s; }
+      .infoItemWrap .IslamicCard .panel .panel-heading .panel-title[aria-expanded="true"]::before {
+        -webkit-transform: rotate(90deg);
+        -ms-transform: rotate(90deg);
+        transform: rotate(90deg); }
+  .infoItemWrap .IslamicCard .panel .panel-collapse .panel-body .dataSIngleItem {
+    border-bottom: 1px solid #f1f1f1;
+    margin-bottom: 20px; }
+    .infoItemWrap .IslamicCard .panel .panel-collapse .panel-body .dataSIngleItem:last-child {
+      border: none;
+      margin-bottom: 0; }
+    .infoItemWrap .IslamicCard .panel .panel-collapse .panel-body .dataSIngleItem h5 {
+      color: #1e9155;
+      font-weight: 500;
+      font-family: "Montserrat", sans-serif;
+      margin-bottom: 15px; }
+    .infoItemWrap .IslamicCard .panel .panel-collapse .panel-body .dataSIngleItem .dataList .listItem p {
+      color: #6a6a6a;
+      font-size: 10px;
+      font-weight: 400; }
+      .infoItemWrap .IslamicCard .panel .panel-collapse .panel-body .dataSIngleItem .dataList .listItem p b {
+        font-weight: 700; }
