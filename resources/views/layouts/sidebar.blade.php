@@ -1,8 +1,9 @@
 <div class="col-md-3 left_col">
     <div class="left_col scroll-view">
         <div class="navbar nav_title" style="border: 0;">
-            <a href="index.html" class="site_title"><i class="fa fa-university"></i>
-                <span>{{ Auth::Check()?Auth::user()->user_name:'' }}</span></a>
+            <a href="index.html" class="site_title">
+                <img src="{{ asset('assets/images/card/Header.svg') }}" width="200px">
+            </a>
         </div>
 
         <div class="clearfix"></div>
@@ -10,7 +11,7 @@
         <!-- menu profile quick info -->
         <div class="profile clearfix">
             <div class="profile_pic">
-                <img src="{{ asset('assets/images/img.jpg') }}" alt="..." class="img-circle profile_img">
+                <img src="{{ asset('assets/images/card/user.svg') }}" alt="..." class="img-circle profile_img">
             </div>
             <div class="profile_info">
                 <span>Welcome,</span>
@@ -57,8 +58,11 @@
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/fees') }}"><i class="fa fa-tags"></i> Fees <span class="label label-warning pull-right">Collect</span></a>
                     </li>
                     </li>
-                    <li class="{{ isset($page_title) && $page_title == 'Member Loan' ? 'active' : '' }}">
-                        <a href="{{ url(Request()->route()->getPrefix() . '/member/loan') }}"><i class="fa fa-credit-card-alt"></i> Loan <span class="label label-info pull-right">EMI</span></a>
+                    <li class="{{ isset($page_title) && $page_title == 'Member Loan Allocation' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/loan-allocation') }}"><i class="fa fa-credit-card"></i> Loan Allocation<span class="label label-info pull-right">Given</span></a>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'Member Loan Recovery' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/loan-recovery') }}"><i class="fa fa-btc"></i> Loan Recovery<span class="label label-info pull-right">EMI</span></a>
                     </li>
                     <li class="{{ isset($page_title) && $page_title == 'Member Donation' ? 'active' : '' }}">
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/donation') }}"><i class="fa fa-money"></i> Donation <span class="label label-danger pull-right">Given</span></a>

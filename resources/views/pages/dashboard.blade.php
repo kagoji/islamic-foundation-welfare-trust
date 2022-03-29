@@ -58,7 +58,7 @@
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="singleBox bgGray br20 p20">
                                                         <h1 class="singleBoxTitle">{{isset($user_count['khatib'])?$user_count['khatib']:0}}</h1>
-                                                        <h5 class="singleBoxSubTitle">Number of Participant</h5>
+                                                        <h5 class="singleBoxSubTitle">Number of Khatib</h5>
                                                         <div class="icon">
                                                             <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
                                                         </div>
@@ -119,7 +119,7 @@
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="singleBox bgGray br20 p20">
                                                         <h1 class="singleBoxTitle">{{isset($user_count['imam'])?$user_count['imam']:0}}</h1>
-                                                        <h5 class="singleBoxSubTitle">Number of Participant</h5>
+                                                        <h5 class="singleBoxSubTitle">Number of Imam</h5>
                                                         <div class="icon">
                                                             <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
                                                         </div>
@@ -179,7 +179,7 @@
                                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                                     <div class="singleBox bgGray br20 p20">
                                                         <h1 class="singleBoxTitle">{{isset($user_count['muazzin'])?  $user_count['muazzin']:0}}</h1>
-                                                        <h5 class="singleBoxSubTitle">Number of Participant</h5>
+                                                        <h5 class="singleBoxSubTitle">Number of Muazzin</h5>
                                                         <div class="icon">
                                                             <img src="{{asset('assets/images/Paticipatation.png')}}" alt="icon" class="img-responsive">
                                                         </div>

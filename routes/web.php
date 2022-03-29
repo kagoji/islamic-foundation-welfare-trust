@@ -62,11 +62,13 @@ foreach ($groups as $group) {
             Route::get('/member/fees', array('as' => 'Member Fees', 'task' => 'view', 'uses' => 'Member\MemberFeesController@memberFeesPage'));
             Route::post('/member/fees', array('as' => 'Member Fees save', 'task' => 'save', 'uses' => 'Member\MemberFeesController@saveMemberProfileFees'));
 
-            #Member loan
+            #Member loan 
             Route::get('/member/loan', array('as' => 'Member Loan', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanPage'));
             Route::post('/member/loan', array('as' => 'Member Profile Loan History', 'task' => 'save', 'uses' => 'Member\MemberLoanController@memberLoanCollect'));
             Route::post('/member/loan/add', array('as' => 'Member Profile Loan Add', 'task' => 'save', 'uses' => 'Member\MemberLoanController@saveMemberProfileLoan'));
 
+            Route::get('/member/loan-allocation', array('as' => 'Member Loan Allocation', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanAllocationPage'));
+            Route::get('/member/loan-recovery', array('as' => 'Member Loan Recovery', 'task' => 'view', 'uses' => 'Member\MemberLoanController@memberLoanRecoveryPage'));
 
             #Member donation
             Route::get('/member/donation', array('as' => 'Member Donation', 'task' => 'view', 'uses' => 'Member\MemberDonationController@memberDonationPage'));
