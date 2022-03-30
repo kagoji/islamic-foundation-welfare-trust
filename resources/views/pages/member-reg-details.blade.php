@@ -836,6 +836,15 @@
                                                             <input type="hidden" name="member_experience_qualifications[]">
                                                             <div class="row" id="new_exp_0"  style="border: 1px beige solid; padding: 20px; margin-top:5px;">
                                                                 <div class="col-md-12">
+
+                                                                    <div class="form-group col-md-8" style="margin-bottom: -2px;">
+                                                                        <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
+
+                                                                        <input type="text" id="current-mosque-name"
+                                                                               name="exp_mosque_name[]"
+                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                               placeholder="Mosque Name" value="" >
+                                                                    </div>
                                                                     <div class="form-group col-md-4" style="margin-bottom: -2px;">
                                                                         <label class="" for="exp_member_type">Working As
                                                                             <span class="required">*</span>
@@ -846,14 +855,6 @@
                                                                             <input type="radio" class="flat" name="exp_member_type[]" value="muazzin"    required/>  Muazzin
 
                                                                         </p>
-                                                                    </div>
-                                                                    <div class="form-group col-md-8" style="margin-bottom: -2px;">
-                                                                        <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
-
-                                                                        <input type="text" id="current-mosque-name"
-                                                                               name="exp_mosque_name[]"
-                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                               placeholder="Mosque Name" value="" >
                                                                     </div>
 
                                                                 </div>
@@ -1130,6 +1131,7 @@
 
             $('.exp_add').on('click', exp_add);
             function exp_add() {
+                var newExpVal1 = parseInt($('#totalExp').val())
                 var newExpVal = parseInt($('#totalExp').val()) + 1;
                 var new_exp_input = `
                     <input type="hidden" name="member_experience_qualifications[]">
@@ -1149,9 +1151,9 @@
                                                                         <span class="required">*</span>
                                                                     </label>
                                                                     <p>
-                                                                        <input type="radio" class="flat" name="exp_member_type[${newExpVal}]" value="khatib"  required/>  Khatib
-                                                                        <input type="radio" class="flat" name="exp_member_type[${newExpVal}]" value="imam"   required/>  Imam
-                                                                        <input type="radio" class="flat" name="exp_member_type[${newExpVal}]" value="muazzin"    required/>  Muazzin
+                                                                        <input type="radio" class="flat" name="exp_member_type[${newExpVal1}]" value="khatib"  required/>  Khatib
+                                                                        <input type="radio" class="flat" name="exp_member_type[${newExpVal1}]" value="imam"   required/>  Imam
+                                                                        <input type="radio" class="flat" name="exp_member_type[${newExpVal1}]" value="muazzin"    required/>  Muazzin
 
                                                                     </p>
                                                             </div>

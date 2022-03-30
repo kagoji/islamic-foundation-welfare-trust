@@ -391,7 +391,7 @@ class MemberRegistrationService{
         $memberProfile = MemberProfile::where('id',$id)->first();
 //        return $memberProfile->member_name;
 
-//        try {
+        try {
 
             if(isset($memberProfile) && !empty($memberProfile)){
 
@@ -501,12 +501,12 @@ class MemberRegistrationService{
 
             }else return ['status' => false, 'message'=>'Data not found!'] ;
 
-//        } catch (\Exception $e) {
-//            DB::rollBack();
-//             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-//            \App\System::ErrorLogWrite($message);
-//            return ['status' => false, 'message' => 'Member experience not saved, please check your input'];
-//        }
+        } catch (\Exception $e) {
+            DB::rollBack();
+             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Member experience not saved, please check your input'];
+        }
 
     }
 
