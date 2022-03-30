@@ -1270,7 +1270,7 @@
             function exp_remove() {
                 var lastExpVal = parseInt($('#totalExp').val());
                 console.log(lastExpVal);
-                if (lastExpVal > 1) {
+                if (lastExpVal > 0) {
                     $('#new_exp_' + lastExpVal).remove();
                     $('#totalExp').val(lastExpVal - 1);
                 }
