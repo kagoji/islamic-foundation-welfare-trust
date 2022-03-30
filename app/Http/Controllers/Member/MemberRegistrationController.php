@@ -19,6 +19,8 @@ use App\Http\Requests\MemberDonationRequest;
 use App\Http\Requests\MemberEducationRequest;
 use App\Http\Requests\MemberBasicUpdateRequest;
 use App\Http\Requests\MemberRegistrationRequest;
+use App\Http\Requests\MemberExperienceRequest;
+
 
 class MemberRegistrationController extends Controller
 {
@@ -97,6 +99,7 @@ class MemberRegistrationController extends Controller
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
                 $data['member_address'] = isset($profile_data['data']['member_address'])?$profile_data['data']['member_address']:'';
                 $data['member_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
+                $data['member_experience'] = isset($profile_data['data']['member_experience'])?$profile_data['data']['member_experience']:'';
 
      
                 #AddressMeta
@@ -131,6 +134,7 @@ class MemberRegistrationController extends Controller
 
             $data['prefix'] = $prefix;
             $data['page_title'] = $this->page_title;
+//            return $data['member_experience'];
             return view('pages.member-reg-details', $data);
 
         } catch (\Exception $e) {
@@ -198,7 +202,7 @@ class MemberRegistrationController extends Controller
        
         try {
 
-      
+
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberRegistration = $this->memberRegistrationService->memberProfileEducationSubmitProcess($request, $member_id);
 
@@ -213,6 +217,29 @@ class MemberRegistrationController extends Controller
         }
     }
 
-    
+    public function saveMemberProfileExperience(Request $request)
+    {
+
+        try {
+//            echo '<pre>';
+//            print_r($request->all());
+//            exit;
+
+
+            $member_id =  Crypt::decryptString($request->encrypt_member_id);
+            $memberRegistration = $this->memberRegistrationService->memberProfileExperienceSubmitProcess($request, $member_id);
+
+            if($memberRegistration['status']){
+                return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=experience')->with('message', $memberRegistration['message']);
+            }else return redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=experience')->with('errormessage', $memberRegistration['message']) ;
+
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return  redirect(Request()->route()->getPrefix() . '/member/profile/details/'.$request->encrypt_member_id.'?tab=education')->with('errormessage', $e->getMessage());
+        }
+    }
+
+
     
 }

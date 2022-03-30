@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Model\MemberAddressMeta;
 use App\Model\MemberDonationDistribution;
 use App\Model\MemberEducationalQualification;
+use App\Model\MemberWorkingExperience;
 use App\Model\MemberLoanInfo;
 use App\Model\MemberLoanPaymentHistory;
 use App\Model\MemberMonthlyFeesHistory;
@@ -20,6 +21,7 @@ class MemberRepository implements MemberRepositoryInterface
 {
 
    public function getMemberProfileDetailsByKey($search_by,$search){
+//       return 'dfdfdf';
 
        if($search_by=='mobile'){
             $profile= MemberProfile::where('member_mobile_number',$search)->first();
@@ -32,6 +34,7 @@ class MemberRepository implements MemberRepositoryInterface
        if(isset($profile->id)){
            $data['member_meta'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
            $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
+           $data['member_experience'] = MemberWorkingExperience::where('exp_member_id',$profile->id)->get();
            $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
            $data['member_donations'] = MemberDonationDistribution::where('donation_member_id',$profile->id)->orderBy('id','desc')->get();
            $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();
@@ -57,6 +60,7 @@ class MemberRepository implements MemberRepositoryInterface
      if(isset($profile->id)){
          $data['member_address'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
          $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
+         $data['member_experience'] = MemberWorkingExperience::where('exp_member_id',$profile->id)->get();
          $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
          $data['member_donations'] = MemberDonationDistribution::where('donation_member_id',$profile->id)->orderBy('id','desc')->get();
          $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();

@@ -11,6 +11,7 @@ use App\Model\MemberEducationalQualification;
 use App\Model\MemberLoanInfo;
 use App\Model\MemberLoanPaymentHistory;
 use App\Model\MemberMonthlyFeesHistory;
+use App\Model\MemberWorkingExperience;
 use App\User;
 use Exception;
 use App\System;
@@ -382,6 +383,118 @@ class MemberRegistrationService{
             return ['status' => false, 'message' => 'Member education qualification not saved, please check your input'];
         }
         
+    }
+
+
+    public function memberProfileExperienceSubmitProcess($request, $id)
+    {
+        $memberProfile = MemberProfile::where('id',$id)->first();
+
+//        try {
+
+
+
+            if(isset($memberProfile) && !empty($memberProfile)){
+
+                DB::beginTransaction();
+
+                $memberProfile->member_education_type = $request->member_education_type;
+                /*$memberProfile->member_is_trained_up = $request->member_is_trained_up;
+                if($request->member_is_trained_up==1){
+                    $memberProfile->traning_center_name = $request->traning_center_name;
+                    $memberProfile->training_team_number = $request->training_team_number;
+                    $memberProfile->training_roll_number = $request->training_roll_number;
+                }else{
+                    $memberProfile->traning_center_name = '';
+                    $memberProfile->training_team_number = '';
+                    $memberProfile->training_roll_number = '';
+                }
+
+                $memberProfile->save();*/
+
+//                return $request->member_experience_qualifications;
+
+                foreach($request->member_experience_qualifications as $key => $value){
+
+                    #exam name
+
+                    $expmemberType = !empty($request->exp_member_type[$key])?$request->exp_member_type[$key]:"";
+                    $expMosqueName = !empty($request->exp_mosque_name[$key])?$request->exp_mosque_name[$key]:'';
+                    $expMemberStartAt = !empty($request->exp_member_start_at[$key])?$request->exp_member_start_at[$key]:'';
+                    $expMemberEndAt = !empty($request->exp_member_end_at[$key])?$request->exp_member_end_at[$key]:'';
+                    $expIsCurrent = !empty($request->exp_is_current[$key])?$request->exp_is_current[$key]:'';
+                    $expMemberDivisionId = !empty($request->exp_member_division_id[$key])?$request->exp_member_division_id[$key]:'';
+                    $expMemberDistrictId = !empty($request->exp_member_district_id[$key])?$request->exp_member_district_id[$key]:'';
+                    $expMemberUpazillaId = !empty($request->exp_member_upazilla_id[$key])?$request->exp_member_upazilla_id[$key]:'';
+                    $expMemberUnionId = !empty($request->exp_member_union_id[$key])?$request->exp_member_union_id[$key]:'';
+                    $expMemberThana = !empty($request->exp_member_thana[$key])?$request->exp_member_thana[$key]:'';
+                    $expMemberPostOffice = !empty($request->exp_member_post_office[$key])?$request->exp_member_post_office[$key]:'';
+                    $expMemberVillage = !empty($request->exp_member_village[$key])?$request->exp_member_village[$key]:'';
+                    $update = !empty($request->member_experience_qualifications[$key])?$request->member_experience_qualifications[$key]:'null';
+                    $update2 = $request->member_experience_qualifications[$key];
+
+                    if($update != 'null'){
+                        $memberExperience =  MemberWorkingExperience::find($update);
+                        if(!empty($expMosqueName)){
+                            $memberExperience->exp_member_id = $id;
+                            $memberExperience->exp_member_name = $memberProfile->member_name;
+                            $memberExperience->exp_member_type = $expmemberType;
+                            $memberExperience->exp_mosque_name = $expMosqueName;
+                            $memberExperience->exp_member_start_at = $expMemberStartAt;
+                            $memberExperience->exp_member_end_at = $expMemberEndAt;
+                            $memberExperience->exp_is_current = $expIsCurrent;
+                            $memberExperience->exp_member_division_id = $expMemberDivisionId;
+                            $memberExperience->exp_member_district_id = $expMemberDistrictId;
+                            $memberExperience->exp_member_upazilla_id = $expMemberUpazillaId;
+                            $memberExperience->exp_member_union_id = $expMemberUnionId;
+                            $memberExperience->exp_member_thana = $expMemberThana;
+                            $memberExperience->exp_member_post_office = $expMemberPostOffice;
+                            $memberExperience->exp_member_village = $expMemberVillage;
+                            $memberExperience->save();
+                            System::EventLogWrite('Member Registration Detail: Registration Educationqualification Update',json_encode($memberExperience));
+                        }else{
+
+                            $memberExperience->delete();
+                            System::EventLogWrite('Member Registration Detail: Registration Educationqualification Delete',json_encode($memberExperience));
+                        }
+
+                    }else{
+                        $memberExperience =  new MemberWorkingExperience();
+                        $memberExperience->exp_member_id = $id;
+                        $memberExperience->exp_member_name = $memberProfile->member_name;
+                        $memberExperience->exp_member_type = $expmemberType;
+                        $memberExperience->exp_mosque_name = $expMosqueName;
+                        $memberExperience->exp_member_start_at = $expMemberStartAt;
+                        $memberExperience->exp_member_end_at = $expMemberEndAt;
+                        $memberExperience->exp_is_current = $expIsCurrent;
+                        $memberExperience->exp_member_division_id = $expMemberDivisionId;
+                        $memberExperience->exp_member_district_id = $expMemberDistrictId;
+                        $memberExperience->exp_member_upazilla_id = $expMemberUpazillaId;
+                        $memberExperience->exp_member_union_id = $expMemberUnionId;
+                        $memberExperience->exp_member_thana = $expMemberThana;
+                        $memberExperience->exp_member_post_office = $expMemberPostOffice;
+                        $memberExperience->exp_member_village = $expMemberVillage;
+
+                        $memberExperience->created_by = Auth::user()->user_name;
+                        $memberExperience->created_id = Auth::user()->id;
+                        $memberExperience->created_district = !empty(Auth::user()->assign_district)?Auth::user()->assign_district:'system';
+                        $memberExperience->created_district_id = !empty(Auth::user()->assign_district_id)?Auth::user()->assign_district_id:-1;
+                        $memberExperience->save();
+                        System::EventLogWrite('Member Registration Detail: Registration Experience Insert',json_encode($memberExperience));
+                    }
+                }
+                DB::commit();
+                return ['status' => true, 'message' => 'Member Educationqualification Saved Successfully.', 'member'=>$memberProfile];
+
+            }else return ['status' => false, 'message'=>'Data not found!'] ;
+
+        /*} catch (\Exception $e) {
+            DB::rollBack();
+             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Member experience not saved, please check your input'];
+        }*/
+
     }
 
     

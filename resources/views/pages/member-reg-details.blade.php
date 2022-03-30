@@ -87,6 +87,10 @@
                                 <a href="#education_tab" role="tab" id="profile-tabb3" data-toggle="tab" aria-controls="profile"
                                     aria-expanded="false">Education</a>
                             </li>
+                            <li role="presentation" class="{{isset($tab) && ($tab=='experience') ? 'active' : ''}}">
+                                <a href="#experience_tab" role="tab" id="experience" data-toggle="tab" aria-controls="experience"
+                                   aria-expanded="false">Experience</a>
+                            </li>
                         </ul>
                         <div id="myTabContent2" class="tab-content">
                             <div role="tabpanel" class="tab-pane fade in {{isset($tab) && ($tab=='profile') ? 'active' : ''}}" id="profile_tab" aria-labelledby="home-tab">
@@ -476,323 +480,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-md-12">
-                                            <div class="form-group">
-                                                <label for="training_team_member">Experience Qualification
-                                                    <span class="required">*</span>
-                                                    <input type="hidden" value="{{isset($member_education)?count($member_education):0}}" id="totalEd">
-                                                </label>
-                                                <div class="col-md-11 custom-pad">
-                                                    <div class="row" style="border: 1px solid; padding: 20px;">
-                                                        <div class="col-md-12">
-                                                            <div class="form-group col-md-5" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Start Date <span class="required">*</span></label>
-
-                                                                <fieldset>
-                                                                    <div class="control-group">
-                                                                        <div class="controls">
-                                                                            <div class="input-prepend input-group">
-                                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                <input type="text" class="form-control" id="single_cal1" name="member_registration_date" value="{{isset($profile->member_registration_date)? \Carbon\Carbon::parse($profile->member_registration_date)->format('m/d/Y'):''}}" readonly>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </fieldset>
-                                                            </div>
-                                                            <div class="form-group col-md-5" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">End Date <span class="required">*</span></label>
-
-                                                                <fieldset>
-                                                                    <div class="control-group">
-                                                                        <div class="controls">
-                                                                            <div class="input-prepend input-group">
-                                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                <input type="text" class="form-control" id="single_cal1" name="member_registration_date" value="{{isset($profile->member_registration_date)? \Carbon\Carbon::parse($profile->member_registration_date)->format('m/d/Y'):''}}" readonly>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </fieldset>
-                                                            </div>
-                                                            <div class="form-group col-md-2">
-                                                                <label for="member_registration_date" class="">Continue <span class="required">*</span></label>
-
-                                                                <fieldset>
-                                                                    <div class="control-group">
-                                                                        <div class="">
-                                                                            <input type="checkbox"
-                                                                                   name="exam_result[]" required="required"
-                                                                                   class="col-md-2 ">
-                                                                        </div>
-                                                                    </div>
-                                                                </fieldset>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-md-12" style="margin-top: 15px">
-                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Division <span class="required">*</span></label>
-
-                                                                <input type="hidden" name="meta_member_address_key[]" value="permanent_address">
-                                                                <select id="form-field-select-33"
-                                                                        class="permanent_division_change form-control permanent-search-select"
-                                                                        name="division[permanent_address]">
-
-                                                                    <option value="">Division </option>
-                                                                    @if (isset($all_divisions) && !empty($all_divisions) && count($all_divisions) > 0)
-                                                                        @foreach ($all_divisions as $key => $divisions)
-                                                                            <option
-                                                                                    data-code="{{ $divisions->division_code }}"
-                                                                                    value="{{ $divisions->id }}" {{isset($permanent_address[0]->meta_member_division_id) && ($permanent_address[0]->meta_member_division_id==$divisions->id)? 'selected':''}}>
-                                                                                {{ $divisions->division_name }}
-                                                                            </option>
-                                                                        @endforeach
-                                                                    @endif
-                                                                </select>
-                                                            </div>
-                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">District <span class="required">*</span></label>
-
-                                                                <select id="form-field-select-34"
-                                                                        class="permanent_district_change form-control permanent_district_list"
-                                                                        name="district[permanent_address]">
-                                                                    <option value="{{isset($permanent_address[0]->meta_member_district_id)?$permanent_address[0]->meta_member_district_id:''}}">{{isset($permanent_address[0]->meta_member_district)?$permanent_address[0]->meta_member_district:'District'}}</option>
-                                                                </select>
-                                                            </div>
-                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Upazilla <span class="required">*</span></label>
-
-                                                                <select id="form-field-select-35" class="permanent_upazila_change form-control  permanent_upazila_list"
-                                                                        name="upazila[permanent_address]">
-                                                                    <option value="{{isset($permanent_address[0]->meta_member_upazilla_id)?$permanent_address[0]->meta_member_upazilla_id:''}}">{{isset($permanent_address[0]->meta_member_upazilla)?$permanent_address[0]->meta_member_upazilla:'Upazilla'}}</option>
-                                                                </select>
-                                                            </div>
-                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Union/Ward <span class="required">*</span></label>
-
-                                                                <select id="form-field-select-36" class="permanent_union_change form-control permanent_union_list"name="union[permanent_address]">
-                                                                    <option value="{{isset($permanent_address[0]->meta_member_union_id)?$permanent_address[0]->meta_member_union_id:''}}">{{isset($permanent_address[0]->meta_member_union)?$permanent_address[0]->meta_member_union:'Union/Ward'}}</option>
-                                                                </select>
-                                                            </div>
-
-                                                        </div>
-                                                        <div class="col-md-12" style="margin-top: 20px">
-                                                            <div class="form-group col-md-4" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Thana <span class="required">*</span></label>
-
-                                                                <input type="text" id="current-mosque-name"
-                                                                       name="thana[permanent_address]"
-                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                       placeholder="Thana" value="{{isset($permanent_address[0]->meta_member_thana)?$permanent_address[0]->meta_member_thana:''}}" >
-                                                            </div>
-                                                            <div class="form-group col-md-4" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Post Office <span class="required">*</span></label>
-
-                                                                <input type="text" id="current-mosque-name"
-                                                                       name="post_office[permanent_address]"
-                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                       placeholder="Post Office" value="{{isset($permanent_address[0]->meta_member_post_office)?$permanent_address[0]->meta_member_post_office:''}}" >
-                                                            </div>
-                                                            <div class="form-group col-md-4" style="margin-bottom: -2px;">
-                                                                <label for="member_registration_date" class="">Village <span class="required">*</span></label>
-
-                                                                <input type="text" id="current-mosque-name"
-                                                                       name="village[permanent_address]"
-                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                       placeholder="Village" value="{{isset($permanent_address[0]->meta_member_village)?$permanent_address[0]->meta_member_village:''}}" >
-                                                            </div>
-                                                        </div>
-
-                                                    </div>
-
-                                                    {{--<table class="table table-bordered">
-
-                                                        <tbody id="data">
-                                                        @if(isset($member_education) && count($member_education)>0)
-                                                            @foreach ($member_education as $key => $education)
-                                                                <input type="hidden" name="member_educational_qualifications[]" value="{{isset($education->id)?$education->id:''}}">
-                                                                <tr id="newEd{{($key+1)}}">
-
-                                                                    <td colspan="3">
-                                                                        <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                            <label for="member_registration_date" class="">Start Date <span class="required">*</span></label>
-
-                                                                            <fieldset>
-                                                                                <div class="control-group">
-                                                                                    <div class="controls">
-                                                                                        <div class="input-prepend input-group">
-                                                                                            <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                            <input type="text" class="form-control" id="single_cal1" name="member_registration_date" value="{{isset($profile->member_registration_date)? \Carbon\Carbon::parse($profile->member_registration_date)->format('m/d/Y'):''}}" readonly>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </fieldset>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td colspan="3">
-                                                                        <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                            <label for="member_registration_date" class="">End Date <span class="required">*</span></label>
-
-                                                                            <fieldset>
-                                                                                <div class="control-group">
-                                                                                    <div class="controls">
-                                                                                        <div class="input-prepend input-group">
-                                                                                            <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                            <input type="text" class="form-control" id="single_cal1" name="member_registration_date" value="{{isset($profile->member_registration_date)? \Carbon\Carbon::parse($profile->member_registration_date)->format('m/d/Y'):''}}" readonly>
-                                                                                        </div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </fieldset>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td >
-                                                                        <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                            <label for="member_registration_date" class="">Continue <span class="required">*</span></label>
-
-                                                                            <fieldset>
-                                                                                <div class="control-group">
-                                                                                    <div class="controls">
-                                                                                            <input type="checkbox" id="exam_result"
-                                                                                                   name="exam_result[]" required="required"
-                                                                                                   class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                                                   data-parsley-id="5" placeholder="Result" value="{{isset($education->exam_result)?$education->exam_result:''}}">
-                                                                                    </div>
-                                                                                </div>
-                                                                            </fieldset>
-                                                                        </div>
-                                                                    </td>
-
-                                                                </tr>
-                                                                <tr>
-
-                                                                    <td>
-                                                                        <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                            <label for="member_registration_date" class="">Division <span class="required">*</span></label>
-
-                                                                            <input type="hidden" name="meta_member_address_key[]" value="permanent_address">
-                                                                        <select id="form-field-select-33"
-                                                                                class="permanent_division_change form-control permanent-search-select"
-                                                                                name="division[permanent_address]">
-
-                                                                            <option value="">Division </option>
-                                                                            @if (isset($all_divisions) && !empty($all_divisions) && count($all_divisions) > 0)
-                                                                                @foreach ($all_divisions as $key => $divisions)
-                                                                                    <option
-                                                                                            data-code="{{ $divisions->division_code }}"
-                                                                                            value="{{ $divisions->id }}" {{isset($permanent_address[0]->meta_member_division_id) && ($permanent_address[0]->meta_member_division_id==$divisions->id)? 'selected':''}}>
-                                                                                        {{ $divisions->division_name }}
-                                                                                    </option>
-                                                                                @endforeach
-                                                                            @endif
-                                                                        </select>
-                                                                            </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                            <label for="member_registration_date" class="">District <span class="required">*</span></label>
-
-                                                                            <select id="form-field-select-34"
-                                                                                class="permanent_district_change form-control permanent_district_list"
-                                                                                name="district[permanent_address]">
-                                                                            <option value="{{isset($permanent_address[0]->meta_member_district_id)?$permanent_address[0]->meta_member_district_id:''}}">{{isset($permanent_address[0]->meta_member_district)?$permanent_address[0]->meta_member_district:'District'}}</option>
-                                                                        </select>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                            <label for="member_registration_date" class="">Upazilla <span class="required">*</span></label>
-
-                                                                            <select id="form-field-select-35" class="permanent_upazila_change form-control  permanent_upazila_list"
-                                                                                name="upazila[permanent_address]">
-                                                                            <option value="{{isset($permanent_address[0]->meta_member_upazilla_id)?$permanent_address[0]->meta_member_upazilla_id:''}}">{{isset($permanent_address[0]->meta_member_upazilla)?$permanent_address[0]->meta_member_upazilla:'Upazilla'}}</option>
-                                                                        </select>
-                                                                        </div>
-                                                                    </td>
-
-
-                                                                <td>
-                                                                    <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                        <label for="member_registration_date" class="">Union/Ward <span class="required">*</span></label>
-
-                                                                        <select id="form-field-select-36" class="permanent_union_change form-control permanent_union_list"name="union[permanent_address]">
-                                                                            <option value="{{isset($permanent_address[0]->meta_member_union_id)?$permanent_address[0]->meta_member_union_id:''}}">{{isset($permanent_address[0]->meta_member_union)?$permanent_address[0]->meta_member_union:'Union/Ward'}}</option>
-                                                                        </select>
-                                                                    </div>
-                                                                    </td>
-
-                                                                <td>
-                                                                    <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                        <label for="member_registration_date" class="">Thana <span class="required">*</span></label>
-
-                                                                        <input type="text" id="current-mosque-name"
-                                                                               name="thana[permanent_address]"
-                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                               placeholder="Thana" value="{{isset($permanent_address[0]->meta_member_thana)?$permanent_address[0]->meta_member_thana:''}}" >
-                                                                    </div>
-                                                                    </td>
-
-                                                                <td>
-                                                                    <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                        <label for="member_registration_date" class="">Post Office <span class="required">*</span></label>
-
-                                                                        <input type="text" id="current-mosque-name"
-                                                                               name="post_office[permanent_address]"
-                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                               placeholder="Post Office" value="{{isset($permanent_address[0]->meta_member_post_office)?$permanent_address[0]->meta_member_post_office:''}}" >
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group col-md-12" style="margin-bottom: -2px;">
-                                                                        <label for="member_registration_date" class="">Village <span class="required">*</span></label>
-
-                                                                        <input type="text" id="current-mosque-name"
-                                                                               name="village[permanent_address]"
-                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                               placeholder="Village" value="{{isset($permanent_address[0]->meta_member_village)?$permanent_address[0]->meta_member_village:''}}" >
-                                                                    </div>
-                                                                </td>
-                                                                </tr>
-
-                                                            @endforeach
-                                                        @else
-                                                            <input type="hidden" name="member_educational_qualifications[]" value="">
-                                                            <tr>
-
-                                                                <td>
-                                                                    <input type="text" id="education_exam_name"
-                                                                           name="education_exam_name[]" required="required"
-                                                                           class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                           data-parsley-id="5" placeholder="Exam name">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text" id="education_exam_board_or_university"
-                                                                           name="education_exam_board_or_university[]" required="required"
-                                                                           class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                           data-parsley-id="5" placeholder="Board/University">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="number" id="exam_passed_year"
-                                                                           name="exam_passed_year[]" required="required"
-                                                                           class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                           data-parsley-id="5" placeholder="Pass year">
-                                                                </td>
-                                                                <td>
-                                                                    <input type="text" id="exam_result"
-                                                                           name="exam_result[]" required="required"
-                                                                           class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                           data-parsley-id="5" placeholder="Result">
-                                                                </td>
-                                                            </tr>
-                                                        @endif
-
-                                                        </tbody>
-                                                    </table>--}}
-                                                </div>
-                                                <div class="d-flex col-md-1">
-                                                    <div class="btn btn-success add">+</div>
-                                                    <div class="btn btn-warning remove">-</div>
-                                                </div>
-                                            </div>
-
-                                        </div>
                                     </div>
                                     {{-- End of Masjid Information (During Registration) --}}
     
@@ -969,6 +656,197 @@
     
                                 </form>
                             </div>
+                            <div role="tabpanel" class="tab-pane fade in {{isset($tab) && ($tab=='experience') ? 'active' : ''}}" id="experience_tab" aria-labelledby="experience_tab">
+                                <form id="address-form" action="{{ url($prefix.'/member/profile/details/experience') }}" class="form-horizontal form-label-left" method="POST">
+                                    @csrf
+                                    <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
+
+
+                                    {{-- Start of Masjid Information (During Registration) --}}
+                                    <div class="x_panel">
+                                        <div class="x_title">
+                                            <h2><i class="fa fa-book"></i> Professional Experience</h2>
+                                            <div class="clearfix"></div>
+                                        </div>
+                                        <div class="x_content">
+
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <label for="training_team_member">
+                                                    <span class="required"></span>
+                                                    <input type="hidden" value="{{isset($member_experience)?count($member_experience):0}}" id="totalExp">
+                                                </label>
+                                                <div class="col-md-11 custom-pad" id="exp_div">
+                                                    @if(isset($member_experience) && count($member_experience)>0)
+                                                        @foreach ($member_experience as $key => $experience)
+                                                            <input type="hidden" name="member_experience_qualifications[]" value="{{isset($experience->id)?$experience->id:''}}">
+                                                    <div class="row" id="new_exp_{{$key}}" style="border: 1px solid; margin-top: 5px; padding: 20px;">
+                                                        <div class="col-md-12">
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label class="" for="exp_member_type">Working As
+                                                                    <span class="required">*</span>
+                                                                </label>
+                                                                <p>
+                                                                    <input type="radio" class="flat" name="exp_member_type[]" {{isset($experience->exp_member_type)&&($experience->exp_member_type=='khatib')? 'checked':''}}  value="khatib"  required/>  Khatib
+                                                                    <input type="radio" class="flat" name="exp_member_type[]" {{isset($experience->exp_member_type)&&($experience->exp_member_type=='imam')? 'checked':''}}  value="imam"   required/>  Imam
+                                                                    <input type="radio" class="flat" name="exp_member_type[]" {{isset($experience->exp_member_type)&&($experience->exp_member_type=='muazzin')? 'checked':''}} value="muazzin"    required/>  Muazzin
+
+                                                                </p>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_mosque_name[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Mosque Name" value="{{isset($experience->exp_mosque_name)?$experience->exp_mosque_name:''}}" >
+                                                            </div>
+
+                                                            <div class="form-group col-md-2" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_start_at" class="">Start Date <span class="required">*</span></label>
+
+                                                                <fieldset>
+                                                                    <div class="control-group">
+                                                                        <div class="controls">
+                                                                            <div class="input-prepend input-group">
+                                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                                <input type="text" class="form-control" id="single_cal1" name="exp_member_start_at[]" value="{{isset($experience->exp_member_start_at)? \Carbon\Carbon::parse($experience->exp_member_start_at)->format('m/d/Y'):''}}" required>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                            <div class="form-group col-md-2" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_end_at" class="">End Date <span class="required">*</span></label>
+
+                                                                <fieldset>
+                                                                    <div class="control-group">
+                                                                        <div class="controls">
+                                                                            <div class="input-prepend input-group">
+                                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                                <input type="text" class="form-control" id="single_cal1" name="exp_member_end_at[]" value="{{isset($experience->exp_member_end_at)? \Carbon\Carbon::parse($experience->exp_member_end_at)->format('m/d/Y'):''}}">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                            <div class="form-group col-md-2">
+                                                                <label for="member_registration_date" class="">Continue</label>
+
+                                                                <fieldset>
+                                                                    <div class="control-group">
+                                                                        <div class="">
+                                                                            <input type="checkbox" {{isset($experience->exp_is_current)&&($experience->exp_is_current==1)? 'checked':''}}
+                                                                                   name="	exp_is_current[]"
+                                                                                   class="col-md-2 ">
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12" style="margin-top: 15px">
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="member_registration_date" class="">Division <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-33"
+                                                                        class="permanent_division_change form-control permanent-search-select"
+                                                                        name="exp_member_division_id[]">
+
+                                                                    <option value="">Division </option>
+                                                                    @if (isset($all_divisions) && !empty($all_divisions) && count($all_divisions) > 0)
+                                                                        @foreach ($all_divisions as $key => $divisions)
+                                                                            <option
+                                                                                    data-code="{{ $divisions->division_code }}"
+                                                                                    value="{{ $divisions->id }}" {{isset($experience->exp_member_division_id) && ($experience->exp_member_division_id==$divisions->id)? 'selected':''}}>
+                                                                                {{ $divisions->division_name }}
+                                                                            </option>
+                                                                        @endforeach
+                                                                    @endif
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_district_id" class="">District <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-34"
+                                                                        class="permanent_district_change form-control permanent_district_list"
+                                                                        name="exp_member_district_id[]">
+                                                                    <option value="{{isset($experience->exp_member_district_id)?$experience->exp_member_district_id:''}}">{{isset($experience->exp_member_district)?$experience->exp_member_district:'District'}}</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_upazilla_id" class="">Upazilla <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-35" class="permanent_upazila_change form-control  permanent_upazila_list"
+                                                                        name="exp_member_upazilla_id[]">
+                                                                    <option value="{{isset($experience->exp_member_upazilla_id)?$experience->exp_member_upazilla_id:''}}">{{isset($experience->exp_member_upazilla)?$experience->exp_member_upazilla:'Upazilla'}}</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_union_id" class="">Union/Ward <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-36" class="permanent_union_change form-control permanent_union_list"name="exp_member_union_id[]">
+                                                                    <option value="{{isset($experience->exp_member_union_id)?$experience->exp_member_union_id:''}}">{{isset($experience->exp_member_union)?$experience->exp_member_union:'Union/Ward'}}</option>
+                                                                </select>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-12" style="margin-top: 20px">
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_thana" class="">Thana <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_member_thana[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Thana" value="{{isset($experience->exp_member_thana)?$experience->exp_member_thana:''}}" >
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_post_office" class="">Post Office <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_member_post_office[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Post Office" value="{{isset($experience->exp_member_post_office)?$experience->exp_member_post_office:''}}" >
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_village" class="">Village <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_member_village[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Village" value="{{isset($experience->exp_member_village)?$experience->exp_member_village:''}}" >
+                                                            </div>
+
+                                                        </div>
+
+                                                    </div>
+                                                        @endforeach
+                                                        @endif
+                                                </div>
+                                                <div class="d-flex col-md-1">
+                                                    <div class="btn btn-success exp_add">+</div>
+                                                    <div class="btn btn-warning exp_remove">-</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                            <div class="col-md-12">
+                                                <div class="ln_solid"></div>
+                                                <div class="form-group">
+                                                    <div class=" col-md-offset-3">
+                                                        <button onClick="window.location.reload();" class="btn btn-primary" type="reset">Reset</button>
+                                                        <button type="submit" class="btn btn-success">Update</button>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                    </div>
+                                    {{-- End of Masjid Information (During Registration) --}}
+
+
+
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1074,7 +952,7 @@
                         </td>
                         <td>
                             <input type="text" id="exam_result"
-                                name="exam_result[]" required="required"
+                                name="exa$('#totalEd').val(newEd);m_result[]" required="required"
                                 class="form-control col-md-7 col-xs-12 parsley-success"
                                 data-parsley-id="5" placeholder="Result">
                         </td>
@@ -1092,6 +970,164 @@
                 if (lastEd > 1) {
                     $('#newEd' + lastEd).remove();
                     $('#totalEd').val(lastEd - 1);
+                }
+            }
+
+            $('.exp_add').on('click', exp_add);
+            function exp_add() {
+                var newExpVal = parseInt($('#totalExp').val()) + 1;
+                var new_exp_input = `
+                    <input type="hidden" name="member_experience_qualifications[]">
+                    <div class="row" id="new_exp_${newExpVal}"  style="border: 1px solid; padding: 20px; margin-top:5px;">
+                                                        <div class="col-md-12">
+                                                        <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                    <label class="" for="exp_member_type">Member Type
+                                                                        <span class="required">*</span>
+                                                                    </label>
+                                                                    <p>
+                                                                        <input type="radio" class="flat" name="exp_member_type" value="khatib"  required/>  Khatib
+                                                                        <input type="radio" class="flat" name="exp_member_type" value="imam"   required/>  Imam
+                                                                        <input type="radio" class="flat" name="exp_member_id" value="muazzin"    required/>  Muazzin
+
+                                                                    </p>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_mosque_name[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Mosque Name" value="" >
+                                                            </div>
+
+                                                            <div class="form-group col-md-2" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_start_at" class="">Start Date <span class="required">*</span></label>
+
+                                                                <fieldset>
+                                                                    <div class="control-group">
+                                                                        <div class="controls">
+                                                                            <div class="input-prepend input-group">
+                                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                                <input type="text" class="form-control" id="single_cal1" name="exp_member_start_at" value="" required>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                            <div class="form-group col-md-2" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_end_at" class="">End Date <span class="required">*</span></label>
+
+                                                                <fieldset>
+                                                                    <div class="control-group">
+                                                                        <div class="controls">
+                                                                            <div class="input-prepend input-group">
+                                                                                <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
+                                                                                <input type="text" class="form-control" id="single_cal1" name="exp_member_end_at" value="">
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                            <div class="form-group col-md-2">
+                                                                <label for="member_registration_date" class="">Continue <span class="required">*</span></label>
+
+                                                                <fieldset>
+                                                                    <div class="control-group">
+                                                                        <div class="">
+                                                                            <input type="checkbox"
+                                                                                   name="	exp_is_current[]" required="required"
+                                                                                   class="col-md-2 ">
+                                                                        </div>
+                                                                    </div>
+                                                                </fieldset>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-12" style="margin-top: 15px">
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="member_registration_date" class="">Division <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-33"
+                                                                        class="permanent_division_change2 form-control permanent-search-select"
+                                                                        name="exp_member_division_id[]">
+
+                                                                    <option value="">Division </option>
+                                                                    @if (isset($all_divisions) && !empty($all_divisions) && count($all_divisions) > 0)
+                                                                        @foreach ($all_divisions as $key => $divisions)
+                                                                            <option
+                                                                                 data-code="{{ $divisions->division_code }}"
+                                                                                    value="{{ $divisions->id }}">
+                                                                                {{ $divisions->division_name }}
+                                                                            </option>
+                                                                        @endforeach
+                                                                     @endif
+                                                                </select>
+                                                        </div>
+                                                        <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                            <label for="exp_member_district_id" class="">District <span class="required">*</span></label>
+
+                                                            <select id="form-field-select-34"
+                                                                    class="permanent_district_change form-control permanent_district_list"
+                                                                    name="exp_member_district_id[]">
+                                                                <option value="">District</option>
+                                                            </select>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_upazilla_id" class="">Upazilla <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-35" class="permanent_upazila_change form-control  permanent_upazila_list"
+                                                                        name="exp_member_upazilla_id[]">
+                                                                    <option value="">Upazilla</option>
+                                                                </select>
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_union_id" class="">Union/Ward <span class="required">*</span></label>
+
+                                                                <select id="form-field-select-36" class="permanent_union_change form-control permanent_union_list"name="exp_member_union_id[]">
+                                                                    <option value="">Union/Ward</option>
+                                                                </select>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-12" style="margin-top: 20px">
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_thana" class="">Thana <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_member_thana[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Thana" value="" >
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_post_office" class="">Post Office <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_member_post_office[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Post Office" value="" >
+                                                            </div>
+                                                            <div class="form-group col-md-3" style="margin-bottom: -2px;">
+                                                                <label for="exp_member_village" class="">Village <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_member_village[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Village" value="" >
+                                                            </div>
+
+                                                        </div>
+                                                    </div>`;
+                $('#exp_div').append(new_exp_input);
+                $('#totalExp').val(newExpVal);
+            }
+
+            $('.exp_remove').on('click', exp_remove);
+
+            function exp_remove() {
+                var lastExpVal = parseInt($('#totalExp').val());
+                console.log(lastExpVal);
+                if (lastExpVal > 1) {
+                    $('#new_exp_' + lastExpVal).remove();
+                    $('#totalExp').val(lastExpVal - 1);
                 }
             }
 
@@ -1154,6 +1190,7 @@
             var division_code = optionSelected.data('code');
             var divison_name = optionSelected.text();
 
+
             console.log(divison_name);
 
             if (division_id != "0") {
@@ -1189,7 +1226,6 @@
                     type: 'GET',
                     url: site_url + site_prefix + '/get-district/by-division-' + division_id,
                 }).done(function(response) {
-
                     let str = division_code.toString();
                     var digits = str.split("");
                     $('#digit-1').val(digits[0]);
