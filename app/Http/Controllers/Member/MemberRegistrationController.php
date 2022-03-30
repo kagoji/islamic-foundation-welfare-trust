@@ -202,7 +202,6 @@ class MemberRegistrationController extends Controller
        
         try {
 
-
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberRegistration = $this->memberRegistrationService->memberProfileEducationSubmitProcess($request, $member_id);
 

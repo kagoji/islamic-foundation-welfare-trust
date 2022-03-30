@@ -389,8 +389,9 @@ class MemberRegistrationService{
     public function memberProfileExperienceSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
+//        return $memberProfile->member_name;
 
-        try {
+//        try {
 
             if(isset($memberProfile) && !empty($memberProfile)){
 
@@ -401,27 +402,27 @@ class MemberRegistrationService{
                 foreach($request->member_experience_qualifications as $key => $value){
 
                     #division
-                    if(isset($request->exp_member_division_id)){
+                    if(isset($request->exp_member_division_id[$key])){
                         $division = Division::where('id', $request->exp_member_division_id[$key])->first();
                     }
 
                     #district
-                    if(isset($request->exp_member_district_id)){
+                    if(isset($request->exp_member_district_id[$key])){
                         $district = District::where('id', $request->exp_member_district_id[$key])->first();
                     }
 
                     #upazilla
-                    if(isset($request->exp_member_upazilla_id)){
+                    if(isset($request->exp_member_upazilla_id[$key])){
                         $upazila = Upazila::where('id', $request->exp_member_upazilla_id[$key])->first();
                     }
 
                     #union
-                    if(isset($request->exp_member_union_id)){
+                    if(isset($request->exp_member_union_id[$key])){
                         $union = Union::where('id', $request->exp_member_union_id[$key])->first();
                     }
 
-                    $expmemberType = !empty($request->exp_member_type[$key])?$request->exp_member_type[$key]:"";
                     $expMosqueName = !empty($request->exp_mosque_name[$key])?$request->exp_mosque_name[$key]:'';
+                    $expmemberType = !empty($request->exp_member_type[$key])?$request->exp_member_type[$key]:'';
                     $expMemberStartAt = !empty($request->exp_member_start_at[$key])?$request->exp_member_start_at[$key]:'';
                     $expMemberEndAt = !empty($request->exp_member_end_at[$key])?$request->exp_member_end_at[$key]:'';
                     $expIsCurrent = !empty($request->exp_is_current[$key])?$request->exp_is_current[$key]:'';
@@ -441,7 +442,7 @@ class MemberRegistrationService{
 
                     if($update != 'null'){
                         $memberExperience =  MemberWorkingExperience::find($update);
-                        if(!empty($expMosqueName)){
+                        if(!empty($expmemberType)){
                             $memberExperience->exp_member_id = $id;
                             $memberExperience->exp_member_name = $memberProfile->member_name;
                             $memberExperience->exp_member_type = $expmemberType;
@@ -500,12 +501,12 @@ class MemberRegistrationService{
 
             }else return ['status' => false, 'message'=>'Data not found!'] ;
 
-        } catch (\Exception $e) {
-            DB::rollBack();
-             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
-            \App\System::ErrorLogWrite($message);
-            return ['status' => false, 'message' => 'Member experience not saved, please check your input'];
-        }
+//        } catch (\Exception $e) {
+//            DB::rollBack();
+//             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+//            \App\System::ErrorLogWrite($message);
+//            return ['status' => false, 'message' => 'Member experience not saved, please check your input'];
+//        }
 
     }
 

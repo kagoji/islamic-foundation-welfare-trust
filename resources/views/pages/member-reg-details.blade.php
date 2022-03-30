@@ -686,6 +686,15 @@
                                                             <input type="hidden" name="member_experience_qualifications[]" value="{{isset($experience->id)?$experience->id:''}}">
                                                             <div class="row" id="new_exp_{{$key}}" style="border: 1px beige solid; margin-top: 5px; padding: 20px;">
                                                                 <div class="col-md-12">
+
+                                                                    <div class="form-group col-md-8" style="margin-bottom: -2px;">
+                                                                        <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
+
+                                                                        <input type="text" id="current-mosque-name"
+                                                                               name="exp_mosque_name[]"
+                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                               placeholder="Mosque Name" value="{{isset($experience->exp_mosque_name)?$experience->exp_mosque_name:''}}" >
+                                                                    </div>
                                                                     <div class="form-group col-md-4" style="margin-bottom: -2px;">
                                                                         <label class="" for="exp_member_type">Working As
                                                                             <span class="required">*</span>
@@ -696,14 +705,6 @@
                                                                             <input type="radio" class="flat" name="exp_member_type[{{$key}}]" {{isset($experience->exp_member_type)&&($experience->exp_member_type=='muazzin')? 'checked':''}} value="muazzin"    required/>  Muazzin
 
                                                                         </p>
-                                                                    </div>
-                                                                    <div class="form-group col-md-8" style="margin-bottom: -2px;">
-                                                                        <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
-
-                                                                        <input type="text" id="current-mosque-name"
-                                                                               name="exp_mosque_name[]"
-                                                                               class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                               placeholder="Mosque Name" value="{{isset($experience->exp_mosque_name)?$experience->exp_mosque_name:''}}" >
                                                                     </div>
                                                                 </div>
 
@@ -740,7 +741,7 @@
                                                                     <div class="form-group col-md-2">
                                                                         <label for="member_registration_date" class="">Continue</label>
 
-                                                                        <fieldset>
+                                                                        {{--<fieldset>
                                                                             <div class="control-group">
                                                                                 <div class="">
                                                                                     <input type="checkbox" {{isset($experience->exp_is_current)&&($experience->exp_is_current==1)? 'checked':''}}
@@ -748,7 +749,11 @@
                                                                                         class="col-md-2 ">
                                                                                 </div>
                                                                             </div>
-                                                                        </fieldset>
+                                                                        </fieldset>--}}
+                                                                        <p>
+                                                                            <input type="radio" class="flat" name="exp_is_current[]" {{isset($experience->exp_is_current)&&($experience->exp_is_current==1)? 'checked':''}}  value="1"  required/>  Select
+
+                                                                        </p>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-md-12" style="margin-top: 15px">
@@ -885,15 +890,10 @@
                                                                     <div class="form-group col-md-4">
                                                                         <label for="member_registration_date" class="">Continue <span class="required">*</span></label>
 
-                                                                        <fieldset>
-                                                                            <div class="control-group">
-                                                                                <div class="">
-                                                                                    <input type="checkbox"
-                                                                                           name="	exp_is_current[]" required="required"
-                                                                                           class="col-md-2 ">
-                                                                                </div>
-                                                                            </div>
-                                                                        </fieldset>
+                                                                        <p>
+                                                                            <input type="radio" class="flat" name="exp_is_current[]" value="1"  required/>  Select
+
+                                                                        </p>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-md-12" style="margin-top: 15px">
@@ -1135,7 +1135,16 @@
                     <input type="hidden" name="member_experience_qualifications[]">
                     <div class="row" id="new_exp_${newExpVal}"  style="border: 1px beige solid; padding: 20px; margin-top:5px;">
                                                         <div class="col-md-12">
-                                                        <div class="form-group col-md-4" style="margin-bottom: -2px;">
+
+                                                            <div class="form-group col-md-8" style="margin-bottom: -2px;">
+                                                                <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
+
+                                                                <input type="text" id="current-mosque-name"
+                                                                       name="exp_mosque_name[]"
+                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
+                                                                       placeholder="Mosque Name" value="" >
+                                                            </div>
+                                                            <div class="form-group col-md-4" style="margin-bottom: -2px;">
                                                                     <label class="" for="exp_member_type">Working As
                                                                         <span class="required">*</span>
                                                                     </label>
@@ -1145,14 +1154,6 @@
                                                                         <input type="radio" class="flat" name="exp_member_type[${newExpVal}]" value="muazzin"    required/>  Muazzin
 
                                                                     </p>
-                                                            </div>
-                                                            <div class="form-group col-md-8" style="margin-bottom: -2px;">
-                                                                <label for="exp_mosque_name" class="">Mosque Name <span class="required">*</span></label>
-
-                                                                <input type="text" id="current-mosque-name"
-                                                                       name="exp_mosque_name[]"
-                                                                       class="form-control col-md-7 col-xs-12 parsley-success"
-                                                                       placeholder="Mosque Name" value="" >
                                                             </div>
 
                                                         </div>
@@ -1166,7 +1167,7 @@
                                                                         <div class="controls">
                                                                             <div class="input-prepend input-group">
                                                                                 <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                <input type="date" class="form-control expDate" id="single_cal1" name="exp_member_start_at" value="" required>
+                                                                                <input type="date" class="form-control" id="single_cal1" name="exp_member_start_at[]" value="" required>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -1180,7 +1181,7 @@
                                                                         <div class="controls">
                                                                             <div class="input-prepend input-group">
                                                                                 <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                <input type="date" class="form-control expDate" id="single_cal1" name="exp_member_end_at" value="">
+                                                                                <input type="date" class="form-control" id="single_cal1" name="exp_member_end_at[]" value="">
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -1189,15 +1190,10 @@
                                                             <div class="form-group col-md-4">
                                                                 <label for="member_registration_date" class="">Continue <span class="required">*</span></label>
 
-                                                                <fieldset>
-                                                                    <div class="control-group">
-                                                                        <div class="">
-                                                                            <input type="checkbox"
-                                                                                   name="	exp_is_current[]" required="required"
-                                                                                   class="col-md-2 ">
-                                                                        </div>
-                                                                    </div>
-                                                                </fieldset>
+                                                                <p>
+                                                                            <input type="radio" class="flat" name="exp_is_current[]" value="1"  required/>  Select
+
+                                                                        </p>
                                                             </div>
                                                         </div>
                                                         <div class="col-md-12" style="margin-top: 15px">
