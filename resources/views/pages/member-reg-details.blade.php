@@ -1674,7 +1674,37 @@
 
         $(document).ready(function() {
             /*Experience GetDistrict By Division*/
-            $('.experience_division_change').on('change', function (e) {
+            // $('.experience_division_change').on('change', function (e) {
+            //     e.preventDefault();
+            //     var optionSelected = $(this).find("option:selected");
+            //     var division_id = optionSelected.val();
+            //     var division_code = optionSelected.data('code');
+            //     var divison_name = optionSelected.text();
+            //     var a = $(this).data('myval');
+            //     var file_id = '.experience_district_list_' + a;
+            //     alert(a);
+
+            //     console.log('Div ID ' + division_id);
+            //     console.log('Div CODE' + division_code);
+            //     if (division_id != "0") {
+            //         $.ajax({
+            //             type: 'GET',
+            //             url: site_url + site_prefix + '/get-district/by-division-' + division_id,
+            //         }).done(function (response) {
+            //             let str = division_code.toString();
+            //             var digits = str.split("");
+            //             $('#digit-1').val(digits[0]);
+            //             $('#digit-2').val(digits[1]);
+            //             $('#permanent-address-division').val(divison_name.trim());
+            //             $(file_id).html(response);
+            //         }).fail(function (response) {
+
+            //         })
+            //     }
+            // });
+
+            $('#exp_div').on('change', '.experience_division_change', function (e) {
+                console.log('CLLLLL');
                 e.preventDefault();
                 var optionSelected = $(this).find("option:selected");
                 var division_id = optionSelected.val();
