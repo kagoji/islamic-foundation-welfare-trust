@@ -1704,7 +1704,6 @@
             // });
 
             $('#exp_div').on('change', '.experience_division_change', function (e) {
-                console.log('CLLLLL');
                 e.preventDefault();
                 var optionSelected = $(this).find("option:selected");
                 var division_id = optionSelected.val();
@@ -1712,7 +1711,6 @@
                 var divison_name = optionSelected.text();
                 var a = $(this).data('myval');
                 var file_id = '.experience_district_list_' + a;
-                alert(a);
 
                 console.log('Div ID ' + division_id);
                 console.log('Div CODE' + division_code);
@@ -1734,7 +1732,7 @@
             });
 
             /*Experience GetUpazila By District*/
-            $('.experience_district_change').on('change', function (e) {
+                $('#exp_div').on('change', '.experience_district_change', function (e) {
                 e.preventDefault();
                 var optionSelected = $(this).find("option:selected");
                 var district_id = optionSelected.val();
@@ -1766,7 +1764,7 @@
             });
 
             /*Experience GetUnion by Upazila*/
-            $('.experience_upazila_change').on('change', function (e) {
+                $('#exp_div').on('change', '.experience_upazila_change', function (e) {
                 e.preventDefault();
                 var optionSelected = $(this).find("option:selected");
                 var upazila_id = optionSelected.val();
@@ -1787,7 +1785,6 @@
                         var digits = str.split("");
                         $('#digit-5').val(digits[0]);
                         $('#digit-6').val(digits[1]);
-
                         $('#present-address-upazila').val(upazila_name.trim());
 
                         $(file_id).html(response)

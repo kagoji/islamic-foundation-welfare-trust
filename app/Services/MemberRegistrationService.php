@@ -401,22 +401,22 @@ class MemberRegistrationService{
                 foreach($request->member_experience_qualifications as $key => $value){
 
                     #division
-                    if(array_key_exists($value,$request->exp_member_division_id)){
+                    if(isset($request->exp_member_division_id)){
                         $division = Division::where('id', $request->exp_member_division_id[$key])->first();
                     }
 
                     #district
-                    if(array_key_exists($value,$request->exp_member_district_id)){
+                    if(isset($request->exp_member_district_id)){
                         $district = District::where('id', $request->exp_member_district_id[$key])->first();
                     }
 
                     #upazilla
-                    if(array_key_exists($value,$request->exp_member_upazilla_id)){
+                    if(isset($request->exp_member_upazilla_id)){
                         $upazila = Upazila::where('id', $request->exp_member_upazilla_id[$key])->first();
                     }
 
                     #union
-                    if(array_key_exists($value,$request->exp_member_union_id)){
+                    if(isset($request->exp_member_union_id)){
                         $union = Union::where('id', $request->exp_member_union_id[$key])->first();
                     }
 
