@@ -28,7 +28,11 @@ class MemberLoanController extends Controller
         $this->memberProfileService = $memberProfileService;
         $this->memberRegistrationService = $memberRegistrationService;
     }
-
+    /**
+     * Member Loan Details Page
+     *
+     * @return \Illuminate\Http\Response
+     */
     public function memberLoanPage()
     {
         if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
@@ -45,7 +49,7 @@ class MemberLoanController extends Controller
                     $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
                     $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
                 }
-            }
+            }else return redirect(Request()->route()->getPrefix() . '/member/loan-allocation')->with('errormessage', $profile_data['message']) ;
         }
 
        
@@ -61,6 +65,12 @@ class MemberLoanController extends Controller
         
         return view('pages.loan', $data);
     }
+
+    /**
+     * Member Loan Allocation Submit
+     *
+     * @return \Illuminate\Http\Response
+     */
 
     public function saveMemberProfileLoan(MemberLoanRequest $request)
     {
@@ -80,6 +90,11 @@ class MemberLoanController extends Controller
         }
     }
 
+     /**
+     * Member Loan Collection Submit
+     *
+     * @return \Illuminate\Http\Response
+     */
 
     public function memberLoanCollect(MemberLoanCollectRequest $request)
     {
@@ -97,5 +112,81 @@ class MemberLoanController extends Controller
             \App\System::ErrorLogWrite($message);
             return redirect()->back()->with('errormessage', $e->getMessage());
         }
+    }
+
+    /**
+     * Member Loan Allocation Page
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function memberLoanAllocationPage()
+    {
+        if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
+            
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
+            
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                
+                $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+                $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
+                
+                #LoanInfoHistory
+                if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
+                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
+                }
+
+            }else return redirect(Request()->route()->getPrefix() . '/member/loan-allocation')->with('errormessage', $profile_data['message']) ;
+        }
+
+       
+        $data['months'] = System::getMonthListByNumber();
+        $data['member_id'] = Crypt::encryptString(isset($data['profile']) ? $data['profile']->id : '');
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        
+        return view('pages.loan-allocation', $data);
+    }
+
+    /**
+     * Member Loan Recovery Page
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function memberLoanRecoveryPage()
+    {
+        if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
+            
+            $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
+            
+            if(isset($profile_data['status']) && $profile_data['status'] == true){
+                
+                $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
+                $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
+                
+                #LoanInfoHistory
+                if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
+                    $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
+                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
+                    // dd($data['loanInfo']);
+                    // if(isset($data['loanInfo']->id) && $data['loanInfo']->loan_status=='paid'){
+                    //     return redirect(Request()->route()->getPrefix() . '/member/loan-recovery?search_by='.$_REQUEST['search_by'].'&search='.$_REQUEST['search'])->with('errormessage','Loan EMI already paid');
+                    // }
+
+                }
+
+            }else return redirect(Request()->route()->getPrefix() . '/member/loan-recovery')->with('errormessage', $profile_data['message']) ;
+        }
+
+       
+        $data['months'] = System::getMonthListByNumber();
+        $data['member_id'] = Crypt::encryptString(isset($data['profile']) ? $data['profile']->id : '');
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        
+        return view('pages.loan-recovery', $data);
     }
 }
