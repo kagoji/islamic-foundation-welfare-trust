@@ -389,8 +389,6 @@ class MemberRegistrationService{
     public function memberProfileExperienceSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
-//        return $memberProfile->member_name;
-
         try {
 
             if(isset($memberProfile) && !empty($memberProfile)){

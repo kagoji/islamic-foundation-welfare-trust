@@ -740,16 +740,6 @@
                                                                     </div>
                                                                     <div class="form-group col-md-2">
                                                                         <label for="member_registration_date" class="">Continue</label>
-
-                                                                        {{--<fieldset>
-                                                                            <div class="control-group">
-                                                                                <div class="">
-                                                                                    <input type="checkbox" {{isset($experience->exp_is_current)&&($experience->exp_is_current==1)? 'checked':''}}
-                                                                                        name="	exp_is_current[]"
-                                                                                        class="col-md-2 ">
-                                                                                </div>
-                                                                            </div>
-                                                                        </fieldset>--}}
                                                                         <p>
                                                                             <input type="radio" class="flat" name="exp_is_current[]" {{isset($experience->exp_is_current)&&($experience->exp_is_current==1)? 'checked':''}}  value="1"  required/>  Select
 
@@ -1154,7 +1144,6 @@
                                                                         <input type="radio" class="flat" name="exp_member_type[${newExpVal1}]" value="khatib"  required/>  Khatib
                                                                         <input type="radio" class="flat" name="exp_member_type[${newExpVal1}]" value="imam"   required/>  Imam
                                                                         <input type="radio" class="flat" name="exp_member_type[${newExpVal1}]" value="muazzin"    required/>  Muazzin
-
                                                                     </p>
                                                             </div>
 

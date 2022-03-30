@@ -216,15 +216,9 @@ class MemberRegistrationController extends Controller
         }
     }
 
-    public function saveMemberProfileExperience(Request $request)
+    public function saveMemberProfileExperience(MemberExperienceRequest $request)
     {
-
         try {
-//            echo '<pre>';
-//            print_r($request->all());
-//            exit;
-
-
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberRegistration = $this->memberRegistrationService->memberProfileExperienceSubmitProcess($request, $member_id);
 

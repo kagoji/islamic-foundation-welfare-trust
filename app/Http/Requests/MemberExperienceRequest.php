@@ -13,7 +13,7 @@ class MemberExperienceRequest extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true;
     }
 
     /**
@@ -24,7 +24,8 @@ class MemberExperienceRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'exp_member_type.*' => 'required',
+            'exp_mosque_name.*' => 'required',
         ];
     }
 }
