@@ -390,43 +390,49 @@ class MemberRegistrationService{
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
 
-//        try {
-
-
+        try {
 
             if(isset($memberProfile) && !empty($memberProfile)){
 
                 DB::beginTransaction();
 
                 $memberProfile->member_education_type = $request->member_education_type;
-                /*$memberProfile->member_is_trained_up = $request->member_is_trained_up;
-                if($request->member_is_trained_up==1){
-                    $memberProfile->traning_center_name = $request->traning_center_name;
-                    $memberProfile->training_team_number = $request->training_team_number;
-                    $memberProfile->training_roll_number = $request->training_roll_number;
-                }else{
-                    $memberProfile->traning_center_name = '';
-                    $memberProfile->training_team_number = '';
-                    $memberProfile->training_roll_number = '';
-                }
-
-                $memberProfile->save();*/
-
-//                return $request->member_experience_qualifications;
 
                 foreach($request->member_experience_qualifications as $key => $value){
 
-                    #exam name
+                    #division
+                    if(array_key_exists($value,$request->exp_member_division_id)){
+                        $division = Division::where('id', $request->exp_member_division_id[$key])->first();
+                    }
+
+                    #district
+                    if(array_key_exists($value,$request->exp_member_district_id)){
+                        $district = District::where('id', $request->exp_member_district_id[$key])->first();
+                    }
+
+                    #upazilla
+                    if(array_key_exists($value,$request->exp_member_upazilla_id)){
+                        $upazila = Upazila::where('id', $request->exp_member_upazilla_id[$key])->first();
+                    }
+
+                    #union
+                    if(array_key_exists($value,$request->exp_member_union_id)){
+                        $union = Union::where('id', $request->exp_member_union_id[$key])->first();
+                    }
 
                     $expmemberType = !empty($request->exp_member_type[$key])?$request->exp_member_type[$key]:"";
                     $expMosqueName = !empty($request->exp_mosque_name[$key])?$request->exp_mosque_name[$key]:'';
                     $expMemberStartAt = !empty($request->exp_member_start_at[$key])?$request->exp_member_start_at[$key]:'';
                     $expMemberEndAt = !empty($request->exp_member_end_at[$key])?$request->exp_member_end_at[$key]:'';
                     $expIsCurrent = !empty($request->exp_is_current[$key])?$request->exp_is_current[$key]:'';
-                    $expMemberDivisionId = !empty($request->exp_member_division_id[$key])?$request->exp_member_division_id[$key]:'';
-                    $expMemberDistrictId = !empty($request->exp_member_district_id[$key])?$request->exp_member_district_id[$key]:'';
-                    $expMemberUpazillaId = !empty($request->exp_member_upazilla_id[$key])?$request->exp_member_upazilla_id[$key]:'';
-                    $expMemberUnionId = !empty($request->exp_member_union_id[$key])?$request->exp_member_union_id[$key]:'';
+                    $expMemberDivisionId = !empty($division->id)?$division->id:'';
+                    $expMemberDistrictId = !empty($district->id)?$district->id:'';
+                    $expMemberUpazillaId = !empty($upazila->id)?$upazila->id:'';
+                    $expMemberUnionId = !empty($union->id)?$union->id:'';
+                    $expMemberDivisionName = !empty($division->division_name)?$division->division_name:'';
+                    $expMemberDistrictName = !empty($district->district_name)?$district->district_name:'';
+                    $expMemberUpazillaName = !empty($upazila->upazila_name)?$upazila->upazila_name:'';
+                    $expMemberUnionName = !empty($union->union_name)?$union->union_name:'';
                     $expMemberThana = !empty($request->exp_member_thana[$key])?$request->exp_member_thana[$key]:'';
                     $expMemberPostOffice = !empty($request->exp_member_post_office[$key])?$request->exp_member_post_office[$key]:'';
                     $expMemberVillage = !empty($request->exp_member_village[$key])?$request->exp_member_village[$key]:'';
@@ -447,17 +453,19 @@ class MemberRegistrationService{
                             $memberExperience->exp_member_district_id = $expMemberDistrictId;
                             $memberExperience->exp_member_upazilla_id = $expMemberUpazillaId;
                             $memberExperience->exp_member_union_id = $expMemberUnionId;
+                            $memberExperience->exp_member_division = $expMemberDivisionName;
+                            $memberExperience->exp_member_district = $expMemberDistrictName;
+                            $memberExperience->exp_member_upazilla = $expMemberUpazillaName;
+                            $memberExperience->exp_member_union = $expMemberUnionName;
                             $memberExperience->exp_member_thana = $expMemberThana;
                             $memberExperience->exp_member_post_office = $expMemberPostOffice;
                             $memberExperience->exp_member_village = $expMemberVillage;
                             $memberExperience->save();
                             System::EventLogWrite('Member Registration Detail: Registration Educationqualification Update',json_encode($memberExperience));
                         }else{
-
                             $memberExperience->delete();
                             System::EventLogWrite('Member Registration Detail: Registration Educationqualification Delete',json_encode($memberExperience));
                         }
-
                     }else{
                         $memberExperience =  new MemberWorkingExperience();
                         $memberExperience->exp_member_id = $id;
@@ -471,6 +479,10 @@ class MemberRegistrationService{
                         $memberExperience->exp_member_district_id = $expMemberDistrictId;
                         $memberExperience->exp_member_upazilla_id = $expMemberUpazillaId;
                         $memberExperience->exp_member_union_id = $expMemberUnionId;
+                        $memberExperience->exp_member_division = $expMemberDivisionName;
+                        $memberExperience->exp_member_district = $expMemberDistrictName;
+                        $memberExperience->exp_member_upazilla = $expMemberUpazillaName;
+                        $memberExperience->exp_member_union = $expMemberUnionName;
                         $memberExperience->exp_member_thana = $expMemberThana;
                         $memberExperience->exp_member_post_office = $expMemberPostOffice;
                         $memberExperience->exp_member_village = $expMemberVillage;
@@ -484,16 +496,16 @@ class MemberRegistrationService{
                     }
                 }
                 DB::commit();
-                return ['status' => true, 'message' => 'Member Educationqualification Saved Successfully.', 'member'=>$memberProfile];
+                return ['status' => true, 'message' => 'Member Experience Saved Successfully.', 'member'=>$memberProfile];
 
             }else return ['status' => false, 'message'=>'Data not found!'] ;
 
-        /*} catch (\Exception $e) {
+        } catch (\Exception $e) {
             DB::rollBack();
              $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
             return ['status' => false, 'message' => 'Member experience not saved, please check your input'];
-        }*/
+        }
 
     }
 
