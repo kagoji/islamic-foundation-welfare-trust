@@ -43,6 +43,7 @@ class ProfileManageController extends Controller
 
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
 
+
             if(isset($profile_data['status']) && $profile_data['status'] == true){
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
 
@@ -50,8 +51,8 @@ class ProfileManageController extends Controller
                 $member_meta = isset($profile_data['data']['member_meta'])?$profile_data['data']['member_meta']:'';
                 $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
 
-                if(isset($member_meta_address_collection['current_working_address']))
-                    $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
+//                if(isset($member_meta_address_collection['current_working_address']))
+//                    $data['current_working_address'] = collect($member_meta_address_collection['member_experience']);
                 if(isset($member_meta_address_collection['permanent_address']))
                     $data['permanent_address'] = collect($member_meta_address_collection['permanent_address']);
 
@@ -72,7 +73,10 @@ class ProfileManageController extends Controller
                 
                 #EducationInfo
                 $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
-                
+
+                #Experience
+                $data['current_working_address'] = isset($profile_data['data']['member_experience'])?$profile_data['data']['member_experience']:'';
+
                 #LaonInforamtion
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
                 $data['loan_hostory'] = isset($profile_data['data']['loan_hostory'])?$profile_data['data']['loan_hostory']:'';
@@ -88,6 +92,12 @@ class ProfileManageController extends Controller
        
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
+
+//            echo '<pre>';
+//            print_r($data['current_working_address']);
+//            exit;
+
+
         return view('pages.profile-search',$data);
  
      }
