@@ -24,16 +24,16 @@
                                             <span for="email" class="help-block valid"></span>
                                             <i class="fa fa-user"></i> </span>
                                     </div>
-                                    <div class="form-group input-parent">
+                                    <div class="form-group input-parent mb_20">
                                         <p>Please enter password.</p>
                                         <span class="input-icon">
                                             <input type="password" class="form-control password" name="password"
                                                 placeholder="Password">
                                             <span for="password" class="help-block valid"></span>
                                             <i class="fa fa-lock"></i>
-                                            <a class="forgot" href="#">I forgot my password</a>
                                         </span>
-
+{{-- 
+                                            <a class="forgot" href="#">I forgot my password</a> --}}
                                     </div>
                                     <div class="form-actions">
                                         <button type="submit" class="btn btn-success pull-right btn-squared">

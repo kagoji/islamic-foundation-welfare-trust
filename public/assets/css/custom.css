@@ -38,6 +38,11 @@ body.loginPageBody .main-login {
 }
 .input-icon{
     position: relative;
+    display: flex;
+}
+
+.input-parent.mb_20 {
+	margin-bottom: 30px;
 }
 
 .input-icon i.fa{
