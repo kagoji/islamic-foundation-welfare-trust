@@ -31,9 +31,26 @@
                     <div class="surveyResultBody">
                         <div class="container">
                             <div class="row pc-40 report-header" style="justify-content: space-between;">
-                                <div class="col-xs-12 pc-40">
+                                <div class="col-xs-12 pc-40" style="display: flex; justify-content: end">
                                     {{--<h2 class="Title">asasas </h2>--}}
-                                    <h3 class="secTitle">Khatib Details </h3>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <?php
+                                            $district = isset($_GET['district'])?$_GET['district']:'' ;
+                                            ?>
+                                            <select id="form-field-select-34 district_change" onchange="districtChange(this)" class="district_change form-control district_list" name="district">
+                                                <option value="">District </option>
+
+                                                @if(isset($all_districts) && !empty($all_districts) && count($all_districts)>0)
+                                                    @foreach($all_districts as $key =>$districts)
+                                                        {{-- <option data-code="{{$districts->division_code}}"  value="{{$districts->id}}">{{$districts->division_name}}-{{$districts->division_code}}</option> --}}
+                                                        <option data-code="{{$districts->district_code}}"  value="{{ old('district',$districts->id) }}" {{ $district == $districts->id ? 'selected' : '' }}>{{$districts->district_name}}</option>
+                                                    @endforeach
+                                                @endif
+
+                                            </select>
+                                        </div>
+                                    </div>
                                 </div>
                                 {{--<div class="row pc-40 float-right" >
                                     <a style="margin-right: 1px" href="{{url('campaign/excel/'.(isset($_GET['search_campaign_id']) ? $_GET['search_campaign_id'] : ''))}}"><button class="btn-export"><i class="fa fa-file-excel"></i>   Export This Report To Excel</button></a>
@@ -237,4 +254,13 @@
         </div>
 
     </div>
+@endsection
+@section('JScript')
+<script>
+    function districtChange(id) {
+        var district_id = id.value;
+        window.location = "/administrator/dashboard?district_id="+district_id;
+
+    }
+</script>
 @endsection

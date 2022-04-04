@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Model\MemberProfile;
 use DB;
 use App\Model\MemberAddressMeta;
+use App\Model\District;
 
 class AdminController extends Controller
 {
@@ -33,14 +34,16 @@ class AdminController extends Controller
      *
      * @return void
      */
-    public function adminDashboard()
+    public function adminDashboard(Request $request)
     {
-        $user_count = $this->dashboard->totalUser();
-        $location_count = $this->dashboard->userLocation();
-        $user_chart = $this->dashboard->userDetailChart();
-        $payment_chart = $this->dashboard->paymentDetailChart();
+        $district_id = isset($_GET['district_id'])?$_GET['district_id']:'';
+        $user_count = $this->dashboard->totalUser($district_id);
+        $location_count = $this->dashboard->userLocation($district_id);
+        $user_chart = $this->dashboard->userDetailChart($district_id);
+        $payment_chart = $this->dashboard->paymentDetailChart($district_id);
+        $all_districts = District::all();
 
-        return view('pages.dashboard',compact('user_chart','user_count','location_count','payment_chart'));
+        return view('pages.dashboard',compact('user_chart','user_count','location_count','payment_chart','all_districts'));
     }
     
     /**
