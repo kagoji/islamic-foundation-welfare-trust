@@ -87,6 +87,12 @@ class DistrictDashboardService{
                     $result = array(System::getMonthListByNumber($month),isset($payment_info[0])?$payment_info[0]->total_payment:0,isset($payment_info[1])?$payment_info[1]->total_payment:0,isset($payment_info[2])?$payment_info[2]->total_payment:0);
                     array_push($payment_chart,$result);
                 }
+            }else{
+                $payment_chart = array();
+                $title = ['Month','Khatib','Imam','Muazzin'];
+                array_push($payment_chart,$title);
+//                $value = ['0','0','0','0'];
+//                array_push($payment_chart,$value);
             }
             return $payment_chart;
         } catch (\Exception $e) {
