@@ -34,7 +34,7 @@ class MemberRepository implements MemberRepositoryInterface
        if(isset($profile->id)){
            $data['member_meta'] = MemberAddressMeta::where('meta_member_id',$profile->id)->get();
            $data['member_education'] = MemberEducationalQualification::where('education_member_id',$profile->id)->get();
-           $data['member_experience'] = MemberWorkingExperience::where('exp_member_id',$profile->id)->where('exp_is_current',1)->first();
+           $data['member_experience'] = MemberWorkingExperience::where('exp_member_id',$profile->id)->orderBy('exp_member_start_at','DESC')->get();
            $data['member_loans'] = MemberLoanInfo::where('loan_member_id',$profile->id)->get();
            $data['member_donations'] = MemberDonationDistribution::where('donation_member_id',$profile->id)->orderBy('id','desc')->get();
            $data['member_fees'] = MemberMonthlyFeesHistory::where('fees_member_id',$profile->id)->get();

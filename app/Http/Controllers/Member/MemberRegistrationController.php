@@ -174,8 +174,13 @@ class MemberRegistrationController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function saveMemberProfileAddressDetails(MemberAddressRequest $request)
+//    public function saveMemberProfileAddressDetails(Request $request)
     {
+//        echo '<pre>';
+//        print_r($request->all());
+//        exit();
         try {
+
 
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
             $memberRegistration = $this->memberRegistrationService->memberProfileAddressDetailsSubmitProcess($request, $member_id);

@@ -265,6 +265,7 @@
                                             <th>Month</th>
                                             <th>Amount</th>
                                             <th>Payment way</th>
+                                            <th>Approver Name</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -279,7 +280,8 @@
                                                     <td>{{ $fees->fees_payment_month }}</td>
                                                     <td>{{ $fees->fees_payment_amount }}</td>
                                                     <td>{{ Str::ucfirst($fees->fees_payment_way) }}</td>
-                                                    
+                                                    <td>{{ Str::ucfirst($fees->created_by) }}</td>
+
                                                     {{-- <td>
                                                         @if ($fees->fees_status == 'paid')
                                                             <span class="badge badge-pill btn-success">{{ $fees->fees_status }}</span>

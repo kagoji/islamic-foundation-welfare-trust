@@ -81,6 +81,7 @@ foreach ($groups as $group) {
             Route::get('/get-union/by-upazila-{upazila_id}', array('as' => 'Get Union List', 'task' => 'view', 'uses' => 'Common\CommonInfoController@getUnionListByUpazila'));
 
             #MemberList
+            Route::get('/member/list', array('as' => 'Member List', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllMemberList'));
             Route::get('/member/imam/list', array('as' => 'Member List of Imam', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllImamList'));
             Route::get('/member/khatib/list', array('as' => 'Member List of Khatib', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllKatibList'));
             Route::get('/member/muazzin/list', array('as' => 'Member List of Muazzin', 'task' => 'view', 'uses' => 'Common\ProfileManageController@getAllMuazzinList'));

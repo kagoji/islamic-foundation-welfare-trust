@@ -666,7 +666,7 @@
                                     <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
 
 
-                                    {{-- Start of Masjid Information (During Registration) --}}
+                                    {{-- Start of Professional Experience --}}
                                     <div class="x_panel">
                                         <div class="x_title">
                                             <h2><i class="fa fa-book"></i> Professional Experience</h2>
@@ -718,7 +718,7 @@
                                                                                 <div class="controls">
                                                                                     <div class="input-prepend input-group">
                                                                                         <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                        <input type="date" class="form-control" id="single_cal1" name="exp_member_start_at[]" value="{{isset($experience->exp_member_start_at)? date('Y-m-d',strtotime($experience->exp_member_start_at)):''}}" required>
+                                                                                        <input type="date" class="form-control" id="" name="exp_member_start_at[]" value="{{isset($experience->exp_member_start_at)? date('Y-m-d',strtotime($experience->exp_member_start_at)):''}}" required>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -732,7 +732,7 @@
                                                                                 <div class="controls">
                                                                                     <div class="input-prepend input-group">
                                                                                         <span class="add-on input-group-addon"><i class="glyphicon glyphicon-calendar fa fa-calendar"></i></span>
-                                                                                        <input type="date" class="form-control" id="single_cal1" name="exp_member_end_at[]" value="{{isset($experience->exp_member_end_at)? date('Y-m-d',strtotime($experience->exp_member_end_at)):''}}">
+                                                                                        <input type="date" class="form-control" id="" name="exp_member_end_at[]" value="{{isset($experience->exp_member_end_at)? date('Y-m-d',strtotime($experience->exp_member_end_at)):''}}">
                                                                                     </div>
                                                                                 </div>
                                                                             </div>

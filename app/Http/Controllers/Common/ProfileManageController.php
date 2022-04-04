@@ -44,6 +44,9 @@ class ProfileManageController extends Controller
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
 
 
+
+
+
             if(isset($profile_data['status']) && $profile_data['status'] == true){
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
 
@@ -51,8 +54,12 @@ class ProfileManageController extends Controller
                 $member_meta = isset($profile_data['data']['member_meta'])?$profile_data['data']['member_meta']:'';
                 $member_meta_address_collection = collect($member_meta)->groupBy('meta_member_address_key');
 
-//                if(isset($member_meta_address_collection['current_working_address']))
-//                    $data['current_working_address'] = collect($member_meta_address_collection['member_experience']);
+//                echo '<pre>';
+//                print_r($member_meta_address_collection);
+//                exit;
+
+                if(isset($member_meta_address_collection['current_working_address']))
+                    $data['current_working_address'] = collect($member_meta_address_collection['member_experience']);
                 if(isset($member_meta_address_collection['permanent_address']))
                     $data['permanent_address'] = collect($member_meta_address_collection['permanent_address']);
 
@@ -75,7 +82,7 @@ class ProfileManageController extends Controller
                 $data['profile_education'] = isset($profile_data['data']['member_education'])?$profile_data['data']['member_education']:'';
 
                 #Experience
-                $data['current_working_address'] = isset($profile_data['data']['member_experience'])?$profile_data['data']['member_experience']:'';
+                $data['current_working_details'] = isset($profile_data['data']['member_experience'])?$profile_data['data']['member_experience']:'';
 
                 #LaonInforamtion
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
@@ -94,7 +101,7 @@ class ProfileManageController extends Controller
         $data['page_title'] = $this->page_title;
 
 //            echo '<pre>';
-//            print_r($data['current_working_address']);
+//            print_r($data);
 //            exit;
 
 
@@ -110,6 +117,35 @@ class ProfileManageController extends Controller
      * @return 'current_working_address','permanent_address','present_address','registration_working_address'
      */
 
+    public function getAllMemberList(){
+
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $member_type = isset($_GET['member_type'])?$_GET['member_type']:'';
+        $district = isset($_GET['district'])?$_GET['district']:0;
+        $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
+
+        $all_member_list = MemberProfile::select('*');
+        if($member_type!=''){$all_member_list = $all_member_list->where('member_type',$member_type);}
+        if($district>0){$all_member_list = $all_member_list->where('member_registration_district_id', $district);}
+        if($upazila>0){$all_member_list = $all_member_list->where('member_registration_upazilla_id', $upazila);}
+        $all_member_list = $all_member_list->paginate(15);
+        $all_member_list->setPath(url($prefix . '/member/imam/list'));
+        $pagination = $all_member_list->appends(['district' => $district, 'upazila' => $upazila])->render();
+   
+
+        $data['perPage'] = $all_member_list->perPage();
+        $data['totalRecord'] = $all_member_list->total();
+        $data['pagination'] = $pagination;
+        $data['all_member_list'] = $all_member_list;
+        $data['all_districts'] = District::all();
+       
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        return view('pages.member-list',$data);
+ 
+     }
+
     public function getAllImamList(){
 
         $getPrefix= Request()->route()->getPrefix();
@@ -123,19 +159,19 @@ class ProfileManageController extends Controller
         $all_imam_list = $all_imam_list->paginate(15);
         $all_imam_list->setPath(url($prefix . '/member/imam/list'));
         $pagination = $all_imam_list->appends(['district' => $district, 'upazila' => $upazila])->render();
-   
+
 
         $data['perPage'] = $all_imam_list->perPage();
         $data['totalRecord'] = $all_imam_list->total();
         $data['pagination'] = $pagination;
         $data['all_imam_list'] = $all_imam_list;
         $data['all_districts'] = District::all();
-       
+
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
         return view('pages.imam-list',$data);
- 
-     }
+
+    }
 
       /**
      * All Khatib List

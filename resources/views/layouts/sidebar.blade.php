@@ -33,8 +33,11 @@
                     <li>
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/profile-search') }}"><i class="fa fa-windows"></i>Profile search<span class="label label-default pull-right">View</span></a>
                     </li>
-                    
                     <li>
+                        <a href="{{ url(Request()->route()->getPrefix() . '/member/list') }}"><i class="fa fa-cube"></i>Member List<span class="label label-info pull-right">List</span></a>
+                    </li>
+                    
+                    {{--<li>
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/khatib/list') }}"><i class="fa fa-cube"></i>Khatib<span class="label label-info pull-right">List</span></a>
                     </li>
                     <li>
@@ -45,7 +48,7 @@
                     </li>
                     <li>
                         
-                    </li>
+                    </li>--}}
                 </ul>
                 <h3>Member</h3>
                 <ul class="nav side-menu">

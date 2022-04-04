@@ -30,6 +30,13 @@
                     </a>
                 @endif
               </li>
+                <li>
+                        <a class="dropdown-item" href="{{url('/administrator/logout',isset(\Auth::user()->email) ? \Auth::user()->email : '')}}">
+                            <i class="clip-exit"></i>
+                            &nbsp;Change Password
+                        </a>
+
+                </li>
             </ul>
           </li>
 

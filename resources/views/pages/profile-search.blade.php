@@ -145,11 +145,11 @@
                                                 <div class="x_content">
                                                     
                                                     <div class="">
-                                                        <table class="table table-bordered">
+                                                        {{--<table class="table table-bordered">
                                                             <thead>
                                                                 <tr>
                                                                     <th colspan="2">Masjid Name:</th>
-                                                                    <th colspan="4">{{isset($current_working_address->exp_mosque_name)?$current_working_address->exp_mosque_name:''}}</th>
+                                                                    <th colspan="5">{{isset($current_working_details->exp_mosque_name)?$current_working_details->exp_mosque_name:''}}</th>
                                                                     
                                                                 </tr>
                                                                 <tr>
@@ -163,25 +163,69 @@
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
-                                                                @if(isset($current_working_address))
-                                                                    {{--@foreach ($current_working_address as $address)--}}
+                                                                @if(isset($current_working_details) && count($current_working_details)>0)
+                                                                    @foreach ($current_working_details as $address)
                                                                         <tr>
-                                                                            <th>{{isset($current_working_address->exp_member_division)?$current_working_address->exp_member_division:''}}</th>
-                                                                            <th>{{isset($current_working_address->exp_member_district)?$current_working_address->exp_member_district:''}}</th>
-                                                                            <th>{{isset($current_working_address->exp_member_upazilla)?$current_working_address->exp_member_upazilla:''}}</th>
-                                                                            <th>{{isset($current_working_address->exp_member_union)?$current_working_address->exp_member_union:''}}</th>
-                                                                            <th>{{isset($current_working_address->exp_member_thana)?$current_working_address->exp_member_thana:''}}</th>
-                                                                            <th>{{isset($current_working_address->exp_member_post_office)?$current_working_address->exp_member_post_office:''}}</th>
-                                                                            <th>{{isset($current_working_address->exp_member_village)?$current_working_address->exp_member_village:''}}</th>
+                                                                            <th>{{isset($address->exp_member_division)?$address->exp_member_division:''}}</th>
+                                                                            <th>{{isset($address->exp_member_district)?$address->exp_member_district:''}}</th>
+                                                                            <th>{{isset($address->exp_member_upazilla)?$address->exp_member_upazilla:''}}</th>
+                                                                            <th>{{isset($address->exp_member_union)?$address->exp_member_union:''}}</th>
+                                                                            <th>{{isset($address->exp_member_thana)?$address->exp_member_thana:''}}</th>
+                                                                            <th>{{isset($address->exp_member_post_office)?$address->exp_member_post_office:''}}</th>
+                                                                            <th>{{isset($address->exp_member_village)?$address->exp_member_village:''}}</th>
                                                                         </tr>
-                                                                    {{--@endforeach--}}
+                                                                    @endforeach
                                                                 @else
                                                                     <tr>
                                                                         <th colspan="6">No Data Available</th>
                                                                     </tr>
                                                                 @endif
                                                             </tbody>
-                                                        </table>
+                                                        </table>--}}
+                                                        <div class="col-md-12">
+                                                            @if(isset($current_working_details) && count($current_working_details)>0)
+                                                                @foreach ($current_working_details as $address)
+                                                            <div class="x_panel">
+                                                                <div class="x_title">
+                                                                    <h2><i class="fa fa-history"></i> Masjid Name: {{isset($address->exp_mosque_name)?$address->exp_mosque_name:''}}   ({{isset($address->exp_member_start_at)?date('F j, Y',strtotime($address->exp_member_start_at)):''}} To {{($address->exp_is_current==1)?'Continue':(isset($address->exp_member_end_at)?date('F j, Y',strtotime($address->exp_member_end_at)):'')}})</h2><span></span>
+                                                                    <div class="clearfix"></div>
+                                                                </div>
+                                                                <div class="x_content">
+
+                                                                    <div class="col-md-12">
+                                                                        <div class="col-md-3"><p><label class="">Position :  {{isset($address->exp_member_type)?$address->exp_member_type:''}}</label></p></div>
+                                                                        <div class="col-md-3"><p><label class="">Division :  {{isset($address->exp_member_division)?$address->exp_member_division:''}}</label></p></div>
+                                                                        <div class="col-md-3"><p><label class="">District :  {{isset($address->exp_member_district)?$address->exp_member_district:''}}</label></p></div>
+                                                                        <div class="col-md-3"><p><label class="">Upazilla :  {{isset($address->exp_member_upazilla)?$address->exp_member_upazilla:''}}</label></p></div>
+
+                                                                    </div>
+                                                                    <div class="col-md-12">
+                                                                        <div class="col-md-3"><p><label class="">Union: {{isset($address->exp_member_union)?$address->exp_member_union:''}} </label></p></div>
+                                                                        <div class="col-md-3"><p><label class="">Thana: {{isset($address->exp_member_thana)?$address->exp_member_thana:''}} </label></p></div>
+                                                                        <div class="col-md-3"><p><label class="">Post Ofiice: {{isset($address->exp_member_post_office)?$address->exp_member_post_office:''}} </label></p></div>
+                                                                        <div class="col-md-3"><p><label class="">Village: {{isset($address->exp_member_village)?$address->exp_member_village:''}} </label></p></div>
+                                                                    </div>
+
+
+
+
+
+
+
+
+                                                                </div>
+                                                            </div>
+                                                                @endforeach
+                                                            @else
+                                                                <div class="x_content">
+
+                                                                    <div class="loan_content">
+                                                                        <p><label class="">No Data Found</label></p>
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -189,7 +233,7 @@
                                         {{-- Start of Permanet Address --}}
                                             <div class="x_panel">
                                                 <div class="x_title">
-                                                    <h2><i class="fa fa-book"></i> Present Address</h2>
+                                                    <h2><i class="fa fa-book"></i> Permanent Address</h2>
                                                     <div class="clearfix"></div>
                                                 </div>
                                                 <div class="x_content">
@@ -207,8 +251,8 @@
                                                             </tr>
                                                             </thead>
                                                             <tbody>
-                                                                @if(isset($present_address) && count($present_address)>0)
-                                                                    @foreach ($present_address as $address)
+                                                                @if(isset($permanent_address) && count($permanent_address)>0)
+                                                                    @foreach ($permanent_address as $address)
                                                                         <tr>
                                                                             <th>{{$address->meta_member_district}}</th>
                                                                             <th>{{$address->meta_member_upazilla}}</th>

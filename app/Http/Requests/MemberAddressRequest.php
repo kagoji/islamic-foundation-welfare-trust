@@ -24,8 +24,8 @@ class MemberAddressRequest extends FormRequest
     public function rules()
     {
         return [
-            'meta_member_address_key' => 'array|size:3',
-            'current_work_mosque_name' => 'array|min:4',
+//            'meta_member_address_key' => 'array|size:3',
+//            'current_work_mosque_name' => 'array|min:4',
             
             'district.current_working_address' => 'required_with:division.current_working_address',
             'district.present_address' => 'required_with:division.present_address',

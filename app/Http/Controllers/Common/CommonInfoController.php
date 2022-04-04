@@ -121,7 +121,8 @@ class CommonInfoController extends Controller
             $exp_opt = isset($_GET['ext'])?$_GET['ext']:'';
 
             if($exp_opt == 'excel'){
-                $all_khatib_list = MemberProfile::where('member_type',$member_type);
+                $all_khatib_list = MemberProfile::select('*');
+                if($member_type!=''){$all_khatib_list = $all_khatib_list->where('member_type',$member_type);}
                 if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
                 if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
                 $all_khatib_list = $all_khatib_list->get();
@@ -129,7 +130,8 @@ class CommonInfoController extends Controller
             }
 
             if($exp_opt == 'pdf'){
-                $all_khatib_list = MemberProfile::where('member_type',$member_type);
+                $all_khatib_list = MemberProfile::select('*');
+                if($member_type!=''){$all_khatib_list = $all_khatib_list->where('member_type',$member_type);}
                 if($district>0){$all_khatib_list = $all_khatib_list->where('member_registration_district_id', $district);}
                 if($upazila>0){$all_khatib_list = $all_khatib_list->where('member_registration_upazilla_id', $upazila);}
                 $all_khatib_list = $all_khatib_list->get();
