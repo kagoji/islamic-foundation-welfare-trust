@@ -59,7 +59,7 @@ class ProfileManageController extends Controller
 //                exit;
 
                 if(isset($member_meta_address_collection['current_working_address']))
-                    $data['current_working_address'] = collect($member_meta_address_collection['member_experience']);
+                    $data['current_working_address'] = collect($member_meta_address_collection['current_working_address']);
                 if(isset($member_meta_address_collection['permanent_address']))
                     $data['permanent_address'] = collect($member_meta_address_collection['permanent_address']);
 
