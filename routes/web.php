@@ -38,6 +38,8 @@ foreach ($groups as $group) {
 
         Route::group([ 'middleware' => 'auth'],function(){
             Route::get('/logout/{email}', array('as' => 'logout', 'task' => 'logout', 'uses' => 'SystemAuthController@authLogout'));
+            Route::get('/change-password', array('as' => 'Change Password', 'task' => 'Change Password', 'uses' => 'SystemAuthController@changePasswordForm'));
+            Route::post('/change-password', array('as' => 'Change Password', 'task' => 'Change Password', 'uses' => 'SystemAuthController@changePassword'));
             //Route::get('/dashboard', array('as' => 'login', 'task' => 'view', 'uses' => 'Admin\AdminController@adminDashboard'));
             #Member Basic Registration
             Route::get('/member/registration', array('as' => 'Member Registration', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationPage'));
