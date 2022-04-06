@@ -71,6 +71,23 @@
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/donation') }}"><i class="fa fa-money"></i> Donation <span class="label label-danger pull-right">Given</span></a>
                     </li>
                 </ul>
+
+                <h3>User Management</h3>
+                <ul class="nav side-menu">
+                    <li class="{{ isset($page_title) && $page_title == 'User Management' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/user/management?tab=create_user') }}">
+                            <i class="fa fa-laptop"></i>Create User<span class="label label-success pull-right">Create User</span>
+                        </a>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'User Management' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/user/management?tab=blocked_user') }}"><i class="fa fa-tags"></i> Block User <span class="label label-warning pull-right">Collect</span></a>
+                    </li>
+                    </li>
+                    <li class="{{ isset($page_title) && $page_title == 'User Management' ? 'active' : '' }}">
+                        <a href="{{ url(Request()->route()->getPrefix() . '/user/management?tab=active_user') }}"><i class="fa fa-credit-card"></i> Active User<span class="label label-info pull-right">Given</span></a>
+                    </li>
+
+                </ul>
             </div>
         </div>
 

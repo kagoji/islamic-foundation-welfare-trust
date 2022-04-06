@@ -41,6 +41,13 @@ foreach ($groups as $group) {
             Route::get('/change-password', array('as' => 'Change Password', 'task' => 'Change Password', 'uses' => 'SystemAuthController@changePasswordForm'));
             Route::post('/change-password', array('as' => 'Change Password', 'task' => 'Change Password', 'uses' => 'SystemAuthController@changePassword'));
             //Route::get('/dashboard', array('as' => 'login', 'task' => 'view', 'uses' => 'Admin\AdminController@adminDashboard'));
+
+            #UserManagement
+            Route::get('/user/management', array('as' => 'User Management', 'task' => 'view', 'uses' => 'Admin\AdminController@UserManagement'));
+            Route::post('/user/management', array('as' => 'User Management', 'task' => 'view', 'uses' => 'Admin\AdminController@userProfileSave'));
+            #ChangeUserStatus
+            Route::get('/change/user/status/{user_id}/{status}', array('as' => 'Change User Status', 'task' => 'edit', 'uses' => 'Admin\AdminController@changeUserStatus'));
+
             #Member Basic Registration
             Route::get('/member/registration', array('as' => 'Member Registration', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationPage'));
             Route::post('/member/registration', array('as' => 'Member Registration', 'task' => 'view', 'uses' => 'Member\MemberRegistrationController@memberRegistrationSubmit'));
