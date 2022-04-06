@@ -259,7 +259,8 @@
 <script>
     function districtChange(id) {
         var district_id = id.value;
-        window.location = "/administrator/dashboard?district_id="+district_id;
+        var site_url = $('.site_url').val();
+        window.location = site_url+"/administrator/dashboard?district_id="+district_id;
 
     }
 </script>
