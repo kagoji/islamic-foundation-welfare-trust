@@ -12,6 +12,7 @@ use Illuminate\Support\FacadesAuth;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
 
 class SystemAuthController extends Controller
 {
@@ -331,19 +332,52 @@ class SystemAuthController extends Controller
 
     public function changePasswordForm()
     {
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+
+        $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
         return view('pages.auth.change-password', $data);
     }
 
     public function changePassword(Request $request)
     {
-        $data = $this->profileService->changePasswordUpdate($request);
+        try{
+            $validation = Validator::make($request->all(), [
+                'password' => 'min:4|regex:/[0-9]/|required_with:confirm_password|same:confirm_password',
+                'confirm_password' => 'required',
+            ],
+                [
+                    'password.required' => "Password is Required",
+                    'password.regex' => "Password should contain at least a number",
+                    'password.same' => "Password and confirm password did not match",
+                    'confirm_password.required' => "Confirm Password is Required",
+                ]
+            );
 
-        if(isset($data['status']) && $data['status'] == true){
-            return redirect()->back()->with('message', $data['message']);
-        }else{
-            return redirect()->back()->with('message', $data['message']);
+
+            if (Hash::check($request->input('old_password'), Auth::user()->password)) {
+                if ($request->input('old_password')==$request->password){
+                    return back()->with('error_msg', 'New Password and Old Password Same')->withInput();
+                }if($validation->fails()){
+                    return back()->withErrors($validation)->withInput();
+                }else {
+                    User::where('id',Auth::user()->id)->update([
+                        'password' => bcrypt($request->password),
+                    ]);
+                    return back()->with('message', 'Password has been Updated successfully!');
+                }
+            }
+            else {
+                return back()->with('errormessage', 'Incorrect  password.')->withInput();
+            }
+        }catch (\Exception $e) {
+            dd($e->getMessage());
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return ['status' => false, 'message' => 'Something wrong!!!'];
         }
+
     }
 
 }

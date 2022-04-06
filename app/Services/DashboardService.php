@@ -109,8 +109,8 @@ class DashboardService{
                 $payment_chart = array();
                 $title = ['Month','Khatib','Imam','Muazzin'];
                 array_push($payment_chart,$title);
-                $value = ['0','0','0','0'];
-                array_push($payment_chart,$value);
+//                $value = ['0','0','0','0'];
+//                array_push($payment_chart,$value);
             }
             return $payment_chart;
         } catch (\Exception $e) {
