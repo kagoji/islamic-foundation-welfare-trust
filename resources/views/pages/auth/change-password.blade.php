@@ -74,7 +74,7 @@
         <div class="row">
             <div class="x_panel">
                 <div class="x_title">
-                  <h2><i class="fa fa-book"></i> Registration</h2>
+                  <h2><i class="fa fa-book"></i> Settings</h2>
                   <div class="clearfix"></div>
                 </div>
                 <div class="x_content">

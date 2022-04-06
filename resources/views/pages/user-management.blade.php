@@ -251,8 +251,6 @@
                                                                         <select id="form-field-select-33" class="form-control search-select"
                                                                                 name="user_type">
                                                                             <option value="0">Select Type</option>
-                                                                            <option value="administrator">Administrator</option>
-                                                                            <option value="divisional-administrator">Divisional Administrator</option>
                                                                             <option value="district-administrator">District Administrator</option>
                                                                         </select>
                                                                     </div>
