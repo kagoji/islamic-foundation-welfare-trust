@@ -71,7 +71,7 @@
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/donation') }}"><i class="fa fa-money"></i> Donation <span class="label label-danger pull-right">Given</span></a>
                     </li>
                 </ul>
-
+                @if( Auth::user()->user_type == 'administrator')
                 <h3>User Management</h3>
                 <ul class="nav side-menu">
                     <li class="{{ isset($page_title) && $page_title == 'User Management' ? 'active' : '' }}">
@@ -86,8 +86,8 @@
                     <li class="{{ isset($page_title) && $page_title == 'User Management' ? 'active' : '' }}">
                         <a href="{{ url(Request()->route()->getPrefix() . '/user/management?tab=active_user') }}"><i class="fa fa-credit-card"></i> Active User<span class="label label-info pull-right">Given</span></a>
                     </li>
-
                 </ul>
+                    @endif
             </div>
         </div>
 

@@ -36,7 +36,7 @@
                                     <div class="col-md-2">
                                         <div class="form-group">
                                             <?php
-                                            $district = isset($_GET['district'])?$_GET['district']:'' ;
+                                            $district = isset($_GET['district_id'])?$_GET['district_id']:'' ;
                                             ?>
                                             <select id="form-field-select-34 district_change" onchange="districtChange(this)" class="district_change form-control district_list" name="district">
                                                 <option value="">District </option>
@@ -159,7 +159,7 @@
 
 
                             <div class="row m-35 pc-40">
-                                <div class="col-lg-4 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                <div class="col-lg-5 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
                                     <div class="row">
                                         <script type = "text/javascript" src = "https://www.gstatic.com/charts/loader.js">
                                         </script>
@@ -169,6 +169,7 @@
 
                                         <div id = "container" style = "width: 550px; height: 400px; margin: 0 auto">
                                         </div>
+                                        @if(count($user_chart)>0)
                                         <script language = "JavaScript">
 
                                             var user_info = <?php echo json_encode($user_chart) ?>
@@ -194,9 +195,37 @@
                                             }
                                             google.charts.setOnLoadCallback(drawChart);
                                         </script>
+                                            @else
+                                            <script type="text/javascript">
+                                                google.charts.load('current', {'packages':['corechart']});
+                                                google.charts.setOnLoadCallback(drawChart);
+
+                                                function drawChart() {
+
+                                                    var data = google.visualization.arrayToDataTable([
+                                                        ['Effort', 'Amount given'],
+                                                        ['No Data',     100],
+                                                    ]);
+
+                                                    var options = {
+                                                        'title':'Islamic Foundation Trust Member (No Data Found)',
+                                                        'width':550,
+                                                        'height':400,
+                                                        pieHole: 0.4,
+                                                        pieSliceTextStyle: {
+                                                            color: 'black',
+                                                        },
+                                                        legend: 'none'
+                                                    };
+
+                                                    var chart = new google.visualization.PieChart(document.getElementById('container'));
+                                                    chart.draw(data, options);
+                                                }
+                                            </script>
+                                            @endif
                                     </div>
                                 </div>
-                                <div class="col-lg-8 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
+                                <div class="col-lg-7 col-md-12 col-sm-12 col-xs-12 p-35 pc-40">
 
                                     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
                                     <div id="chart_div"></div>
@@ -218,7 +247,7 @@
                                             var options = {
                                                 chart: {
                                                     title: 'Islamic Foundation Monthly fees',
-                                                    //subtitle: 'Khatib, Imam, and Muazzin',
+                                                    // subtitle: 'Khatib, Imam, and Muazzin',
                                                 },
                                                 bars: 'vertical', // Required for Material Bar Charts.
                                                 hAxis: {format: 'decimal'},
