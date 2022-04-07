@@ -88,11 +88,8 @@ class DistrictDashboardService{
                     array_push($payment_chart,$result);
                 }
             }else{
-                $payment_chart = array();
-                $title = ['Month','Khatib','Imam','Muazzin'];
-                array_push($payment_chart,$title);
-//                $value = ['0','0','0','0'];
-//                array_push($payment_chart,$value);
+                $title = array(["Month","Khatib","Imam","Muazzin"],["January",0,0,0],["February",0,0,0],["March",0,0,0],["April",0,0,0]);
+                $payment_chart = $title;
             }
             return $payment_chart;
         } catch (\Exception $e) {
