@@ -98,7 +98,8 @@
                     <?php
                         $date = date("Y-m-d-H:i:s");
                     //                    $pdf_url = 'ext=pdf&file_name=Khatib Report&district='.$district.'&upazila='.$upazila;
-                    $excel_url = 'ext=excel&file_name=member-list-'.$date.'&member_type=&district='.$district.'&upazila='.$upazila;
+                    $member = isset($_GET['member_type'])?$_GET['member_type']:'' ;
+                    $excel_url = 'ext=excel&file_name=member-list-'.$date.'&member_type='.$member.'&district='.$district.'&upazila='.$upazila;
 
                     ?>
                     <div class="text-right">
