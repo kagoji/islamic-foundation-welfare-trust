@@ -37,10 +37,11 @@
                     <li>
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/list') }}"><i class="fa fa-cube"></i>Member List<span class="label label-info pull-right">List</span></a>
                     </li>
-                    @endif
+                    @else
                     <li>
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/list/dst') }}"><i class="fa fa-cube"></i>Member List<span class="label label-info pull-right">List</span></a>
                     </li>
+                    @endif
 
                     {{--<li>
                         <a href="{{ url(Request()->route()->getPrefix() . '/member/khatib/list') }}"><i class="fa fa-cube"></i>Khatib<span class="label label-info pull-right">List</span></a>
