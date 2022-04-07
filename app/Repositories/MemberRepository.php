@@ -21,8 +21,6 @@ class MemberRepository implements MemberRepositoryInterface
 {
 
    public function getMemberProfileDetailsByKey($search_by,$search){
-//       return 'dfdfdf';
-
        if($search_by=='mobile'){
             $profile= MemberProfile::where('member_mobile_number',$search)->first();
        }elseif($search_by=='nid'){
