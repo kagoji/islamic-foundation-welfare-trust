@@ -338,6 +338,7 @@
                                                 <td>{{ $item->loan_payment_leadger_number }}</td>
                                                 <td>{{ $item->loan_payment_year }}</td>
                                                 <td>{{ $item->loan_payment_months }}</td>
+                                                {{--<td>{{ \App\System::getMonthListByNumber($item->loan_payment_months) }}</td>--}}
                                                 <td>{{ $item->loan_payment_emi_amount }}</td>
                                                 <td>{{ Str::ucfirst($item->loan_payment_way) }}</td>
                                             </tr>

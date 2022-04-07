@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Common;
 
+use App\Model\Upazila;
 use App\System;
 use App\Model\District;
 use PDF;
@@ -144,6 +145,32 @@ class ProfileManageController extends Controller
         $data['page_title'] = $this->page_title;
         return view('pages.member-list',$data);
  
+     }
+    public function getAllMemberListDst(){
+
+        $getPrefix= Request()->route()->getPrefix();
+        $prefix = !empty($getPrefix)? $getPrefix : Auth::user()->user_type;
+        $member_type = isset($_GET['member_type'])?$_GET['member_type']:'';
+        $upazila = isset($_GET['upazila'])?$_GET['upazila']:0;
+
+        $all_member_list = MemberProfile::select('*')->where('member_registration_district_id', Auth::user()->assign_district_id);
+        if($member_type!=''){$all_member_list = $all_member_list->where('member_type',$member_type);}
+        if($upazila>0){$all_member_list = $all_member_list->where('member_registration_upazilla_id', $upazila);}
+        $all_member_list = $all_member_list->paginate(15);
+        $all_member_list->setPath(url($prefix . '/member/imam/list'));
+        $pagination = $all_member_list->appends(['upazila' => $upazila])->render();
+
+
+        $data['perPage'] = $all_member_list->perPage();
+        $data['totalRecord'] = $all_member_list->total();
+        $data['pagination'] = $pagination;
+        $data['all_member_list'] = $all_member_list;
+        $data['all_upazillas'] = Upazila::all();
+
+        $data['prefix'] = $prefix;
+        $data['page_title'] = $this->page_title;
+        return view('pages.member-list-dst',$data);
+
      }
 
     public function getAllImamList(){

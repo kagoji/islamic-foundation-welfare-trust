@@ -277,7 +277,7 @@
                                                     <td>{{ $fees->fees_paid_date }}</td>
                                                     <td>{{ $fees->fees_leadger_number }}</td>
                                                     <td>{{ $fees->fees_payment_year }}</td>
-                                                    <td>{{ $fees->fees_payment_month }}</td>
+                                                    <td>{{ \App\System::getMonthListByNumber($fees->fees_payment_month) }}</td>
                                                     <td>{{ $fees->fees_payment_amount }}</td>
                                                     <td>{{ Str::ucfirst($fees->fees_payment_way) }}</td>
                                                     <td>{{ Str::ucfirst($fees->created_by) }}</td>
