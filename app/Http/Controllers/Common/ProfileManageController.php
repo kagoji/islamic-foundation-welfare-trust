@@ -165,7 +165,7 @@ class ProfileManageController extends Controller
         $data['totalRecord'] = $all_member_list->total();
         $data['pagination'] = $pagination;
         $data['all_member_list'] = $all_member_list;
-        $data['all_upazillas'] = Upazila::all();
+        $data['all_upazillas'] = Upazila::where('district_id',Auth::user()->assign_district_id)->get();
 
         $data['prefix'] = $prefix;
         $data['page_title'] = $this->page_title;
