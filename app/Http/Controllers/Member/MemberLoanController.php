@@ -165,15 +165,15 @@ class MemberLoanController extends Controller
                 
                 $data['profile'] = isset($profile_data['data']['profile'])?$profile_data['data']['profile']:'';
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
-                
+
                 #LoanInfoHistory
                 if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
                     $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
                     $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
                     // dd($data['loanInfo']);
-                    // if(isset($data['loanInfo']->id) && $data['loanInfo']->loan_status=='paid'){
-                    //     return redirect(Request()->route()->getPrefix() . '/member/loan-recovery?search_by='.$_REQUEST['search_by'].'&search='.$_REQUEST['search'])->with('errormessage','Loan EMI already paid');
-                    // }
+                     if(isset($data['loanInfo']->id) && $data['loanInfo']->loan_status=='paid'){
+                         return redirect(Request()->route()->getPrefix() . '/member/loan-recovery?search_by='.$_REQUEST['search_by'].'&search='.$_REQUEST['search'])->with('errormessage','Loan EMI already paid');
+                     }
 
                 }
 

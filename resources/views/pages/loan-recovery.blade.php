@@ -50,7 +50,7 @@
                                         {{ isset($_REQUEST['search_by']) && $_REQUEST['search_by'] == 'reg_number' ? 'selected' : '' }}
                                         value="reg_number">Reg. Number</option>
                                     <option
-                                        {{ isset($_REQUEST['search_by']) && $_REQUEST['search_by'] == 'mobile' ? 'selected' : '' }}
+                                        {{ isset($_REQUEST['search_by']) && $_REQUEST['search_by'] == 'nid' ? 'selected' : '' }}
                                         value="nid">NID</option>
                                 </select>
                             </div>
