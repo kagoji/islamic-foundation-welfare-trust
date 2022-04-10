@@ -75,6 +75,10 @@ class UserRegistrationService{
                 $district = '';
             }
 
+            $division_name = isset($division)?$division->division_name:'';
+            $district_name = isset($district)?$district->district_name:'';
+
+
             DB::beginTransaction();
 
             $userProfile = new User();
@@ -84,9 +88,9 @@ class UserRegistrationService{
             $userProfile->user_nid = $request->user_nid   ;
             $userProfile->user_profile_image = $user_profile_image;
             $userProfile->email = $request->email;
-            $userProfile->assign_division = $division->division_name;
+            $userProfile->assign_division = $division_name;
             $userProfile->assign_division_id = $request->assign_division_id;
-            $userProfile->assign_district = $district->district_name;
+            $userProfile->assign_district = $district_name;
             $userProfile->assign_district_id = $request->assign_district_id;
             $userProfile->user_status = 'active';
             $userProfile->password = bcrypt('1234');

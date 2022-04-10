@@ -94,7 +94,7 @@ class AdminController extends Controller
         try {
 //            return 'sdsdsd';
 
-            $userRegistration = $this->userRegistrationService->userRegistrationSubmitProcess($request);
+           $userRegistration = $this->userRegistrationService->userRegistrationSubmitProcess($request);
 
             if($userRegistration['status']){
 
