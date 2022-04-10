@@ -513,10 +513,8 @@ class MemberRegistrationService{
     public function memberProfileFeesSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
-        $loginUser = Auth::user();
 
         try {
-            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
                 if (isset($memberProfile) && !empty($memberProfile)) {
 
                     #CheckTotalFees Amount
@@ -562,7 +560,6 @@ class MemberRegistrationService{
 
 
                 } else return ['status' => false, 'message' => 'Data not found!'];
-            } else return ['status' => false, 'message' => 'Not eligible !'];
 
 
         } catch (\Exception $e) {
@@ -575,10 +572,8 @@ class MemberRegistrationService{
     public function memberProfileLoanSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
-        $loginUser = Auth::user();
 
         try {
-            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
                 if(isset($memberProfile) && !empty($memberProfile)){
 
                     #fiscale year
@@ -618,7 +613,6 @@ class MemberRegistrationService{
                     return ['status' => true, 'message' => 'Member Loan information added.', 'loanInfo'=>$loanInfo];
 
                 }else return ['status' => false, 'message' => 'Profile Data not found. Please check your input information!'] ;
-            } else return ['status' => false, 'message' => 'Not eligible !'];
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -630,10 +624,7 @@ class MemberRegistrationService{
     public function memberLoanHistorySubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
-        $loginUser = Auth::user();
-
         try {
-            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
                 if(isset($memberProfile->id)){
 
                     #LonInfoCheck
@@ -710,7 +701,6 @@ class MemberRegistrationService{
                     return ['status' => true, 'message' => 'Member Loan payment added Successfully.'];
 
                 }else return ['status' => false, 'message' => 'Profile Data not found. Please check your input information!'] ;
-            } else return ['status' => false, 'message' => 'Not eligible !'];
         } catch (\Exception $e) {
 
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
@@ -722,10 +712,8 @@ class MemberRegistrationService{
     public function memberProfileDonationSubmitProcess($request, $id)
     {
         $memberProfile = MemberProfile::where('id',$id)->first();
-        $loginUser = Auth::user();
 
         try {
-            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
                 if(isset($memberProfile) && !empty($memberProfile)){
 
                     #forward slash fiscal year
@@ -749,7 +737,6 @@ class MemberRegistrationService{
                     return ['status' => true, 'message' => 'Member Donation Saved Successfully.', 'fees'=>$memberDonation];
 
                 }else return ['status' => true, 'message' => 'Member profile not found, please check your inputData not found!']; ;
-            } else return ['status' => false, 'message' => 'Not eligible !'];
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

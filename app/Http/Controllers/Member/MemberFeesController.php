@@ -11,6 +11,7 @@ use App\System;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
+use App\Model\MemberProfile;
 
 class MemberFeesController extends Controller
 {
@@ -52,11 +53,15 @@ class MemberFeesController extends Controller
         try {
 
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
-            $memberRegistration = $this->memberRegistrationService->memberProfileFeesSubmitProcess($request, $member_id);
+            $memberProfile = MemberProfile::where('id',$member_id)->first();
+            $loginUser = Auth::user();
+            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
+                $memberRegistration = $this->memberRegistrationService->memberProfileFeesSubmitProcess($request, $member_id);
 
-            if($memberRegistration['status']){
-                return redirect()->back()->with('message', $memberRegistration['message']);
-            }else return redirect()->back()->with('errormessage', $memberRegistration['message']) ;
+                if ($memberRegistration['status']) {
+                    return redirect()->back()->with('message', $memberRegistration['message']);
+                } else return redirect()->back()->with('errormessage', $memberRegistration['message']);
+            } else return redirect()->back()->with('errormessage', 'Not eligible !');
 
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();

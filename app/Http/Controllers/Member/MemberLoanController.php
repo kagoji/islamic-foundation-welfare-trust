@@ -13,6 +13,7 @@ use App\System;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
+use App\Model\MemberProfile;
 
 class MemberLoanController extends Controller
 {
@@ -77,12 +78,14 @@ class MemberLoanController extends Controller
       
         try {
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
-            $memberLoanInfo = $this->memberRegistrationService->memberProfileLoanSubmitProcess($request, $member_id);
-            
-            if($memberLoanInfo['status']){
-                return redirect()->back()->with('message', $memberLoanInfo['message']);
-            }else return redirect()->back()->with('errormessage', $memberLoanInfo['message']) ;
-
+            $memberProfile = MemberProfile::where('id',$member_id)->first();
+            $loginUser = Auth::user();
+            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
+                $memberLoanInfo = $this->memberRegistrationService->memberProfileLoanSubmitProcess($request, $member_id);
+                if ($memberLoanInfo['status']) {
+                    return redirect()->back()->with('message', $memberLoanInfo['message']);
+                } else return redirect()->back()->with('errormessage', $memberLoanInfo['message']);
+            }else return redirect()->back()->with('errormessage', 'Not eligible !') ;
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
@@ -98,15 +101,17 @@ class MemberLoanController extends Controller
 
     public function memberLoanCollect(MemberLoanCollectRequest $request)
     {
-      
         try {
             $member_id =  Crypt::decryptString($request->encrypt_member_id);
-            $memberLoanHistory = $this->memberRegistrationService->memberLoanHistorySubmitProcess($request, $member_id);
+            $memberProfile = MemberProfile::where('id',$member_id)->first();
+            $loginUser = Auth::user();
+            if($loginUser->user_type == 'administrator' || $memberProfile->member_registration_district_id == $loginUser->assign_district_id ) {
+                $memberLoanHistory = $this->memberRegistrationService->memberLoanHistorySubmitProcess($request, $member_id);
 
-            if($memberLoanHistory['status']){
-                return redirect()->back()->with('message', $memberLoanHistory['message']);
-            }else return redirect()->back()->with('errormessage', $memberLoanHistory['message']) ;
-
+                if ($memberLoanHistory['status']) {
+                    return redirect()->back()->with('message', $memberLoanHistory['message']);
+                } else return redirect()->back()->with('errormessage', $memberLoanHistory['message']);
+            } else return redirect()->back()->with('errormessage', 'Not eligible !');
         } catch (\Exception $e) {
             $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
             \App\System::ErrorLogWrite($message);
@@ -157,6 +162,7 @@ class MemberLoanController extends Controller
     public function memberLoanRecoveryPage()
     {
 //        return 'kjkjkj';
+        try{
         if(isset($_REQUEST['search_by'])&& !empty($_REQUEST['search_by']) && isset($_REQUEST['search']) && !empty($_REQUEST['search'])){
             
             $profile_data = $this->memberProfileService->getMemberProfileDetailsBySearch($_REQUEST['search_by'],trim($_REQUEST['search']));
@@ -168,15 +174,13 @@ class MemberLoanController extends Controller
 
                 #LoanInfoHistory
                 if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
+//                    dd($data['loanInfo']);
                     $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
                     $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
-                    // dd($data['loanInfo']);
                      if(isset($data['loanInfo']->id) && $data['loanInfo']->loan_status=='paid'){
                          return redirect(Request()->route()->getPrefix() . '/member/loan-recovery?search_by='.$_REQUEST['search_by'].'&search='.$_REQUEST['search'])->with('errormessage','Loan EMI already paid');
                      }
-
                 }
-
             }else return redirect(Request()->route()->getPrefix() . '/member/loan-recovery')->with('errormessage', $profile_data['message']) ;
         }
 
@@ -189,5 +193,10 @@ class MemberLoanController extends Controller
         $data['page_title'] = $this->page_title;
         
         return view('pages.loan-recovery', $data);
+        } catch (\Exception $e) {
+            $message = "Message : ".$e->getMessage().", File : ".$e->getFile().", Line : ".$e->getLine();
+            \App\System::ErrorLogWrite($message);
+            return redirect()->back()->with('errormessage', $e->getMessage());
+            }
     }
 }
