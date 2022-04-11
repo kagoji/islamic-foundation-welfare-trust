@@ -84,7 +84,7 @@ class UserRegistrationService{
             $userProfile = new User();
             $userProfile->user_name = $request->user_name;
             $userProfile->user_type = $request->user_type;
-            $userProfile->user_mobile_number = '880'.substr($request->user_mobile_number,-10);
+            $userProfile->user_mobile_number = substr($request->user_mobile_number,-11);
             $userProfile->user_nid = $request->user_nid   ;
             $userProfile->user_profile_image = $user_profile_image;
             $userProfile->email = $request->email;
