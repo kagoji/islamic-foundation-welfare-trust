@@ -93,7 +93,7 @@ class MemberRegistrationService{
             $memberProfile->current_work_mosque_name = $request->current_work_mosque_name;
             $memberProfile->membership_registration_mosque_name = $request->membership_registration_mosque_name;
             $memberProfile->member_nid = $request->member_nid;
-            $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
+            $memberProfile->member_mobile_number = substr($request->member_mobile_number,-11);
             $memberProfile->member_social_account = $request->member_social_account;
             $memberProfile->member_social_account_link = $request->member_social_account_link;
             $memberProfile->member_monthly_fees_start_date = date('Y-m-d',strtotime($request->member_monthly_fees_start_date));
@@ -178,7 +178,7 @@ class MemberRegistrationService{
                 $memberProfile->member_name = trim($request->member_name);
                 $memberProfile->member_type = $request->member_type;
                 $memberProfile->member_profile_image = $user_profile_image;
-                $memberProfile->member_mobile_number = '880'.substr($request->member_mobile_number,-10);
+                $memberProfile->member_mobile_number = substr($request->member_mobile_number,-11);
                 $memberProfile->member_social_account = $request->member_social_account;
                 $memberProfile->member_social_account_link = $request->member_social_account_link;
                 $memberProfile->member_monthly_fees_start_date = date('Y-m-d',strtotime($request->member_monthly_fees_start_date));

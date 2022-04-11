@@ -109,7 +109,7 @@ class SystemAuthController extends Controller
 
             return redirect()->back()->withErrors($v)->withInput();
         }
-        $formatted_msisdn= '880'.substr($request->mobile_number,-10);
+        $formatted_msisdn= substr($request->mobile_number,-11);
         $verify = System::MobileNumberVerifyed($formatted_msisdn);
 
         if(empty($verify))
