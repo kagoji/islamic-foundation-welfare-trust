@@ -179,16 +179,10 @@ class MemberLoanController extends Controller
                          if(isset($data['loanInfo']->id) && $data['loanInfo']->loan_status=='paid'){
 
                              // log write
-                             $push_type = 'responce_data';
-                             $logdata=PHP_EOL."Request : ".json_encode($data);
-                             \App\System::CustomLogWritter("loan_recovery",$push_type,$logdata);
+                             \App\System::CustomLogWritter("loan_recovery","responce_data","PaidInfo :".$data['loanInfo']->id."| status:".$data['loanInfo']->loan_status);
                              return redirect(Request()->route()->getPrefix() . '/member/loan-recovery?search_by='.$_REQUEST['search_by'].'&search='.$_REQUEST['search'])->with('errormessage','Loan EMI already paid');
                          }
-
-                         // log write
-                         $push_type = 'responce_data';
-                         $logdata=PHP_EOL."Request : ".json_encode($data);
-                         \App\System::CustomLogWritter("loan_recovery",$push_type,$logdata);
+                         \App\System::CustomLogWritter("loan_recovery","responce_data","Info :".$data['loanInfo']->id."| status:".$data['loanInfo']->loan_status);
                      }
                  }else return redirect(Request()->route()->getPrefix() . '/member/loan-recovery')->with('errormessage', $profile_data['message']) ;
              }
@@ -202,9 +196,7 @@ class MemberLoanController extends Controller
              $data['page_title'] = $this->page_title;
 
              // log write
-             $push_type = 'responce_data';
-             $logdata=PHP_EOL."Request : ".json_encode($data);
-             \App\System::CustomLogWritter("loan_recovery",$push_type,$logdata);
+             \App\System::CustomLogWritter("loan_recovery","responce_data","End :");
 
              return view('pages.loan-recovery', $data);
          } catch (\Exception $e) {
