@@ -137,7 +137,7 @@
                                 <form action="{{ url($prefix.'/member/loan')  }}" method="post">
                                     @csrf
                                     <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
-                                    <input type="hidden" name="loan_info_id" value="{{ isset($loanInfo->id) ? $loanInfo->id : '' }}" />
+                                    <input type="hidden" name="loan_id" value="{{ isset($loanInfo->id) ? $loanInfo->id : '' }}" />
                                 
                                     @php
                                         if(isset($loan_history[0]['loan_payment_year'])){
@@ -212,7 +212,7 @@
                                                             <option value="">Choose a loan</option>
                                                             @forelse ($member_loans as $item)
                                                                 @if($item->loan_status !='paid')
-                                                                    <option value="{{ $item->id }}" {{isset($_REQUEST["loan_info_id"])&&($_REQUEST["loan_info_id"]==$item->id)? 'selected':''}}>{{ $item->loan_title }}</option>
+                                                                    <option value="{{ $item->id }}" {{isset($_REQUEST["loan_id"])&&($_REQUEST["loan_id"]==$item->id)? 'selected':''}}>{{ $item->loan_title }}</option>
                                                                 @endif
                                                             @empty
                                                                 <option value="">No Laon Available</option>
@@ -423,7 +423,7 @@
                 var loan_info_id = $(this).find(":selected").val();
 
                 if(search_by.length !=0 && search.length !=0 && loan_info_id.length !=0)
-                    window.location= site_url+site_prefix+'/member/loan-recovery?search_by='+search_by+'&search='+search+'&loan_info_id='+loan_info_id;
+                    window.location= site_url+site_prefix+'/member/loan-recovery?search_by='+search_by+'&search='+search+'&loan_id='+loan_info_id;
 
             });
         });

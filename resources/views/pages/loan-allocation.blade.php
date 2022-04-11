@@ -160,7 +160,7 @@
                                     <tbody>
                                         @if(isset($member_loans) && count($member_loans))
                                             @forelse ($member_loans as $item)
-                                                <tr onclick="window.location='{{url($prefix.'/member/loan-recovery?'.\Request::getQueryString().'&loan_info_id='.$item->id)}}'" style="cursor: pointer;">
+                                                <tr onclick="window.location='{{url($prefix.'/member/loan-recovery?'.\Request::getQueryString().'&loan_id='.$item->id)}}'" style="cursor: pointer;">
                                                     <td>{{ $item->id }}</td>
                                                     <td>{{ $item->loan_title }}</td>
                                                     <td>{{ $item->loan_start_date }}</td>

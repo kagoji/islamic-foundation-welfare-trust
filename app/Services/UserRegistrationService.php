@@ -594,11 +594,11 @@ class UserRegistrationService{
             if(isset($memberProfile->id)){
             
                 #LonInfoCheck
-                $loanInfo = MemberLoanInfo::where('id', $request->loan_info_id)->where('loan_member_id',$id)->where('loan_status', 'due')->first();
+                $loanInfo = MemberLoanInfo::where('id', $request->loan_id)->where('loan_member_id',$id)->where('loan_status', 'due')->first();
                 if(!isset($loanInfo->id))
                     throw new Exception('Loan Information not found. Please check your information correctly.');
                 
-                $loan_history = MemberLoanPaymentHistory::where('loan_payment_member_id',$id)->where('loan_info_id',$request->loan_info_id)->get();
+                $loan_history = MemberLoanPaymentHistory::where('loan_payment_member_id',$id)->where('loan_info_id',$request->loan_id)->get();
                 $total_loan_paid=0;
                 if(count($loan_history)>0){
                     $total_loan_paid = collect($loan_history)->sum('loan_payment_emi_amount');

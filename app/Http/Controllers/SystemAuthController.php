@@ -44,11 +44,11 @@ class SystemAuthController extends Controller
         if (Auth::check()) {
             if (!empty(Auth::user()->user_type)) {
                 if(in_array('/'.Auth::user()->user_type,['/administrator','/divisional-administrator','/district-administrator'])){
-                    Log::debug('PrefixPathLogin '.Auth::user()->user_type);
+                    
                     return redirect(Auth::user()->user_type.'/dashboard');
                 }else {
                     Auth::logout();
-                    Log::debug('PrefixPathLogin2 '.Auth::user()->user_type);
+                    
                     return redirect('/login')->with('errormessage', 'Whoops, looks like something went wrong!.');
                 }
 

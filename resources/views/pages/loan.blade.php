@@ -134,7 +134,7 @@
                             <form action="{{ url($prefix.'/member/loan')  }}" method="post">
                                 @csrf
                                 <input type="hidden" name="encrypt_member_id" value="{{isset($member_id)?$member_id:''}}" />
-                                <input type="hidden" name="loan_info_id" value="{{ isset($loanInfo->id) ? $loanInfo->id : '' }}" />
+                                <input type="hidden" name="loan_id" value="{{ isset($loanInfo->id) ? $loanInfo->id : '' }}" />
                                
                                 @php
                                     if(isset($loan_history[0]['loan_payment_year'])){
@@ -300,7 +300,7 @@
                                 <tbody>
                                     @if(isset($member_loans) && count($member_loans))
                                         @forelse ($member_loans as $item)
-                                            <tr onclick="window.location='{{url($prefix.'/member/loan?'.\Request::getQueryString().'&loan_info_id='.$item->id)}}'" style="cursor: pointer;">
+                                            <tr onclick="window.location='{{url($prefix.'/member/loan?'.\Request::getQueryString().'&loan_id='.$item->id)}}'" style="cursor: pointer;">
                                                 <td>{{ $item->id }}</td>
                                                 <td>{{ $item->loan_member_name }}</td>
                                                 <td>{{ $item->loan_start_date }}</td>

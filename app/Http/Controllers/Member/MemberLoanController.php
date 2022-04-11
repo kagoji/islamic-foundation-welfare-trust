@@ -46,9 +46,9 @@ class MemberLoanController extends Controller
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
 
                 #LoanInfoHistory
-                if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
-                    $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
-                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
+                if(isset($_REQUEST['loan_id'])&& !empty($_REQUEST['loan_id'])){
+                    $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
+                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_id'])->where('loan_member_id', $data['profile']->id)->first();
                 }
             }else return redirect(Request()->route()->getPrefix() . '/member/loan-allocation')->with('errormessage', $profile_data['message']) ;
         }
@@ -136,8 +136,8 @@ class MemberLoanController extends Controller
                 $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
 
                 #LoanInfoHistory
-                if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
-                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
+                if(isset($_REQUEST['loan_id'])&& !empty($_REQUEST['loan_id'])){
+                    $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_id'])->where('loan_member_id', $data['profile']->id)->first();
                 }
 
             }else return redirect(Request()->route()->getPrefix() . '/member/loan-allocation')->with('errormessage', $profile_data['message']) ;
@@ -172,10 +172,10 @@ class MemberLoanController extends Controller
                      $data['member_loans'] = isset($profile_data['data']['member_loans'])?$profile_data['data']['member_loans']:'';
 
                      #LoanInfoHistory
-                     if(isset($_REQUEST['loan_info_id'])&& !empty($_REQUEST['loan_info_id'])){
+                     if(isset($_REQUEST['loan_id'])&& !empty($_REQUEST['loan_id'])){
 //                    dd($data['loanInfo']);
-                         $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_info_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
-                         $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_info_id'])->where('loan_member_id', $data['profile']->id)->first();
+                         $data['loan_history'] = MemberLoanPaymentHistory::where('loan_info_id', $_REQUEST['loan_id'])->where('loan_payment_member_id', $data['profile']->id)->orderBy('id','desc')->get();
+                         $data['loanInfo'] = MemberLoanInfo::where('id', $_REQUEST['loan_id'])->where('loan_member_id', $data['profile']->id)->first();
                          if(isset($data['loanInfo']->id) && $data['loanInfo']->loan_status=='paid'){
 
                              // log write
